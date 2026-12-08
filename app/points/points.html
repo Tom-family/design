@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>积分明细</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">16 / App · 积分</span><h1>积分明细</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back" data-back="clockin/home.html">‹</span>积分明细<span class="act">规则</span></div>
+      <div class="screen flow" style="top:88px;padding-bottom:36px">
+
+        <div class="pts-top">
+          <div class="wtip"><span class="bdg">1</span>当前可用积分</div>
+          <div class="v">1,650 <span class="frz"><span class="bdg">2</span>冻结 1,000</span></div>
+          <div class="r"><span class="bdg">3</span>10,000 积分 = 1 元，下单时可抵扣</div>
+        </div>
+
+        <div class="pts-seg">
+          <div class="s on"><span class="bdg">4</span>全部</div>
+          <div class="s">收入</div>
+          <div class="s">支出</div>
+        </div>
+
+        <div class="pts-day"><span class="bdg">6</span>2026-12-07</div>
+        <div class="card" style="margin:6px 16px 0;padding:0 14px">
+          <div class="pts-row frz">
+            <div class="k"><span class="bdg">5</span>积分抵扣 · 订单待支付<div class="t">14:38:05</div></div>
+            <div class="amt frz">冻结 1,000</div>
+          </div>
+          <div class="pts-row">
+            <div class="k">每日锦囊<div class="t">14:22:31</div></div>
+            <div class="amt">+400</div>
+          </div>
+          <div class="pts-row">
+            <div class="k">吃饭补贴 · 午饭<div class="t">12:05:08</div></div>
+            <div class="amt">+300</div>
+          </div>
+        </div>
+
+        <div class="pts-day">2026-12-06</div>
+        <div class="card" style="margin:6px 16px 0;padding:0 14px">
+          <div class="pts-row">
+            <div class="k">每日锦囊<div class="t">09:12:40</div></div>
+            <div class="amt">+400</div>
+          </div>
+          <div class="pts-row">
+            <div class="k">预约领积分<div class="t">08:30:12</div></div>
+            <div class="amt">+800</div>
+          </div>
+        </div>
+
+        <div class="pts-day">2026-12-05</div>
+        <div class="card" style="margin:6px 16px 0;padding:0 14px">
+          <div class="pts-row">
+            <div class="k">吃饭补贴 · 晚饭<div class="t">18:44:09</div></div>
+            <div class="amt">+300</div>
+          </div>
+          <div class="pts-row">
+            <div class="k"><span class="bdg">7</span>积分抵扣 · 咨询订单<div class="t">20:15:26</div></div>
+            <div class="amt out">-1,000</div>
+          </div>
+        </div>
+
+        <div class="pts-day">2026-12-03</div>
+        <div class="card" style="margin:6px 16px 0;padding:0 14px">
+          <div class="pts-row">
+            <div class="k"><span class="bdg">8</span>积分过期作废<div class="t">00:00:00</div></div>
+            <div class="amt out">-5,000</div>
+          </div>
+        </div>
+
+        <div class="wtip" style="padding:18px 16px 0;text-align:center">
+          <span class="bdg">9</span>只展示近 12 个月 · 上滑加载更多
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>标注</h2>
+    <ol>
+      <li><b>1</b> <b>当前可用积分 = 总积分 − 冻结</b>：本页画的是<b>有冻结</b>的样子（订单待支付期间），
+          所以显示 1,650 而不是 2,650。没有冻结时就只有「2,650」一个数，右边那行小字整个不出现。
+          这个数必须与首页「我的积分」<b>同一字段、同一口径（都按可用）</b>、实时读取——
+          首页若用总额、明细页用可用，用户会看到 2,650 和 1,650 两个数，这类问题最容易被投诉。</li>
+      <li><b>2</b> <b>冻结必须同屏可见</b>：只显示 1,650，用户第一反应是"积分被吞了 1,000"；
+          只显示 2,650，用户会以为这 1,000 现在就能抵。所以大数字给可用量，旁边小字给冻结量，两个一起才解释得通。</li>
+      <li><b>3</b> <b>兑换口径</b> 10,000 积分 = 1 元：只做常量文案，<b>不做换算器</b>；后续调比例不回溯历史订单。</li>
+      <li><b>4</b> <b>筛选</b>：全部 / 收入 / 支出，默认全部。筛选在<b>服务端</b>做，前端不本地过滤（否则分页会串）。
+          <b>冻结那条不进「收入 / 支出」</b>，只在「全部」里出现。</li>
+      <li><b>5</b> <b>冻结行是一条流水、三种状态</b>——不是"三条记录"，更不是"删了再加"。
+          金额写「冻结 1,000」而<b>不是「−1,000」</b>：写减号用户会以为已经花掉，等支付成功再出现一条 −1,000，
+          等于同 5 万扣了两次。<b>三种状态怎么变，见下面「冻结行的三态对照」。</b></li>
+      <li><b>6</b> <b>日期与时间格式</b>：分组抬头写<b>完整年月日</b>（2026-12-07），<b>不写"今天 / 昨天"</b>——跨零点、跨时区时会显示错，
+          而且积分是逐笔对账的数据，不允许"相对时间"；行内时间<b>精确到秒</b>（14:38:05），客服要拿它和订单 / 回调日志对，
+          只到分钟对不上。日期倒序、同一天内按时间倒序（待支付的订单按下单时刻排，不置顶）。</li>
+      <li><b>7</b> <b>单条明细</b>：类型名 + 时间 + 变动值。收入带 <b>+</b>，支出带 <b>-</b>；
+          支出在视觉上<b>用浅色、别用红字</b>——心理用户看到"红色扣分"会当成负面评价。
+          支出目前只有「积分抵扣订单」一种；抵扣失败必须补一条退回记录（+），<b>不能悄悄把余额改回来</b>。</li>
+      <li><b>8</b> <b>「积分过期作废」的全部口径只写在这一条，其它 block 不再重复</b>：
+          只出现在<b>「全部」+「支出」</b>两栏，金额<b>浅灰 −X</b>、不用红字、不可点、不可撤销；时间写作废<b>发生的时刻</b>，不是原批次到期日。<br>
+          <b>① 定时任务自然到期</b>：某批到「到期日次日 00:00」还有剩余 → 独立一条，时间 00:00，进「支出」。<br>
+          <b>② 冻结中正好到期 + 订单取消 / 超时</b>：冻结期间<b>跳过</b>到期判定，关闭那一刻才判——已过期 → 冻结行消失 +
+          <b>另写一条作废</b>（时间 = 关闭时刻），进「支出」；未过期 → 冻结行消失、积分回可用，不留痕。<br>
+          <b>③ 退款时原批次已过期</b>：属「不退回」，<b>不生成任何流水</b>，只在退款结果页写一句
+          「本单抵扣的 1,000 积分已于 X 过期，不再退回」。<br>
+          <b>同批次会被拆成两半</b>：一批 2,000，用掉 1,000 冻结、剩 1,000 可用，到期时 → 00:00 把<b>可用</b>那 1,000 作废一条；
+          冻结的 1,000 等订单结束——支付成功就转「抵扣」，取消 / 超时才补一条作废（时间 = 关闭时刻）。
+          <b>同一批最多两条作废，合计不超过 2,000。</b></li>
+      <li><b>9</b> 只保留近 <b>12 个月</b>，超出折叠；每页 <b>20 条</b>，上滑加载，到底显示「没有更多了」。
+                  <b>这个「12 个月」是明细能往前翻多久的查询窗口，不是积分有效期</b>——积分有效期（当前到账起 12 个月）在后台
+                  「积分规则配置」里配，两者恰好同值但互不影响：有效期改了，本列表的窗口不会跟着变；窗口改了，也不会让积分提前作废。</li>
+    </ol>
+
+    <div class="block">
+      <h3>冻结行的三态对照（同一行在变，不是三条记录）</h3>
+      <table class="tbl">
+        <tr><th style="width:20%">状态</th><th style="width:52%">明细里长什么样</th><th style="width:14%">可用</th><th style="width:14%">冻结</th></tr>
+        <tr>
+          <td><b>待支付</b></td>
+          <td>灰色，「积分抵扣 · 订单待支付」——金额显示<b>冻结 1,000</b>；副标题只写时间，不写支付倒计时</td>
+          <td class="n">1,650</td><td class="n">1,000</td>
+        </tr>
+        <tr>
+          <td><b>支付成功</b></td>
+          <td><b>就地转正</b>：同一行变成正常的「−1,000」，去掉灰色、去掉"待支付"；时间仍按下单时刻，不新增第二条、不换位置</td>
+          <td class="n">1,650</td><td class="n">0</td>
+        </tr>
+        <tr>
+          <td><b>取消 / 超时</b></td>
+          <td>这一行<b>从列表消失</b>，什么都不留，积分原样回到可用</td>
+          <td class="n">2,650</td><td class="n">0</td>
+        </tr>
+        <tr>
+          <td><b>取消（已过期）</b></td>
+          <td>冻结行照样消失，另补一条「积分过期作废 −1,000」，否则用户看到积分凭空少一千（口径见<b>标注 8</b>）</td>
+          <td class="n">1,650</td><td class="n">0</td>
+        </tr>
+      </table>
+      <div class="wtip" style="margin-top:8px">
+        为什么取消不留痕：冻结从来没进过流水，取消等于什么都没发生。若留一条"已取消"，用户反复下单取消就会堆一串
+        「已取消 · 已释放」的噪音，还会追问"到底扣没扣"。后台仍保留 cancelled 状态用于对账，只是前端不查。
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>退款后积分怎么回来（<b>过期的不再退</b>）</h3>
+      <div class="wtip">
+        <b>没过期 → 必须退，且按比例退。</b>订单 100 元（积分抵 10、实付 90）全额退款 → 退 90 元 + 退回 1,000 积分；
+        退一半商品（50 元）→ 退 45 元 + 退回 500 积分。新增一条 <b>+1,000 退款退回</b>，与原来那条 −1,000 是两条独立流水，
+        <b>不要把原记录改回去</b>；到期日<b>沿用原批次</b>（原批次 12-07 到期，退回后仍 12-07 到期），正常参与"先到期先扣"。<br>
+        <b>已经过期 → 不再退回。</b>退回的积分只在原到期日内有效，过了就没了。
+        <b>这不是让用户额外受损</b>：他即使压根没下这一单，那批积分到期也一样作废。
+        退款只负责"退还没发生的交易"，不负责"复活已经到期的积分"；给 3 个月等于开了"下单 → 退款 → 刷有效期"的口子。<br>
+        <b>明细里不写这一笔</b>（既不写 +1,000、也不写"退回后立即作废"），<b>只在退款结果页写一句</b>
+        「本单抵扣的 1,000 积分已于 2027-12-07 过期，不再退回」——为什么这么处理见<b>标注 8 ③</b>。<br>
+        <b>判定时点</b>：按<b>退款成功时间</b>算，不按申请时间——口径最简单，也不需要额外存"申请时快照"。<br>
+        <b>幂等按退款单号</b>：一次退款只退一次积分；多次部分退款要累计比例，累计不超过原始抵扣数。
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>这一页能显示的所有内容（开发照着做，不要漏）</h3>
+
+      <div class="wtip" style="margin-bottom:6px"><b>① 顶部积分区</b>（三种样子）</div>
+      <table class="tbl">
+        <tr><th style="width:16%">状态</th><th style="width:30%">主数字</th><th style="width:22%">副标</th><th style="width:32%">固定说明</th></tr>
+        <tr><td>常态（无冻结）</td><td class="n">2,650</td><td>—（不显示）</td><td>10,000 积分 = 1 元，下单时可抵扣</td></tr>
+        <tr><td>有冻结</td><td class="n">1,650</td><td>冻结 1,000</td><td>同上</td></tr>
+        <tr><td>零积分 / 新用户</td><td class="n">0</td><td>—（不显示）</td><td>同上（不额外安慰、不弹引导）</td></tr>
+      </table>
+
+      <div class="wtip" style="margin:10px 0 6px"><b>② 筛选与各自空态</b></div>
+      <table class="tbl">
+        <tr><th style="width:16%">筛选</th><th style="width:40%">包含什么</th><th style="width:44%">空态文案</th></tr>
+        <tr><td>全部（默认）</td><td>收入 + 支出 + 冻结中的记录</td><td>还没有积分记录</td></tr>
+        <tr><td>收入</td><td>锦囊 / 吃饭补贴 / 预约领取 / 退款退回 / 补发 / 抵扣退回</td><td>还没有获得过积分</td></tr>
+        <tr><td>支出</td><td>积分抵扣 / 过期作废（<b>冻结不进这一栏</b>）</td><td>还没有使用过积分</td></tr>
+      </table>
+
+      <div class="wtip" style="margin:10px 0 6px"><b>③ 日期分组标题</b></div>
+      <div class="wtip">
+        抬头写<b>完整年月日 YYYY-MM-DD</b>（例 2026-12-07），<b>不写"今天 / 昨天"</b>；行内时间写 <b>HH:mm:ss</b>（例 14:38:05），精确到秒（口径同标注 6）。
+        日期倒序，同一天内按时间倒序；<b>只展示近 12 个月</b>。
+      </div>
+
+      <div class="wtip" style="margin:10px 0 6px"><b>④ 明细行：全部类型（这是完整枚举）</b></div>
+      <table class="tbl">
+        <tr><th style="width:26%">显示名</th><th style="width:22%">金额</th><th style="width:14%">颜色</th><th style="width:38%">归到哪栏</th></tr>
+        <tr><td>每日锦囊</td><td class="n">+400</td><td>正常</td><td>收入</td></tr>
+        <tr><td>吃饭补贴 · 早饭 / 午饭 / 晚饭 / 加餐</td><td class="n">+300</td><td>正常</td><td>收入</td></tr>
+        <tr><td>预约领积分</td><td class="n">+800</td><td>正常</td><td>收入</td></tr>
+        <tr><td>积分抵扣 · 咨询订单</td><td class="n">-1,000</td><td>浅灰</td><td>支出</td></tr>
+        <tr><td>积分抵扣 · 订单待支付</td><td class="n">冻结 1,000</td><td>灰</td><td><b>仅「全部」</b></td></tr>
+        <tr><td>退款退回</td><td class="n">+1,000</td><td>正常</td><td>收入</td></tr>
+        <tr><td>积分过期作废</td><td class="n">-1,000</td><td>浅灰</td><td>支出</td></tr>
+        <tr><td>积分补发 · 原因</td><td class="n">+X</td><td>正常</td><td>收入</td></tr>
+        <tr><td>抵扣退回（抵扣失败）</td><td class="n">+X</td><td>正常</td><td>收入</td></tr>
+      </table>
+      <div class="wtip" style="margin-top:6px">
+        不会出现的两种：<b>取消 / 超时的订单</b>（记录直接消失）、<b>打卡有礼</b>（发图片和券，不产生积分流水）。
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>window.WF_PAGE = { '规则': 'points/points-rule.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

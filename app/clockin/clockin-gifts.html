@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>我的礼品 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">05 / App · 每日打卡</span><h1>我的礼品</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back" data-back="clockin/clockin.html">‹</span>我的礼品</div>
+      <div class="screen flow" style="top:88px;padding-bottom:20px">
+
+        <div style="display:flex;gap:8px;padding:10px 16px 0">
+          <span class="tag dark"><span class="bdg">1</span>全部</span>
+          <span class="tag">图片</span>
+          <span class="tag">优惠券</span>
+          <span class="wtip" style="margin-left:auto">共 4 条</span>
+        </div>
+
+        <div class="sec" style="margin-top:12px">
+          <div class="gcard">
+            <div class="cover"><span class="bdg">2</span>图片</div>
+            <div class="info">
+              <div class="n">治愈系插画壁纸</div>
+              <div class="m">12-03 · 累计打卡 3 天获得<br>已放入我的礼品，可保存到相册</div>
+              <div class="ft"><span class="b"><span class="bdg">3</span>保存图片</span></div>
+            </div>
+            <span class="st hit"><span class="bdg">4</span>已领取</span>
+          </div>
+
+          <div class="gcard">
+            <div class="info">
+              <div class="coupon">
+                <div class="amt">9<small>折</small></div>
+                <div class="ct">
+                  <b style="font-size:13px;color:#2b2f36"><span class="bdg">5</span>心理课 9 折券</b><br>
+                  12-01 · 累计打卡 5 天获得 · 有效期至 2026-12-31
+                </div>
+              </div>
+              <div class="ft">
+                <span class="b dark"><span class="bdg">6</span>去使用</span>
+                <span class="b">查看券码</span>
+              </div>
+            </div>
+            <span class="st hit">已领取</span>
+          </div>
+
+          <div class="gcard gray">
+            <div class="cover"><span class="bdg">7</span>券图</div>
+            <div class="info">
+              <div class="n">心币 20 枚兑换券</div>
+              <div class="m">累计打卡 7 天获得 · 还差 4 天<br>未达标不展示券码</div>
+              <div class="ft"><span class="b off"><span class="bdg">8</span>未达标</span></div>
+            </div>
+            <span class="st">待达标</span>
+          </div>
+
+          <div class="gcard">
+            <div class="info">
+              <div class="n">心理课 9 折券</div>
+              <div class="m">11-26 · 累计打卡 5 天获得<br>领取失败，已转人工补发</div>
+              <div class="ft"><span class="b"><span class="bdg">10</span>联系客服</span></div>
+            </div>
+            <span class="st fail" style="color:#b03a2e;border-color:#b03a2e"><span class="bdg">9</span>领取失败</span>
+          </div>
+        </div>
+
+        <div class="pointline" style="text-align:left">
+          <span class="bdg">11</span><b>空态与兜底：</b>一条都没有 →「还没有礼品，快去打卡吧」；
+          卡片内领取失败时按原因分别提示「礼品已领完」/「礼品不存在」。
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 顶部三段筛选（全部 / 图片 / 优惠券）为本地过滤，不重新请求；默认「全部」，按领取时间倒序。</li>
+        <li><b>2</b> 图片类礼品：展示缩略图 + 标题 + 获得日期 +「累计打卡 N 天获得」。</li>
+        <li><b>3</b> 图片类动作只有<b>保存图片</b>（存相册 / 长按保存）；没有「去使用」。</li>
+        <li><b>4</b> 状态三态：<b>待达标 / 已领取 / 领取失败</b>；已领取用实心标签，后续不再变化。</li>
+        <li><b>5</b> 优惠券礼品：左券额（立减金额或折扣）、右券名 + 有效期，券必须由后台「礼品配置 → 选择优惠券」绑定。</li>
+      </ol>
+      <ol start="6" style="margin-top:6px">
+        <li><b>6</b> 「去使用」跳券的可用范围（课程 / 咨询下单页），本次不画；「查看券码」展示券码与使用说明。</li>
+        <li><b>7</b> 未达标的券也<b>占位展示</b>，让用户知道差几天能拿到什么；此时不展示券码、不展示有效期。</li>
+        <li><b>8</b> 未达标按钮不可点（灰），文案「未达标」，不做「立即打卡」跳转，避免打断浏览。</li>
+        <li><b>9</b> 领取失败<b>不隐藏卡片</b>；用户看到失败才能来找客服，后台补发成功后刷新变「已领取」。</li>
+        <li><b>10</b> 「联系客服」打开客服会话（本期不画）；失败原因文案固定「礼品已领完」「礼品不存在」两种。</li>
+        <li><b>11</b> 空态文案「还没有礼品，快去打卡吧」+ 「去打卡」按钮回打卡主页。</li>
+      </ol>
+      <div class="block">
+        <h3>文案来源</h3>
+        <div class="wtip">
+          <span class="mono">我的礼品</span> / <span class="mono">礼品已领完</span> / <span class="mono">礼品不存在</span> /
+          <span class="mono">累计打卡%d天，获得"%s"1张</span> / <span class="mono">选择优惠券</span> / <span class="mono">优惠券已领完</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = { '去打卡': 'clockin/clockin.html', '去使用': 'coupon/coupon.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

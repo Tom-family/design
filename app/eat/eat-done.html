@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>饭点领积分补贴 · 领取成功</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">12 / App · 积分任务</span><h1>饭点领积分补贴 · 状态二：领取成功弹窗</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back">‹</span><span class="act">规则</span></div>
+      <div class="screen flow" style="top:88px;padding-bottom:120px">
+
+        <div class="rsv-head">
+          <h2>饭点领积分补贴</h2>
+        </div>
+
+        <div class="visual" style="height:250px;position:relative">
+          <span>主视觉：汉堡 + 小摊<br>（运营图，此处仅占位）</span>
+          <span style="position:absolute;left:22px;right:22px;bottom:40px;height:28px;background:#2b2f36;color:#fff;
+                       border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px">午饭补贴已领取 · 13:00 结束</span>
+        </div>
+
+        <div class="eat-bar">
+          <span>已按时吃饭 0 天</span>
+        </div>
+
+        <div class="eat-grid">
+          <div class="eat-card"><div class="k">早饭</div><div class="v">1288</div><div class="t">07:00 ~ 09:00</div></div>
+          <div class="eat-card done">
+            <div class="k">午饭</div><div class="v">✓</div><div class="t">11:00 ~ 13:00</div>
+          </div>
+          <div class="eat-card"><div class="k">晚饭</div><div class="v">1288</div><div class="t">17:00 ~ 19:00</div></div>
+          <div class="eat-card"><div class="k">夜宵</div><div class="v">788</div><div class="t">21:00 ~ 23:00</div></div>
+        </div>
+      </div>
+
+      <div class="dock" style="border-top:0;padding-bottom:22px">
+        <div class="pbtn hold"><span class="bdg">5</span>已领，17:00 后可再领</div>
+        <div class="rsv-tip" style="margin-top:9px"><span class="bdg">6</span>下一个饭点 17:00 开启 · 还有 04:30:00</div>
+      </div>
+
+      <div class="mask" data-go="eat/eat-off.html"></div>
+
+      <div class="pop" style="width:300px;top:228px">
+        <div class="ic"><span class="bdg">1</span></div>
+        <h3><span class="bdg" style="background:#2b2f36;color:#fff">2</span>吃饭补贴领取成功</h3>
+        <div class="bigamount"><span class="bdg" style="background:#2b2f36;color:#fff">3</span>+2688<small>积分</small></div>
+        <p>已计入「我的积分」。今天还能领：晚饭 17:00 ~ 19:00、夜宵 21:00 ~ 23:00</p>
+        <div class="pbtn" style="width:100%"><span class="bdg">4</span>我知道了</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 弹窗图标：运营图（餐盒 / 硬币），线框占位。</li>
+        <li><b>2</b> 标题固定<b>「吃饭补贴领取成功」</b>，不同饭点只换副文案里的时段，标题不变。</li>
+        <li><b>3</b> 金额 = <b>这一档的补贴数</b>（午 2688），与卡片上的一致，<b>不要堆连击、不要膨胀</b>。</li>
+        <li><b>4</b> 「我知道了」关闭弹窗 → 13 页（已领、等下一个饭点）。</li>
+      </ol>
+      <ol start="5" style="margin-top:6px">
+        <li><b>5</b> 关闭后底部按钮<b>置灰</b>，文案从「吃饭补贴」变<b>「已领，17:00 后可再领」</b>：下一个饭点未到之前，怎么点都没反应。</li>
+        <li><b>6</b> 按钮下方提示改<b>「下一个饭点 17:00 开启 · 还有 HH:MM:SS」</b>，倒计时每秒刷新。</li>
+        <li><b>7</b> 本时段卡片同步变「已领」（打勾、灰底白字）。</li>
+      </ol>
+      <div class="block">
+        <h3>置灰的三种情况</h3>
+        <div class="wtip">
+          ① 本时段已领完 → 等下一个饭点；② 当前不在任何饭点 → 按钮同样置灰，提示下一个饭点；
+          ③ 今天的档全部领完 → 按钮置灰，文案「明天 07:00 再来」。三种都<b>不给弹窗</b>，点了只提示。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 积分任务线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = { '我知道了': 'eat/eat-off.html', '规则': 'eat/eat-rule.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

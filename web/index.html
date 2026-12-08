@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>每日打卡 · 后台线框索引</title><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f4f5f7; color: #2b2f36;
+       -webkit-font-smoothing: antialiased; padding: 48px 32px 72px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 24px; letter-spacing: .5px; }
+.sub { margin-top: 10px; font-size: 13px; color: #6b7280; line-height: 1.9; }
+.sub b { color: #2b2f36; }
+.chips { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: 11.5px; color: #5a6169; border: 1px solid #d8dce2; background: #fff;
+        border-radius: 3px; padding: 4px 9px; }
+section { margin-top: 38px; }
+h2 { font-size: 14px; font-weight: 700; letter-spacing: 1px; color: #3d444c;
+     padding-bottom: 10px; border-bottom: 1px solid #dfe3e8; }
+h2 span { font-weight: 400; font-size: 12px; color: #9aa1a9; margin-left: 8px; letter-spacing: 0; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+.card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e3e6ea;
+        border-radius: 5px; padding: 15px 16px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.card:hover { border-color: #a9b1ba; box-shadow: 0 6px 18px rgba(28,32,38,.07); transform: translateY(-1px); }
+.card .top { display: flex; align-items: center; gap: 9px; }
+.card .no { font-size: 11px; color: #9aa1a9; letter-spacing: 1px; }
+.card .kind { margin-left: auto; font-size: 11px; color: #6b7280; border: 1px solid #dfe3e8;
+              border-radius: 2px; padding: 1px 6px; }
+.card b { font-size: 14px; font-weight: 700; }
+.card em { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #7b838c; line-height: 1.7; }
+.tip { margin-top: 40px; background: #fff; border: 1px solid #e3e6ea; border-left: 3px solid #2b2f36;
+       border-radius: 4px; padding: 18px 20px; }
+.tip h3 { font-size: 13px; margin-bottom: 10px; }
+.tip li { font-size: 12.5px; color: #5a6169; line-height: 2; margin-left: 18px; }
+.tip code { background: #f2f4f6; border: 1px solid #e3e6ea; border-radius: 2px; padding: 1px 5px;
+            font-family: Consolas, monospace; font-size: 11.5px; }
+footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1a9;
+         display: flex; justify-content: space-between; }
+</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>心通通后台管理系统 · 每日打卡 · 线框演示</h1>
+    <div class="sub">
+      按 3.0 后台设计稿（xtt3）的版式与标注口径，把 2.0 已上线的「每日经典打卡」实现逻辑重画一遍：
+      音频按天配置、礼品按周配置（累计 3 / 5 / 7 天三档）、打卡记录只读并支持补发；<b>服务管理</b>下拆出「轮播图配置」与「优惠券配置」。<br>
+      <b>本轮补齐积分线</b>：<b>积分规则配置</b>（兑换比例 / 抵扣上限 / 有效期）、<b>积分任务配置</b>（预约 / 饭点 / 锦囊额度与时段）、
+      <b>积分流水</b>（含人工调整）、<b>每日锦囊配置</b>（内容 + 表单），与 App 的积分明细（16）、积分任务（08~15）、锦囊（14/15）一一对上。
+      <b>共 17 页</b>，弹窗单独成页，点页面里的按钮可跳转。
+    </div>
+    <div class="chips">
+      <span class="chip">灰阶线框</span>
+      <span class="chip">画布 1440 × 900</span>
+      <span class="chip">菜单：每日打卡（音频 / 礼品 / 打卡记录）+ 积分管理（规则 / 任务 / 流水 / 锦囊）+ 服务管理（优惠券 / 轮播图）</span>
+      <span class="chip">App 端线框：<a href="../app/index.html" style="color:#1b4b7a">app/index.html</a></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>音频配置<span>2 页</span></h2>
+    <div class="grid">
+      <a class="card" href="clockin/audio.html">
+        <div class="top"><span class="no">01</span><b>音频配置 · 列表</b><span class="kind">列表</span></div>
+        <em>3 项筛选（标题 / 打卡日期 / 状态）+ 单按钮工具条 + 5 列表格；编辑与删除只在「未生效」出现</em>
+      </a>
+      <a class="card" href="clockin/audio-form.html">
+        <div class="top"><span class="no">02</span><b>音频配置 · 新增 / 编辑</b><span class="kind">弹窗</span></div>
+        <em>标题 + mp3 + 封面 + 打卡日期，四项必填；日期只能选今天及之后，状态由日期推导</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>礼品配置<span>3 页</span></h2>
+    <div class="grid">
+      <a class="card" href="clockin/gift.html">
+        <div class="top"><span class="no">03</span><b>礼品配置 · 列表</b><span class="kind">列表</span></div>
+        <em>4 项筛选 + 新增 + 7 列表格；周期整周、等级 3 / 5 / 7 天，失效不可编辑</em>
+      </a>
+      <a class="card" href="clockin/gift-form.html">
+        <div class="top"><span class="no">04</span><b>礼品配置 · 新增 / 编辑</b><span class="kind">弹窗</span></div>
+        <em>图片 / 优惠券两分支；打卡周期只能选周一并自动补到周日，生效中锁定周期与等级</em>
+      </a>
+      <a class="card" href="clockin/coupon.html">
+        <div class="top"><span class="no">05</span><b>选择优惠券</b><span class="kind">弹窗</span></div>
+        <em>单选券表（ID / 名称 / 优惠内容 / 立减或折扣 / 有效期 / 状态），压在礼品弹窗之上</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>打卡记录<span>2 页</span></h2>
+    <div class="grid">
+      <a class="card" href="clockin/record.html">
+        <div class="top"><span class="no">06</span><b>打卡记录 · 列表</b><span class="kind">列表</span></div>
+        <em>8 项筛选 + 11 列表格；只读，唯一动作是「领取失败」行内的补发</em>
+      </a>
+      <a class="card" href="clockin/gift-send.html">
+        <div class="top"><span class="no">07</span><b>补发礼品</b><span class="kind">弹窗</span></div>
+        <em>按记录所属周期列出可补发礼品，单选确认；成功后状态转已领取并写日志</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>积分管理<span>6 页 · 本轮补齐</span></h2>
+    <div class="grid">
+      <a class="card" href="points/rule.html">
+        <div class="top"><span class="no">12</span><b>积分规则配置 · 全局参数</b><span class="kind">配置</span></div>
+        <em>兑换比例（10,000 积分 = 1 元）/ 可抵范围 / 单笔抵扣上限 / 有效期 / 冻结口径；一页改完，App 16 页与 17 页规则正文同时变</em>
+      </a>
+      <a class="card" href="points/task.html">
+        <div class="top"><span class="no">13</span><b>积分任务配置 · 预约 / 饭点 / 锦囊</b><span class="kind">配置</span></div>
+        <em>预约 800、饭点四档各 300（07-09 / 11-13 / 17-19 / 21-23）、锦囊 400；额度一处改，01 主页任务列表 / 任务页 / 流水三处同源</em>
+      </a>
+      <a class="card" href="points/flow.html">
+        <div class="top"><span class="no">14</span><b>积分流水 · 列表</b><span class="kind">列表</span></div>
+        <em>9 类变动（锦囊 / 饭点 / 预约 / 抵扣 / 冻结 / 释放 / 过期作废 / 退款退回 / 人工调整）+ 业务号幂等；只增不改不删</em>
+      </a>
+      <a class="card" href="points/flow-adjust.html">
+        <div class="top"><span class="no">15</span><b>人工调整积分</b><span class="kind">弹窗</span></div>
+        <em>补发 / 漏发 / 刷分收回的唯一写入口：搜用户 → 看可用与冻结 → 填数与原因 → 写一条「人工调整」流水，不可撤回</em>
+      </a>
+      <a class="card" href="tips/list.html">
+        <div class="top"><span class="no">16</span><b>每日锦囊配置 · 列表</b><span class="kind">列表</span></div>
+        <em>一天一条、按日期排：日期 / 分类（焦虑 / 失眠 / 低落 / 人际）/ 主句 / 10 秒动作 / 状态；编辑删除只在未生效，另给断档预警</em>
+      </a>
+      <a class="card" href="tips/form.html">
+        <div class="top"><span class="no">17</span><b>每日锦囊 · 新增 / 编辑</b><span class="kind">弹窗</span></div>
+        <em>日期 + 分类 + 主句（≤40 字）+ 解释（只讲机制）+ 10 秒动作；右侧 App 预览，字数超限即时拦截</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>服务管理<span>4 页</span></h2>
+    <div class="grid">
+      <a class="card" href="clockin/banner.html">
+        <div class="top"><span class="no">08</span><b>轮播图配置 · 列表</b><span class="kind">列表</span></div>
+        <em>打卡页顶部轮播：按名称 / 跳转类型筛选，编辑、上架下架、删除；最多 5 张上架，排序即 App 轮播顺序</em>
+      </a>
+      <a class="card" href="clockin/banner-form.html">
+        <div class="top"><span class="no">09</span><b>轮播图配置 · 新增 / 编辑</b><span class="kind">弹窗</span></div>
+        <em>字段与旧版一一对应：名称 / 所属页面 / 上传图 / 跳转模块 / 展示端 / 排序，跳转只留「不跳转 / 打卡」</em>
+      </a>
+      <a class="card" href="clockin/coupon-list.html">
+        <div class="top"><span class="no">10</span><b>优惠券配置 · 列表</b><span class="kind">列表</span></div>
+        <em>只维护打卡发奖可用的券：立减 / 折扣、五类商品类型、逐张有效期；礼品选券的数据源</em>
+      </a>
+      <a class="card" href="clockin/coupon-form.html">
+        <div class="top"><span class="no">11</span><b>优惠券配置 · 新增 / 编辑</b><span class="kind">弹窗</span></div>
+        <em>券名称 + 立减或折扣 + 商品类型 + 使用时间 + 总发放量；状态由时间推导，被引用的券锁定优惠</em>
+      </a>
+    </div>
+  </section>
+
+  <div class="tip">
+    <h3>怎么点 & 逻辑口径</h3>
+    <ol>
+      <li>左侧分三个模块：<b>每日打卡</b>（音频配置 / 礼品配置 / 打卡记录）、<b>积分管理</b>（积分规则 / 积分任务配置 / 积分流水 / 每日锦囊配置）、<b>服务管理</b>（优惠券配置 / 轮播图配置）。系统管理、企业管理、测评、订单等无关菜单已移除。</li>
+      <li>列表页点「新增」→ 对应弹窗页；弹窗页点 ✕ / 取消 / 确定 → 回到它所属的列表页。</li>
+      <li>礼品弹窗的「选择优惠券」、记录列表「领取失败」行的「发放」都能点开对应弹窗；<b>轮播图配置</b>从左侧菜单进，不再是礼品页里的按钮。</li>
+      <li>规则主线：<code>音频（按天）</code> → 用户当天听完即打卡 → <code>当周累计天数</code> 命中 <code>3 / 5 / 7 天</code> 档 → 自动发该档礼品 → 失败进 <code>领取失败</code> 由后台补发。</li>
+      <li><b>积分主线（本轮补齐）</b>：<code>积分规则</code>（比例 / 上限 / 有效期）→ <code>积分任务配置</code>（预约 800 / 饭点 300 / 锦囊 400）→ 用户在 App 完成任务 → <code>积分流水</code> 入账 → 异常时 <code>人工调整</code> 补一笔；锦囊正文在 <code>每日锦囊配置</code>，额度仍在任务配置。</li>
+      <li><b>App 与后台的对应</b>：积分明细（16）/ 积分规则（17）↔ 本系统积分规则配置；预约（08~10、18）/ 饭点（11~13、19）/ 锦囊（14/15、20）↔ 积分任务配置；锦囊内容 ↔ 每日锦囊配置；每笔奖励与抵扣 ↔ 积分流水。</li>
+      <li>周期固定为<b>自然周（周一 ~ 周日）</b>；音频状态、礼品状态、锦囊状态都<b>由日期推导</b>，后台不让手改。</li>
+      <li>删除口径不同：音频是<b>逻辑删除</b>（记录要能追溯），礼品是<b>物理删除</b>（已发放记录留标题快照），锦囊只允许删未生效的。</li>
+      <li>直接访问 <code>clockin/audio.html</code> 这类地址也能打开，方便单页发给别人看。</li>
+    </ol>
+  </div>
+
+  <footer>
+    <span>心通通后台管理系统 · 每日打卡线框图</span>
+    <span>灰阶线框，仅表达结构与层级，不代表视觉样式</span>
+  </footer>
+</div>
+</body></html>

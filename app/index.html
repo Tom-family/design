@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>每日打卡 · App 线框索引</title><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #eceef1; color: #2b2f36;
+       -webkit-font-smoothing: antialiased; padding: 44px 32px 72px; }
+.wrap { max-width: 1000px; margin: 0 auto; }
+h1 { font-size: 22px; letter-spacing: .5px; }
+.sub { margin-top: 10px; font-size: 13px; color: #6b7280; line-height: 1.9; }
+.sub b { color: #2b2f36; }
+.chips { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: 11.5px; color: #5a6169; border: 1px solid #d8dce2; background: #fff;
+        border-radius: 3px; padding: 4px 9px; }
+section { margin-top: 34px; }
+h2 { font-size: 14px; font-weight: 700; letter-spacing: 1px; color: #3d444c;
+     padding-bottom: 10px; border-bottom: 1px solid #dfe3e8; }
+h2 span { font-weight: 400; font-size: 12px; color: #9aa1a9; margin-left: 8px; letter-spacing: 0; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e3e6ea;
+        border-radius: 5px; padding: 15px 16px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.card:hover { border-color: #a9b1ba; box-shadow: 0 6px 18px rgba(28,32,38,.07); transform: translateY(-1px); }
+.card .top { display: flex; align-items: center; gap: 9px; }
+.card .no { font-size: 11px; color: #9aa1a9; letter-spacing: 1px; }
+.card .kind { margin-left: auto; font-size: 11px; color: #6b7280; border: 1px solid #dfe3e8;
+              border-radius: 2px; padding: 1px 6px; }
+.card b { font-size: 13.5px; font-weight: 700; }
+.card em { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #7b838c; line-height: 1.7; }
+.flow { margin-top: 16px; background: #fff; border: 1px solid #e3e6ea; border-left: 3px solid #2b2f36;
+        border-radius: 4px; padding: 16px 18px; font-size: 12.5px; color: #4a5158; line-height: 2.1; }
+.flow code { background: #f2f4f6; border: 1px solid #e3e6ea; border-radius: 2px; padding: 1px 5px;
+             font-family: Consolas, monospace; font-size: 11.5px; }
+.tip { margin-top: 22px; background: #fff; border: 1px solid #e3e6ea; border-radius: 4px; padding: 18px 20px; }
+.tip h3 { font-size: 13px; margin-bottom: 10px; }
+.tip li { font-size: 12.5px; color: #5a6169; line-height: 2; margin-left: 18px; }
+footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1a9;
+         display: flex; justify-content: space-between; }
+</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>心通通用户端 · 打卡有礼 + 积分任务 · 线框演示</h1>
+    <div class="sub">
+      按 3.0 App 设计稿（app3）的版式与标注口径，把 2.5.6.2 版本 APK 里已上线的「打卡有礼」实现逻辑重画一遍：
+      「我的」→「打卡有礼」→ 打卡有礼主页（我的积分 / 打卡天数 / 每日锦囊 / 积分任务）→ 点「打卡天数」进打卡动作页 →
+      当天听完音频点亮打卡 → 本周累计 3 / 5 / 7 天领礼品 → 我的礼品 / 优惠券。
+      另加「天天预约领积分」「饭点领积分补贴」「每日锦囊」三组共 11 页，外加「积分明细 + 积分规则」2 页、<b>每日锦囊往期 1 页</b>。
+      <b>共 22 页</b>，弹层单独成页，点页面里的按钮可跳转。<b>「打卡记录」需求已取消</b>，对应页面不再绘制（06 号留空）。
+    </div>
+    <div class="chips">
+      <span class="chip">灰阶线框</span>
+      <span class="chip">画布 375 × 812</span>
+      <span class="chip">底部 tab：首页 / 课程 / 咨询 / 消息 / 我的</span>
+      <span class="chip">后台线框：<a href="../web/index.html" style="color:#1b4b7a">web/index.html</a></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>主流程<span>6 页 · 从「我的」进入</span></h2>
+    <div class="grid">
+      <a class="card" href="mine/mine.html">
+        <div class="top"><span class="no">21</span><b>我的 · 打卡有礼 / 优惠券两个入口</b><span class="kind">入口</span></div>
+        <em><b>主线从这里开始</b>：用户卡 + <b>两个入口</b>——<b>打卡有礼</b>（副文案「本周已打卡 X 天 · 今天打没打卡」）、<b>优惠券</b>（副文案「X 张可用 · 其中 N 天后过期」）；<b>只放这两个</b>，礼品 / 记录 / 积分不在本页露出；底部 tab「我的」高亮</em>
+      </a>
+      <a class="card" href="clockin/home.html">
+        <div class="top"><span class="no">01</span><b>打卡有礼 · 主页（我的积分 / 打卡天数 / 每日锦囊 / 积分任务）</b><span class="kind">主页</span></div>
+        <em>从 21「我的」第一行「打卡有礼」进入，<b>不再是 App 首页、也没有底部 tab</b>；顶部「我的积分 / 打卡天数」两栏，<b>点「打卡天数」进 02 打卡动作页</b>；每日锦囊单独一张卡；积分任务只剩 2 条（预约 800 / 吃饭补贴 300）</em>
+      </a>
+      <a class="card" href="clockin/clockin.html">
+        <div class="top"><span class="no">02</span><b>打卡有礼 · 打卡动作页</b><span class="kind">动作</span></div>
+        <em>从 01 主页的「打卡天数」进入；顶部<b>轮播图</b>（可点跳转）+ 一天~七天进度 + 今日音频（未签到点击收听 / 已签到点击复听）；右上角「我的礼品」、底部「活动规则」；<b>不预告礼品</b></em>
+      </a>
+      <a class="card" href="clockin/clockin-audio.html">
+        <div class="top"><span class="no">03</span><b>收听今日音频</b><span class="kind">播放</span></div>
+        <em>封面 + 进度 + 播放控制；听完<b>自动</b>记录打卡并跳打卡成功页，中途退出不计数</em>
+      </a>
+      <a class="card" href="clockin/clockin-done.html">
+        <div class="top"><span class="no">04</span><b>打卡成功</b><span class="kind">结果</span></div>
+        <em>恭喜今日打卡成功 + 本周累计 +「再累计 N 天，即可获得精美礼品」+ 查看礼品</em>
+      </a>
+      <a class="card" href="clockin/clockin-gifts.html">
+        <div class="top"><span class="no">05</span><b>我的礼品</b><span class="kind">列表</span></div>
+        <em>图片 / 优惠券两类卡片，待达标 / 已领取 / 领取失败三态；含「礼品已领完」「礼品不存在」兜底文案</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>优惠券<span>1 页</span></h2>
+    <div class="grid">
+      <a class="card" href="coupon/coupon.html">
+        <div class="top"><span class="no">22</span><b>优惠券 · 未使用 / 未生效 / 已使用 / 已过期</b><span class="kind">列表</span></div>
+        <em>三段筛选带数量；五种卡面全部画出：可用立减、可用折扣（带 3 天临期提醒）、<b>未生效</b>、<b>已使用</b>（核销时间）、<b>已过期</b>；灰化卡 + 虚线圆章区分状态；一单一张不可叠加</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>辅助页<span>1 页</span></h2>
+    <div class="grid">
+      <a class="card" href="clockin/clockin-rule.html">
+        <div class="top"><span class="no">07</span><b>规则区（02 页下半）</b><span class="kind">同页滚动</span></div>
+        <em>02 页往下滚后的规则全文，5 个章节逐字沿用 2.0：打卡规则说明 / 如何打卡 / 打卡周期 / 奖励规则（含券）/ 温馨提示；<b>06 打卡记录已取消，本号留空</b></em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>资产 · 积分<span>2 页</span></h2>
+    <div class="grid">
+      <a class="card" href="points/points.html">
+        <div class="top"><span class="no">16</span><b>积分明细</b><span class="kind">列表</span></div>
+        <em>当前可用积分（含「冻结 1,000」状态）+ 10,000 积分 = 1 元；全部 / 收入 / 支出筛选；按日期分组，收入带 +、支出带 -，待支付订单显示为灰色「冻结」</em>
+      </a>
+      <a class="card" href="points/points-rule.html">
+        <div class="top"><span class="no">17</span><b>积分规则</b><span class="kind">弹层</span></div>
+        <em>底部半屏抽屉：积分说明 / 怎么获得（一句话带过）/ 怎么抵扣（可抵所有消费、<b>下单先冻结、支付成功才扣</b>）/ 有效期（<b>读后台配置，当前到账起 12 个月</b>）/ 异常与限制。各活动怎么领看 18 / 19 / 20 页</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>积分任务 · 天天预约领积分<span>4 页 · 三种状态 + 规则</span></h2>
+    <div class="grid">
+      <a class="card" href="reserve/reserve.html">
+        <div class="top"><span class="no">08</span><b>天天预约领积分 · 未预约</b><span class="kind">进入</span></div>
+        <em>标题 + 领取播报 + 宝箱主视觉 + 9600 积分金额牌 +「立即预约领取」；不做膨胀、不做看视频加码</em>
+      </a>
+      <a class="card" href="reserve/reserve-done.html">
+        <div class="top"><span class="no">09</span><b>天天预约领积分 · 已预约</b><span class="kind">状态</span></div>
+        <em>播报变「已预约成功」，按钮变「明日领取」置灰，下方倒计时「HH:MM:SS 秒后可领取」</em>
+      </a>
+      <a class="card" href="reserve/reserve-expired.html">
+        <div class="top"><span class="no">10</span><b>天天预约领积分 · 上轮过期</b><span class="kind">弹窗</span></div>
+        <em>昨天预约没来领、后天进来弹「上轮预约过期，积分已经飞走」+ 8000 积分 + 我知道了，关掉即可重新预约</em>
+      </a>
+      <a class="card" href="reserve/reserve-rule.html">
+        <div class="top"><span class="no">18</span><b>天天预约领积分 · 规则</b><span class="kind">弹层</span></div>
+        <em>今天预约 → 次日 00:00~23:59 领 → 没领作废不补；一天只能约一次，不能取消改期，第三天弹过期提示</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>积分任务 · 饭点领积分补贴<span>4 页 · 饭点内 / 领取成功 / 等下一个饭点 / 规则</span></h2>
+    <div class="grid">
+      <a class="card" href="eat/eat.html">
+        <div class="top"><span class="no">11</span><b>饭点领积分补贴 · 饭点内可领</b><span class="kind">进入</span></div>
+        <em>早 07-09 / 午 11-13 / 晚 17-19 / 夜宵 21-23 四档卡片，当前档高亮，底部按钮「吃饭补贴」</em>
+      </a>
+      <a class="card" href="eat/eat-done.html">
+        <div class="top"><span class="no">12</span><b>饭点领积分补贴 · 领取成功</b><span class="kind">弹窗</span></div>
+        <em>点击后弹「吃饭补贴领取成功 +2688 积分」，背景按钮已置灰，改「已领，17:00 后可再领」</em>
+      </a>
+      <a class="card" href="eat/eat-off.html">
+        <div class="top"><span class="no">13</span><b>饭点领积分补贴 · 等下一个饭点</b><span class="kind">状态</span></div>
+        <em>按钮置灰 + 「下一个饭点 17:00 开启 · 还有 HH:MM:SS」；早饭已错过加删除线，午饭已领打勾</em>
+      </a>
+      <a class="card" href="eat/eat-rule.html">
+        <div class="top"><span class="no">19</span><b>饭点领积分补贴 · 规则</b><span class="kind">弹层</span></div>
+        <em>四个饭点时段、四档金额、每档一天一次、错过不补不顺延；「已按时吃饭 X 天」口径待确认</em>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>积分任务 · 每日锦囊<span>4 页 · 未翻开 / 已翻开 / 往期 / 规则</span></h2>
+    <div class="grid">
+      <a class="card" href="tips/tips.html">
+        <div class="top"><span class="no">14</span><b>每日锦囊 · 未翻开</b><span class="kind">进入</span></div>
+        <em>一张卡背，不剧透内容；底部「翻开今日锦囊」，翻开即得 400 积分，一天只能翻一次</em>
+      </a>
+      <a class="card" href="tips/tips-done.html">
+        <div class="top"><span class="no">15</span><b>每日锦囊 · 已翻开</b><span class="kind">状态</span></div>
+        <em>分类标签 + 主句 + 一句机制解释 + 10 秒动作；+400 积分到账，按钮置灰「明天再来」；下方「往期锦囊 · 全部 ›」进 23 页</em>
+      </a>
+      <a class="card" href="tips/tips-past.html">
+        <div class="top"><span class="no">23</span><b>每日锦囊 · 往期列表</b><span class="kind">列表</span></div>
+        <em><b>本轮补齐</b>：按日期倒序一行一条（日期 + 分类 + 主句），只读回看、<b>往期不补积分</b>；入口两个——01 主页「往期 ›」、15 页「全部 ›」；内容口径与后台「每日锦囊配置」一致</em>
+      </a>
+      <a class="card" href="tips/tips-rule.html">
+        <div class="top"><span class="no">20</span><b>每日锦囊 · 规则</b><span class="kind">弹层</span></div>
+        <em>00:00 更新、翻开即得 400、一天一次、往期不补分、全平台同一句；免责与转介热线</em>
+      </a>
+    </div>
+  </section>
+
+  <div class="flow">
+    <b>主线怎么走：</b>
+    <code>我的 · 打卡有礼</code> → <code>打卡有礼主页</code>（积分总览 / 打卡天数 / 锦囊 / 积分任务）→
+    点「打卡天数」→ <code>打卡动作页</code> → 点今日音频 <code>未签到，点击收听</code> →
+    <code>收听页</code> 听完 → <b>自动</b>记录打卡 → <code>打卡成功</code> → 再累计 N 天提示 →
+    <code>查看礼品</code> / <code>我的礼品</code>；右上角「活动规则」随时打开 <code>打卡规则说明</code>。
+    <br><b>领到的券在哪：</b>
+    <code>我的 · 优惠券</code> → <code>未使用</code> 里看可用券（未生效的也在这段，靠印章区分）→
+    点「去使用」进对应商品下单；用过 → <code>已使用</code>；过期 → <code>已过期</code>，不补发。
+    <br><b>积分任务怎么走：</b>
+    <code>01 主页 · 积分任务 · 去预约</code> → <code>未预约</code> 点「立即预约领取」 → <code>已预约</code>（明日领取置灰 + 倒计时）→
+    次日点领取入账；次日没来 → 后天进来弹 <code>上轮预约过期</code> → 关掉 → 重新预约下一天。
+    <br><b>吃饭补贴怎么走：</b>
+    <code>01 主页 · 积分任务 · 去领取</code> → <code>饭点内</code> 点「吃饭补贴」 → <code>领取成功弹窗</code> →
+    我知道了 → <code>按钮置灰</code>，等下一个饭点自动恢复可点。
+    <br><b>每日锦囊怎么走：</b>
+    <code>01 主页 · 每日锦囊卡</code> → <code>未翻开</code> 点「翻开今日锦囊」 → <code>已翻开</code>（内容 + 400 积分 + 明天再来）→
+    次日 00:00 回到卡背。想回看前几天的 → <code>01 主页「往期 ›」</code> 或 <code>15 页「全部 ›」</code> → <code>23 往期锦囊</code>（只读，不补分）。
+    <br><b>积分主线怎么走（App ↔ 后台）：</b>
+    <code>12 积分规则配置</code> 定兑换比例 / 上限 / 有效期 → <code>13 积分任务配置</code> 定预约 800、饭点 300、锦囊 400 →
+    用户随任务入账 → <code>16 积分明细</code> / <code>14 积分流水</code> 两边同源 → 需要补分时后台 <code>15 人工调整</code>，用户侧明细出现「人工调整 +N」。
+    <br><b>每日锦囊内容怎么走：</b>
+    后台 <code>16 每日锦囊配置</code> 建当天一条（分类 / 主句 / 解释 / 10 秒动作）→ App <code>14/15</code> 到点拉取 → <code>23 往期</code> 回看历史。
+  </div>
+
+  <div class="tip">
+    <h3>口径 & 边界</h3>
+    <ol>
+      <li>一天只有一次打卡机会，只有<b>当天音频听完</b>才算打卡成功；复听不重复计数，只改按钮文案。</li>
+      <li>周期固定<b>自然周（周一 ~ 周日）</b>，周一零点重置累计；「本周已累计 X 天」= 本周已打卡的不同日期数。</li>
+      <li>里程碑固定 <b>3 / 5 / 7 天</b> 三档，礼品由后台按周配置；达到当天自动发放，用户侧只看到「已领取」。<b>打卡页不预告各档是什么礼品</b>，只有累计天数，领到手才在「我的礼品」里看到——提前露出奖品，用户嫌不值就不打了。</li>
+      <li>领取失败（券领完 / 礼品下架）保留记录，由后台「补发」处理；用户侧同时出现兜底文案「礼品已领完」「礼品不存在」。</li>
+      <li><b>打卡整条线挂在「我的」下面</b>：<code>我的 → 打卡有礼</code> 进 <b>01 打卡有礼主页</b>（原来挂在 App 首页的那一屏：积分总览 / 打卡天数 / 锦囊 / 积分任务），
+          再从 01 的「打卡天数」进 <b>02 打卡动作页</b>。<b>App 首页不再承载任何打卡内容</b>——首页不在本次线框范围（点 tab「首页」只给提示）；
+          02 页左上角返回回 01 主页。</li>
+      <li><b>「我的」页是本线框新画的一页</b>（21）：<b>只放打卡有礼 / 优惠券两个入口</b>，礼品 / 积分<b>不在本页露出</b>——礼品从 02 动作页右上角进，积分明细从 01 主页「我的积分」进。</li>
+            <li><b>「打卡记录」需求已取消</b>：06 页不再绘制、索引留空号；礼品页右上角原「我的记录」入口已去掉，礼品与打卡进度只在 05 页看。</li>
+      <li><b>优惠券（22）</b>分<b>未使用 / 已使用 / 已过期</b>三段，<b>未生效的券留在「未使用」段内</b>，靠卡片印章和「X 月 X 日起生效」文案区分，不单开一段。
+          「已发完 / 已停用」只存在于后台，用户侧不出现；已领到手的券不因停用而失效。</li>
+      <li><b>券的使用规则</b>：一单一张、不叠加、过期作废不补发；结算页自动挑最省的一张，券码本期不做。</li>
+      <li><b>天天预约领积分</b>：今天预约 → 明天领，一天一次；预约后当天不可领，倒计时归零才变「领取积分」。</li>
+      <li>过了领取日没来即<b>过期，不补发</b>；弹窗只告知，关闭后可马上重新预约次日。金额固定，不做膨胀加码。</li>
+      <li><b>饭点领积分补贴</b>：早 07-09 / 午 11-13 / 晚 17-19 / 夜宵 21-23，<b>一档一天一次</b>；饭点外按钮置灰。</li>
+      <li>领完当前档即置灰，<b>等下一个饭点自动恢复</b>；错过的档不补发，也不影响其它档。</li>
+      <li>全站统一叫<b>积分</b>，不再出现「金币」字样。</li>
+      <li><b>积分明细与 01 页「我的积分」同源实时</b>；所有积分变动必须落<b>流水</b>（类型 / 正负 / 业务号 / 时间 / 变动后余额）并要求幂等，<b>不能只存余额</b>。</li>
+      <li>明细里<b>支出用浅色 + 负号，不用红字</b>；积分抵扣失败要补一条退回记录，不能直接把余额改回来。</li>
+      <li><b>规则分五份，各归各位</b>：积分本身（17 页）讲怎么算钱 / 怎么抵 / 多久过期；各活动怎么领各自一份——
+          <b>打卡礼品 07 页、预约 18 页、吃饭补贴 19 页、每日锦囊 20 页</b>。活动页里的「规则」只指向自己那一份，
+          不要把十几条塞进同一个弹层。</li>
+      <li>规则页里的数字（金额 / 时段 / 兑换比例 / 有效期）全部读<b>后台同一份配置</b>，页面不写死；改一次配置，五份规则页同时生效。
+                <b>当前有效期 = 到账起 12 个月</b>（后台「积分规则配置」可调 1~36 个月，没有别的方案），
+                所以 17 页第 5 条句式固定、只有数字变。另外 16 页「只展示近 12 个月」是<b>查询窗口</b>，与有效期无关。</li>
+      <li>打卡有礼的规则（07 页）只讲礼品和券，<b>不并入积分规则</b>：打卡不产生积分，混在一起用户会以为打卡也给积分。</li>
+      <li><b>每日锦囊</b>：一天一条、一天翻一次、固定 400 积分；<b>不做随机、不做连击翻倍</b>（第一版只验证用户会不会每天来翻）。
+          <b>往期可回看但不再给积分</b>（23 页），内容与后台「每日锦囊配置」同一份，后台改失效不影响历史回看。</li>
+      <li>锦囊内容<b>不是金句，是可执行的小提示</b>：场景 + 一句机制解释 + 一个 10 秒动作，40 字以内；不做诊断、不涉及用药、不写「一切都会好起来」。</li>
+      <li><b>本期不上「做题领积分」</b>：量表数据会被奖励污染，还会诱导焦虑用户反复自评；<b>「新用户推广」</b>放第二版（拉新易被小号刷）。</li>
+      <li>直接访问 <code>clockin/clockin.html</code> 这类地址也能打开，方便单页发给别人看。</li>
+      <li>目录按功能分包：<code>clockin/</code>（打卡有礼主页 01 + 动作页 02 + 音频 / 结果 / 礼品 / 规则）、<code>mine/</code>（我的）、<code>coupon/</code>（优惠券）、
+          <code>reserve/</code>、<code>eat/</code>、<code>tips/</code>、<code>points/</code>；
+          <code>app</code> 根目录只保留 <code>index.html</code> 一个入口 + <code>wf.css</code> / <code>wf.js</code>。</li>
+    </ol>
+  </div>
+
+  <footer>
+    <span>心通通用户端 · 每日打卡线框图</span>
+    <span>灰阶线框，仅表达结构与层级，不代表视觉样式</span>
+  </footer>
+</div>
+</body></html>

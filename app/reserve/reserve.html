@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>天天预约领积分 · 未预约</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">08 / App · 积分任务</span><h1>天天预约领积分 · 状态一：未预约（进入页）</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back" data-back="clockin/home.html">‹</span><span class="act"><span class="bdg">6</span>规则</span></div>
+      <div class="screen flow" style="top:88px;padding-bottom:126px">
+
+        <div class="rsv-head">
+          <h2><span class="bdg">1</span>天天预约领积分</h2>
+          <div class="feed"><i></i><span class="bdg">2</span>小*** 领取了 8464 积分</div>
+        </div>
+
+        <div class="visual">
+          <span><span class="bdg">3</span>主视觉：宝箱 + 光台<br>（运营图，此处仅占位）</span>
+        </div>
+
+        <div class="amount"><b><span class="bdg">4</span>9600</b><span>积分</span></div>
+      </div>
+
+      <div class="dock" style="border-top:0;padding-bottom:22px">
+        <div class="pbtn"><span class="bdg">5</span>立即预约领取</div>
+        <div class="rsv-tip" style="margin-top:9px"><span class="bdg">7</span>今天预约，明天一键领积分</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 标题固定<b>「天天预约领积分」</b>，页面内大字居中，顶部导航不再重复标题。</li>
+        <li><b>2</b> 顶部滚动播报条：昵称打码 + 结果（「领取了 xxxx 积分」/「已预约成功」），3 秒轮播，纯展示不可点；无数据时整条隐藏。</li>
+        <li><b>3</b> 主视觉 = 宝箱 + 光台（运营图），线框只占位；点击不响应。</li>
+        <li><b>4</b> 金额 = <b>明天可领的积分</b>，取后台配置的固定值，不受其它行为影响。</li>
+        <li><b>5</b> 主按钮（未预约态）<b>「立即预约领取」</b>：点击 → 变「明日领取」置灰 + 倒计时，见 09 页。</li>
+      </ol>
+      <ol start="6" style="margin-top:6px">
+        <li><b>6</b> 右上「规则」打开 <b>18 页预约规则弹层</b>（怎么预约、次日怎么领、过期作废都在里面）；返回键回首页。</li>
+        <li><b>7</b> 底部提示固定<b>「今天预约，明天一键领积分」</b>，不用来展示状态。</li>
+      </ol>
+      <div class="block">
+        <h3>本期不做「已膨胀」</h3>
+        <div class="wtip">
+          设计稿里金额牌上方的「已膨胀 1600 金币」气泡、以及右侧「看视频领」浮层都属于<b>膨胀加码</b>，本期不做：
+          金额固定、没有膨胀入口、没有看视频加码。若「看视频领」其实是独立任务，再单独补一页。
+        </div>
+      </div>
+      <div class="block">
+        <h3>状态流转</h3>
+        <div class="wtip">
+          今天未预约 →「立即预约领取」（本页）｜今天已预约 →「明日领取」置灰 + 倒计时（09）｜
+          次日可领 →「领取积分」点击入账（本期未画）｜昨天预约今天没来 → 后天进来弹过期提示，关掉后可重新预约明天（10）。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 积分任务线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = { '立即预约领取': 'reserve/reserve-done.html', '规则': 'reserve/reserve-rule.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>饭点领积分补贴 · 等待下一个饭点</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">13 / App · 积分任务</span><h1>饭点领积分补贴 · 状态三：已领置灰 · 等下一个饭点</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">12:05<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back" data-back="clockin/home.html">‹</span><span class="act"><span class="bdg">7</span>规则</span></div>
+      <div class="screen flow" style="top:88px;padding-bottom:120px">
+
+        <div class="rsv-head">
+          <h2>饭点领积分补贴</h2>
+        </div>
+
+        <div class="visual" style="height:250px;position:relative">
+          <span>主视觉：汉堡 + 小摊<br>（运营图，此处仅占位）</span>
+          <span style="position:absolute;left:22px;right:22px;bottom:40px;height:28px;background:#2b2f36;color:#fff;
+                       border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px">下一个饭点 17:00 开启</span>
+        </div>
+
+        <div class="eat-bar">
+          <span><span class="bdg">5</span>已按时吃饭 0 天</span>
+        </div>
+
+        <div class="eat-grid">
+          <div class="eat-card miss">
+            <div class="k">早饭</div><div class="v">1288</div><div class="t">07:00 ~ 09:00</div>
+          </div>
+          <div class="eat-card done">
+            <div class="k">午饭<span class="bdg">3</span></div><div class="v">✓</div><div class="t">11:00 ~ 13:00</div>
+          </div>
+          <div class="eat-card"><div class="k">晚饭</div><div class="v">1288</div><div class="t">17:00 ~ 19:00</div></div>
+          <div class="eat-card"><div class="k">夜宵<span class="bdg">4</span></div><div class="v">788</div><div class="t">21:00 ~ 23:00</div></div>
+        </div>
+      </div>
+
+      <div class="dock" style="border-top:0;padding-bottom:22px">
+        <div class="pbtn hold"><span class="bdg">1</span>已领，17:00 后可再领</div>
+        <div class="rsv-tip" style="margin-top:9px"><span class="bdg">2</span>下一个饭点 17:00 开启 · 还有 04:55:00</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> <b>按钮置灰态</b>：本时段领完后，文案变「已领，17:00 后可再领」，<b>下一个饭点未到之前点了没反应</b>（不给弹窗、不给 toast）。</li>
+        <li><b>2</b> 提示行改<b>「下一个饭点 17:00 开启 · 还有 HH:MM:SS」</b>，每秒刷新；归零后按钮<b>自动恢复</b>「吃饭补贴」可点，不用下拉刷新。</li>
+        <li><b>3</b> 已领的档：打勾 + 灰字，灰底。</li>
+        <li><b>4</b> 还没到的档：显示金额（灰），到点自动变可领高亮。</li>
+      </ol>
+      <ol start="5" style="margin-top:6px">
+        <li><b>5</b> 错过的档：<b>金额加删除线</b>（早饭 09:00 前没领），hover / 点击提示「早饭已错过，不补发」。</li>
+        <li><b>6</b> 「已按时吃饭 X 天」随领取增加：四档全领记 1 天（口径待确认），只是展示，不影响补贴金额。</li>
+        <li><b>7</b> 返回键回首页；「规则」打开 19 页饭点规则弹层（四个饭点、金额、错过不补）。</li>
+      </ol>
+      <div class="block">
+        <h3>同一页的其它进入时机</h3>
+        <div class="wtip">
+          不在饭点（比如 15:20）进页面：画面<b>完全一样</b>，只是按钮已经灰着、提示「下一个饭点 17:00 开启」，
+          所以 11 / 13 两页其实是同一个页面的两种时刻，开发只做一页、靠时间算。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 积分任务线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = { '规则': 'eat/eat-rule.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

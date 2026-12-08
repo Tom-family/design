@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>补发礼品 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">08 / 服务管理 · 每日打卡</span><h1>每日打卡 · 补发礼品（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame"><div class="shell" style="position:relative">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+                      <div class="nav">每日打卡</div>
+        <div class="nav sub">音频配置</div><div class="nav sub">礼品配置</div><div class="nav sub on">打卡记录</div>
+        <div class="nav">积分管理</div>
+        <div class="nav sub">积分规则</div><div class="nav sub">积分任务配置</div><div class="nav sub">积分流水</div><div class="nav sub">每日锦囊配置</div>
+        <div class="nav">服务管理</div>
+        <div class="nav sub">优惠券配置</div><div class="nav sub">轮播图配置</div>
+
+    </div>
+    <div class="main" style="margin-left:220px;opacity:.45">
+      <div class="crumb">服务管理 / 每日打卡 / 打卡记录</div>
+      <table class="wf"><thead><tr><th style="width:86px">用户名称</th><th style="width:116px">手机号</th><th style="width:104px">打卡日期</th><th style="width:150px">打卡周期</th><th style="width:86px">当周累计</th><th style="width:92px">领取状态</th></tr></thead>
+        <tbody><tr><td>武清和</td><td class="mono">13701366635</td><td class="mono">2026-12-03</td><td class="mono">2026-11-30 ~ 12-06</td><td>3 天</td><td>领取失败</td></tr>
+        <tr><td>郑晏宁</td><td class="mono">13366025589</td><td class="mono">2026-12-01</td><td class="mono">2026-11-30 ~ 12-06</td><td>7 天</td><td>领取失败</td></tr></tbody></table>
+    </div>
+    <div class="mask"></div>
+    <div class="modal" style="width:1000px;top:48px">
+      <div class="mh"><span class="bdg">1</span>礼品选择（补发）<span class="x">✕</span></div>
+      <div class="mb">
+        <div class="infogrid">
+          <div class="ir"><span class="ik">用户</span><span class="iv">武清和 · 13701366635</span></div>
+          <div class="ir"><span class="ik">打卡日期</span><span class="iv mono">2026-12-03（周期 2026-11-30 ~ 12-06）</span></div>
+          <div class="ir"><span class="ik">当周累计</span><span class="iv">3 天（已达 3 天档）</span></div>
+          <div class="ir"><span class="ik">原礼品</span><span class="iv">2002 · 优惠券 · 心理课 9 折券（领取失败）</span></div>
+        </div>
+        <table class="wf mini">
+          <thead><tr>
+            <th style="width:44px"><span class="bdg">2</span></th><th style="width:120px">礼品ID</th><th style="width:240px">礼品标题</th>
+            <th style="width:90px">礼品类型</th><th style="width:180px">打卡周期</th><th style="width:100px">礼品等级</th><th style="width:110px">有效状态</th>
+          </tr></thead>
+          <tbody>
+            <tr><td><span class="cb"></span></td><td class="mono">2001</td><td>治愈系插画壁纸</td><td>图片</td>
+              <td class="mono">2026-11-30 ~ 12-06</td><td>3 天</td><td><span class="tag dark">生效中</span></td></tr>
+            <tr><td><span class="cb on"></span></td><td class="mono">2002</td><td><span class="bdg">3</span>心理课 9 折券</td><td>优惠券</td>
+              <td class="mono">2026-11-30 ~ 12-06</td><td>5 天</td><td><span class="tag dark">生效中</span></td></tr>
+            <tr><td><span class="cb"></span></td><td class="mono">2008</td><td>心币 20 枚兑换券</td><td>优惠券</td>
+              <td class="mono">2026-11-30 ~ 12-06</td><td>7 天</td><td><span class="tag dark">生效中</span></td></tr>
+          </tbody>
+        </table>
+        <div class="hintbar" style="margin-top:14px"><span class="bdg">4</span>列表只出<b>该记录所属周期</b>（2026-11-30 ~ 12-06）配置的礼品，跨周期的礼品不出现在这里；<b>单选</b>，勾选后需点「确定」才真正补发。</div>
+        <div class="hintbar" style="margin-top:8px"><span class="bdg">5</span>补发成功后：本条记录状态由<b>领取失败 → 已领取</b>，礼品取自本次选择（允许跨档选择，如 3 天记录补 5 天档的券），并写入操作日志。</div>
+      </div>
+      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>确定</div></div>
+    </div>
+  </div>
+  <div class="statebar">
+    <span><span class="bdg">7</span>未选中即确定：提示「请选择一个礼品」</span>
+    <span><span class="bdg">8</span>该周期无礼品：空态提示</span>
+    <span><span class="bdg">9</span>重复点确定：按钮 loading 防重复</span>
+  </div></div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 入口只在列表「领取失败」行的「发放」，宽 1000；顶部只读回显本条记录，避免补错人。</li>
+    <li><b>2</b> 礼品列表按<b>记录所属打卡周期</b>过滤，展示礼品ID、标题、类型、周期、等级、有效状态；<b>单选</b>（勾一行自动取消上一行）。</li>
+    <li><b>3</b> <b>允许补发同周期的任意档礼品</b>，不强制等于原礼品档位：原券失效、原图下架时运营可用别的礼品顶上，用户侧只看「已领取」。</li>
+  </ol><ol>
+    <li><b>4</b> 数据范围以记录里的周期字段为准，<b>不是</b>按当前时间推算；跨周期补发需改数据，不在后台开放。</li>
+    <li><b>5</b> 补发成功后记录刷新，状态变「已领取」、礼品ID / 标题变为本次选的；该动作会记入操作日志（谁、何时、给谁补了什么）。</li>
+    <li><b>6</b> 确定：调用补发接口（记录ID + 礼品ID + 用户ID），成功 toast「补发成功」并关闭；失败提示原因且不关闭。</li>
+    <li><b>7</b> 未选礼品直接确定：toast「请选择一个礼品」，弹窗保留。</li>
+    <li><b>8</b> 该周期一条礼品都没配：表格区「该周期暂无可补发礼品，请先在礼品配置里新增」。</li>
+    <li><b>9</b> 网络慢时按钮置 loading 并禁用，防连点导致重复发放。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }</style>
+<script>window.WF_PAGE = { '✕': 'clockin/record.html', '取消': 'clockin/record.html', '确定': 'clockin/record.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

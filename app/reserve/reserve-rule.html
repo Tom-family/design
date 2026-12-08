@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>天天预约领积分 · 规则弹层</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">18 / App · 积分任务</span><h1>天天预约领积分 · 规则（底部弹层）</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back" data-back="reserve/reserve.html">‹</span><span class="act">规则</span></div>
+      <div class="screen" style="top:88px">
+        <div class="rsv-head" style="opacity:.75">
+          <h2>天天预约领积分</h2>
+          <div class="feed"><i></i>小*** 领取了 8464 积分</div>
+        </div>
+        <div class="visual" style="opacity:.6">
+          <span>主视觉：宝箱 + 光台<br>（运营图，此处仅占位）</span>
+        </div>
+        <div class="amount" style="opacity:.6"><b>9600</b><span>积分</span></div>
+      </div>
+
+      <div class="mask" data-go="reserve/reserve.html"></div>
+
+      <div class="sheet" style="height:500px">
+        <div class="sheet-h"><span class="bdg">1</span>规则<span class="x"><span class="bdg">2</span>✕</span></div>
+        <div class="rule">
+          <ol style="list-style:decimal">
+            <li><b>活动时间：</b>长期有效，按自然日 <b>00:00</b> 切换，一天一轮。</li>
+            <li><b>如何预约：</b>在「天天预约领积分」点<b>「立即预约领取」</b>即完成预约，<b>当天只能预约 1 次</b>；
+                预约后按钮变「明日领取」并倒计时，不能重复预约、不能取消、不能改期。</li>
+            <li><b>如何领取：</b>预约后的<b>次日 00:00 ~ 23:59</b>，回首页「积分任务」点<b>「去领取」</b>，
+                积分即时到账。金额为页面显示的固定值（示例 9600），以后台配置为准。</li>
+            <li><b>过期：</b>次日 23:59 前没来领，这一轮<b>作废、不补发</b>；第三天进页面会弹一次「上轮预约过期」提示，
+                关掉后可立即重新预约下一天。</li>
+            <li><b>限制：</b>一个账号每天最多预约 1 次；过期不影响打卡天数与其它积分任务；不叠加「膨胀加码」「看视频翻倍」。</li>
+            <li><b>积分说明：</b>领到的是积分（<b>10,000 积分 = 1 元</b>），使用与有效期见「积分明细 → 规则」。</li>
+          </ol>
+        </div>
+        <div class="pbtn" style="margin-top:14px"><span class="bdg">3</span>知道了</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 本页只讲<b>这一件事怎么领</b>：预约 → 次日领 → 过期作废。积分是什么、怎么抵、有效期，统一放 17 页积分规则，
+            这里只在最后一条留一句指引，<b>不重复抄一遍</b>。</li>
+        <li><b>2</b> 关闭方式三种：✕ / 点遮罩 / 「知道了」，关闭后回到<b>打开它的那一页</b>（08、09、10 三页都可能打开它）。</li>
+        <li><b>3</b> 「知道了」只关闭弹层，不跳转；弹层打开期间背景不可滚动。</li>
+      </ol>
+
+      <div class="block">
+        <h3>为什么规则要拆成两份</h3>
+        <div class="wtip">
+          17 页讲<b>积分本身</b>（怎么算钱、怎么抵、多久过期、异常怎么办），这一页讲<b>预约这个动作</b>（几点预约、什么时候领、过期算谁的）。
+          合成一页会变成十几条，用户在「预约页」点开规则，看到的却是「有效期 12 个月」这种跟他此刻无关的内容，看不完就关了。<br>
+          但两份规则里的<b>数字必须同源</b>：预约金额只在后台配一次，两页都读它，不能一边 9600 一边 8000。
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>金额口径要先统一（现在三处不一致）</h3>
+        <div class="wtip">
+          首页积分任务写 <b>800</b>、预约页金额牌写 <b>9600</b>、过期弹窗写 <b>8000</b>——都是占位值，开发前必须定一个数并只配一处。
+          建议：金额牌 <b>用同一个字段</b>（预约可领积分），过期弹窗显示「他这一轮没领到的那个数」，不要另配一个常量。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 积分任务线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = { '知道了': 'reserve/reserve.html', '✕': 'reserve/reserve.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

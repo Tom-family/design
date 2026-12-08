@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑优惠券 · 服务管理</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">11 / 服务管理 · 打卡有礼</span><h1>服务管理 · 新增 / 编辑优惠券（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame"><div class="shell" style="position:relative">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+                      <div class="nav">每日打卡</div>
+        <div class="nav sub">音频配置</div><div class="nav sub">礼品配置</div><div class="nav sub">打卡记录</div>
+        <div class="nav">积分管理</div>
+        <div class="nav sub">积分规则</div><div class="nav sub">积分任务配置</div><div class="nav sub">积分流水</div><div class="nav sub">每日锦囊配置</div>
+        <div class="nav">服务管理</div>
+        <div class="nav sub on">优惠券配置</div><div class="nav sub">轮播图配置</div>
+
+    </div>
+    <div class="main" style="margin-left:220px;opacity:.45">
+      <div class="crumb">服务管理 / 优惠券配置 / 新增优惠券</div>
+      <table class="wf"><thead><tr><th style="width:86px">券ID</th><th style="width:190px">券名称</th><th style="width:70px">类型</th><th style="width:180px">优惠内容</th><th style="width:180px">适用服务</th><th style="width:96px">状态</th></tr></thead>
+        <tbody><tr><td class="mono">3001</td><td>心理学入门课 10 元券</td><td>立减</td><td>立减 ¥10，无门槛</td><td>课程购买</td><td><span class="tag dark">生效中</span></td></tr>
+        <tr><td class="mono">3002</td><td>心理课 9 折券</td><td>折扣</td><td>全场 9 折</td><td>课程购买</td><td><span class="tag dark">生效中</span></td></tr>
+        <tr><td class="mono">3003</td><td>测评题 8 折券</td><td>折扣</td><td>全场 8 折</td><td>测试题购买</td><td><span class="tag dark">生效中</span></td></tr></tbody></table>
+    </div>
+    <div class="mask"></div>
+    <div class="modal" style="width:860px;top:10px">
+      <div class="mh"><span class="bdg">1</span>新增优惠券<span class="x">✕</span></div>
+      <div class="mb" style="padding:10px 16px 2px">
+
+        <div class="blk">
+          <h4>基本信息</h4>
+          <div class="frow" style="margin-bottom:7px"><span class="lbl req">券名称</span>
+            <div class="inp" style="flex:1"><span class="bdg">2</span>请输入优惠券名称，20 字以内</div>
+          </div>
+          <div class="frow" style="margin-bottom:7px"><span class="lbl req">使用时间</span>
+            <div class="inp mono" style="flex:none;width:164px"><span class="bdg">3</span>2026-12-01 00:00</div>
+            <span class="lbl" style="width:auto">~</span>
+            <div class="inp mono" style="flex:none;width:164px">2027-06-30 23:59</div>
+            <span class="txt">券的有效期，与打卡周期无关</span>
+          </div>
+          <div class="frow" style="margin-bottom:7px"><span class="lbl req">总发放量</span>
+            <div class="inp" style="flex:none;width:120px"><span class="bdg">4</span>1000</div>
+            <span class="txt">张</span>
+            <span class="txt">所有用户累计可发出的上限，发完自动置为「已发完」</span>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h4><span class="bdg">4</span>优惠设置</h4>
+          <div class="ccards">
+            <div class="ccard on">
+              <div class="ctitle"><span class="dot"></span>立减券</div>
+              <div class="cline"><span class="bdg">5</span>无门槛减
+                <div class="inp" style="width:78px">10</div> 元</div>
+            </div>
+            <div class="ccard">
+              <div class="ctitle"><span class="dot"></span>折扣券</div>
+              <div class="cline">无门槛打
+                <div class="inp" style="width:78px">9</div> 折</div>
+            </div>
+          </div>
+          <div class="wtip" style="margin:7px 0 6px">两张卡<b>二选一</b>；要加「满 X 元可用」这类条件，直接在这个卡片里补一行，<b>不动别的分区</b>。</div>
+        </div>
+
+        <div class="blk" style="margin-bottom:0">
+          <h4><span class="bdg">6</span>适用商品</h4>
+          <div class="frow" style="margin-bottom:2px"><span class="lbl req">商品类型</span>
+            <span class="bdg">7</span>
+            <div class="radios" style="flex:none">
+              <div class="rd on"><span class="dot"></span>课程</div>
+              <div class="rd"><span class="dot"></span>咨询</div>
+              <div class="rd"><span class="dot"></span>测试</div>
+              <div class="rd"><span class="dot"></span>1V1 解析</div>
+              <div class="rd"><span class="dot"></span>详细报告</div>
+            </div>
+            <span class="txt">单选 · 一张券只命中一个类型</span>
+          </div>
+        </div>
+
+        <div class="hintbar" style="margin-top:9px"><span class="bdg">8</span>列表里的<b>未生效 / 生效中 / 已过期 / 已发完</b>全部由<b>使用时间 + 总发放量</b>推导，<b>不人工选</b>。</div>
+        <div class="hintbar" style="margin-top:7px;margin-bottom:7px"><span class="bdg">9</span>已被礼品引用的券：<b>优惠设置</b>与<b>商品类型</b>锁定，只允许延长使用时间、加发放量、改说明。</div>
+      </div>
+      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">10</span>确定</div></div>
+    </div>
+  </div>
+  <div class="statebar">
+    <span><span class="bdg">11</span>查看态：全字段只读</span>
+    <span><span class="bdg">12</span>校验失败：红字 + 聚焦</span>
+    <span><span class="bdg">13</span>未选类型：拦截</span>
+  </div></div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 弹窗分三个<b>固定分区</b>：<b>基本信息 / 优惠设置 / 适用商品</b>，后续加字段一律往对应区里补行，不重排版。本期只画打卡用得到的：<b>领取方式、领取限制、适用范围（指定商品 / 指定类型）三行不画</b>，位置留在「基本信息」与「适用商品」两区里。</li>
+    <li><b>2</b> 券名称必填、20 字以内；同名不做唯一性校验（ID 才唯一），列表按名称模糊搜。</li>
+    <li><b>3</b> 使用时间 = <b>券本身的有效期</b>，精确到分钟，结束必须晚于开始；用户领到后按这个时间过期，<b>与打卡周期无关</b>。</li>
+    <li><b>4</b> 总发放量必填、正整数：所有用户累计可领的上限，<b>发满后状态自动转「已发完」</b>，不再出现在礼品选券列表。</li>
+  </ol><ol>
+    <li><b>5</b> 优惠设置区是<b>两张卡片单选</b>：立减券 / 折扣券，选中哪张就只按哪种算，<b>不做折上折、也不能同时选</b>。以后要加满减门槛，就在这张卡里补一行「满 X 元可用」，不动别的分区。</li>
+    <li><b>6</b> 立减填金额（元，&gt; 0）；折扣填折数（0.1 ~ 9.9，不允许 10 折）。</li>
+    <li><b>7</b> 商品类型<b>单选</b>：一张券只命中一个商品类型，不给多选。五个值是后台通用字典（课程 / 咨询 / 测试 / 1V1 解析 / 详细报告）；打卡规则页写的是课程、测试题、报告解锁、1V1 解析，「咨询」留作后续拓展位，默认不选。</li>
+    <li><b>8</b> 券状态全部推导，不给人选：未到时间 = 未生效、区间内 = 生效中、过了 = 已过期、发放量领满 = 已发完。</li>
+  </ol><ol>
+    <li><b>9</b> 被礼品引用的券：<b>优惠设置与商品类型锁定</b>，只能延长使用时间、加大总发放量、改说明；要换优惠口径请新建券再到礼品里重新选。</li>
+    <li><b>10</b> 确定前做前端校验 + 服务端二次校验；重复提交按钮 loading 并禁用。保存成功回列表 toast「保存成功」。</li>
+    <li><b>11</b> 查看态：全字段置灰只读，底部只剩「关闭」。</li>
+    <li><b>12</b> 校验失败：字段下方红字说明 + 自动聚焦第一个错误项，弹窗不关闭。</li>
+    <li><b>13</b> 结束时间早于开始时间、商品类型未选、总发放量填 0 或非数字，均在提交时拦截。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 服务管理线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
+  .blk { border: 1px solid #e3e6ea; border-radius: 4px; padding: 10px 14px 2px; margin-bottom: 8px; }
+  .blk h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; padding-left: 9px;
+            border-left: 3px solid #2b2f36; line-height: 1.1; }
+  .ccards { display: flex; gap: 12px; }
+  .ccard { flex: 1; border: 1px solid #dfe3e8; border-radius: 4px; padding: 7px 12px 6px; }
+  .ccard.on { border-color: #2b2f36; background: #fbfcfd; }
+  .ctitle { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: #3d444c; }
+  .ctitle .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #b6bcc4; background: #fff; flex: none; }
+  .ccard.on .ctitle .dot { border: 4px solid #2b2f36; }
+  .cline { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5a6169; margin-top: 6px; }
+  .cline .inp { height: 28px; padding: 0 8px; font-size: 12px; }
+  .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #4a5158; }</style>
+<script>window.WF_PAGE = { '✕': 'clockin/coupon-list.html', '取消': 'clockin/coupon-list.html', '确定': 'clockin/coupon-list.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>打卡成功 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">04 / App · 每日打卡</span><h1>打卡成功（结果页）</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back" data-back="clockin/clockin.html">‹</span>打卡成功<span class="act">完成</span></div>
+      <div class="screen flow" style="top:88px;padding-bottom:96px">
+
+        <div class="donehero">
+          <div class="ic"><span class="bdg">1</span>✓</div>
+          <h2><span class="bdg">2</span>恭喜，今日打卡成功！</h2>
+          <div class="sub">本周您已累计打卡 <b>3</b> 天，继续保持～</div>
+        </div>
+
+        <div class="infobox">
+          <div class="r"><span class="k">打卡日期</span><span class="v mono">2026-12-04</span></div>
+          <div class="r"><span class="k">所属周期</span><span class="v mono">2026-12-01 ~ 12-07</span></div>
+          <div class="r"><span class="k">当周累计</span><span class="v"><b>3</b> 天</span></div>
+          <div class="r"><span class="k">今日礼品</span><span class="v">治愈系插画壁纸<span class="tag dark">已领取</span></span></div>
+        </div>
+
+        <div class="card" style="margin:14px 16px 0;padding:14px">
+          <div style="font-size:12.5px;line-height:1.8">
+            <span class="bdg">3</span>再累计打卡 <b>2</b> 天，即可获得「<b>心理课 9 折券</b>」
+          </div>
+          <div class="progress" style="margin:12px 0 0"><div class="in" style="width:43%"></div></div>
+          <div class="wtip" style="margin-top:8px">3 / 5 天 · 本周还剩 4 天，还来得及</div>
+        </div>
+
+        <div class="card" style="margin:10px 16px 0;padding:12px;background:#fafbfc">
+          <div class="wtip" style="line-height:1.9">
+            <span class="bdg">4</span>本周累计到 7 天时，这段换成「本周任务已完成，下周继续」，不再提示「再累计」。
+          </div>
+        </div>
+
+        <div class="pointline" style="text-align:left">
+          <span class="bdg">5</span>礼品发放失败的兜底：今日礼品处显示「领取失败」，并 toast
+          「礼品已领完」/「礼品不存在」；记录保留，后台可补发。
+        </div>
+      </div>
+
+      <div class="dock">
+        <div class="pbtn"><span class="bdg">6</span>查看礼品</div>
+        <div class="pbtn line" style="margin-top:8px;height:40px;font-size:13.5px">返回打卡页</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 成功态图标，纯装饰；不要放动效遮住文案。</li>
+        <li><b>2</b> 主文案固定<b>「恭喜，今日打卡成功！」</b>；副文案「本周您已累计打卡 X 天」中的 X 为<b>含今天</b>的本周累计天数。</li>
+        <li><b>3</b> 下一档提示 = 大于当前累计值的最小档（3 → 5 → 7），N = 目标档 − 当前累计；
+            本周该档未配礼品时跳过，直接提示再下一档；三档都已领完时不出此卡片。</li>
+      </ol>
+      <ol start="4" style="margin-top:6px">
+        <li><b>4</b> 累计 7 天（本周满档）文案换成「本周任务已完成，下周继续」，不再显示进度条。</li>
+        <li><b>5</b> 发奖失败不改打卡结果：打卡记录照常写入，礼品状态为<b>领取失败</b>，用户可见兜底文案，
+            由后台「打卡记录 → 发放」补发，补发后用户侧变「已领取」。</li>
+        <li><b>6</b> 「查看礼品」→ 我的礼品（05）；「返回打卡页」→ 打卡主页（02），此时今日音频卡已是「已签到，点击复听」态。</li>
+      </ol>
+      <div class="block">
+        <h3>文案来源</h3>
+        <div class="wtip">
+          APK 2.5.6.2 字符串：<span class="mono">恭喜,今日打卡成功！</span> /
+          <span class="mono">本周您已累计打卡</span> /
+          <span class="mono">再累计打卡%d天，即可获得精美礼品</span> /
+          <span class="mono">查看礼品</span>；本线框把「精美礼品」替换为具体礼品名，便于用户知道差什么。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = { '完成': 'clockin/clockin.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

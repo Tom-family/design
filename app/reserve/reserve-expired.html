@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>天天预约领积分 · 上轮过期</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">10 / App · 积分任务</span><h1>天天预约领积分 · 状态三：上轮预约过期（后天进来）</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back">‹</span><span class="act">规则</span></div>
+      <div class="screen flow" style="top:88px;padding-bottom:126px">
+
+        <div class="rsv-head">
+          <h2>天天预约领积分</h2>
+          <div class="feed"><i></i>小*** 领取了 8464 积分</div>
+        </div>
+
+        <div class="visual">
+          <span>主视觉：宝箱 + 光台<br>（运营图，此处仅占位）</span>
+        </div>
+
+        <div class="amount"><b>9600</b><span>积分</span></div>
+      </div>
+
+      <div class="dock" style="border-top:0;padding-bottom:22px">
+        <div class="pbtn">立即预约领取</div>
+        <div class="rsv-tip" style="margin-top:9px">今天预约，明天一键领积分</div>
+      </div>
+
+      <div class="mask" data-go="reserve/reserve.html"></div>
+
+      <div class="pop" style="width:300px;top:156px">
+        <div class="ic"><span class="bdg">1</span></div>
+        <h3><span class="bdg" style="background:#2b2f36;color:#fff">2</span>上轮预约过期，积分已经飞走</h3>
+        <div class="bigamount"><span class="bdg" style="background:#2b2f36;color:#fff">3</span>8000<small>积分</small></div>
+        <div class="pbtn" style="width:100%"><span class="bdg">4</span>我知道了</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 弹窗图标：运营图（带翅膀的积分币），线框占位。</li>
+        <li><b>2</b> 标题固定<b>「上轮预约过期，积分已经飞走」</b>：昨天预约了、当天没来领，<b>后天再进页面</b>才弹。</li>
+        <li><b>3</b> 数字 = <b>上轮没领到的积分</b>，只告知、<b>不补发</b>。</li>
+        <li><b>4</b> 「我知道了」关闭弹窗，回到<b>未预约态</b>，可立刻重新预约明天的积分（即用户说的“继续重新预约下一天”）。</li>
+      </ol>
+      <ol start="5" style="margin-top:6px">
+        <li><b>5</b> 关闭方式：点「我知道了」或点遮罩，两者等价。</li>
+        <li><b>6</b> <b>只弹一次</b>：关闭后本次进入不再弹；再经历一轮过期，下次进来再弹。</li>
+        <li><b>7</b> 弹窗出现时背景（含底部按钮）压暗且不可点，必须先关弹窗。</li>
+      </ol>
+      <div class="block">
+        <h3>时间口径</h3>
+        <div class="wtip">
+          「今天 / 明天」按自然日 00:00 切；预约当日 00:00 ~ 23:59 有效，次日 00:00 ~ 23:59 可领；
+          过了次日 23:59 未领即视为过期，从第三天起进页面弹本页。过期不影响打卡天数与其它积分任务。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 积分任务线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = { '立即预约领取': 'reserve/reserve-done.html', '我知道了': 'reserve/reserve.html', '规则': 'reserve/reserve-rule.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

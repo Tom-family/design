@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>收听今日音频 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">03 / App · 每日打卡</span><h1>收听今日音频（已听完态）</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="navbar"><span class="back" data-back="clockin/clockin.html">‹</span>今日音频<span class="act">活动规则 ›</span></div>
+      <div class="screen flow" style="top:88px;padding-bottom:86px">
+
+        <div class="player" style="margin-top:6px">
+          <div class="cover"><span class="bdg">1</span>音频封面</div>
+          <div class="t"><span class="bdg">2</span>正念呼吸练习 · 第 4 天</div>
+          <div class="s">打卡日期 2026-12-04 · 时长 06:32</div>
+          <div class="track"><div class="in" style="width:100%"></div></div>
+          <div class="times"><span class="mono">06:32</span><span class="r mono">06:32</span></div>
+          <div class="ctrl">
+            <div class="b"><span class="bdg">3</span>−15s</div>
+            <div class="b main"><span class="bdg">4</span>▶</div>
+            <div class="b"><span class="bdg">5</span>+15s</div>
+          </div>
+        </div>
+
+        <div class="pointline" style="margin-top:10px">
+          <span class="bdg">6</span><b>听完音频，自动记录打卡</b><br>
+          播到结尾才算听完；拖到末尾不算。
+        </div>
+
+        <div class="card" style="margin:10px 16px 0;padding:10px">
+          <div class="wtip" style="line-height:1.8">
+            <span class="bdg">7</span>播放中：进度条进行中，底部提示「听完后自动记录」，<b>不是按钮</b>，不用用户点。<br>
+            <span class="bdg">8</span>中途返回 / 切后台：不打卡、不计数，下次进入从头播。
+          </div>
+        </div>
+
+        <div class="card" style="margin:8px 16px 0;padding:10px;background:#fafbfc">
+          <div class="wtip" style="line-height:1.8">
+            <span class="bdg">9</span>已打卡用户进来：标题右侧出现「复听」标签，底部提示「今日已打卡 · 查看礼品」。
+          </div>
+        </div>
+      </div>
+
+      <div class="dock">
+        <div class="pbtn" style="background:#fff;color:#5a6169;border:1px solid #dfe3e8" data-go="clockin/clockin-done.html"><span class="bdg">10</span>已听完，正在记录…</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 封面取后台音频配置的封面图；音频文件与封面都来自同一条音频记录。</li>
+        <li><b>2</b> 标题用后台配的音频标题；复听态在标题右侧加一个「复听」小标签，避免用户以为又要领一次礼品。</li>
+        <li><b>3</b> / <b>5</b> 快退、快进 15 秒仅做交互，<b>不影响「听完」判定</b>：判定只认播放进度到达结尾（end 事件）。</li>
+        <li><b>4</b> 进页面<b>不自动播</b>，必须用户主动点播放；防止一进页面被误判为完成。</li>
+      </ol>
+      <ol start="6" style="margin-top:6px">
+        <li><b>6</b> 文案固定<b>「听完音频，自动记录打卡」</b>，是这一页唯一的成功提示区。</li>
+        <li><b>7</b> 播放中底部提示「听完后自动记录」，<b>不做按钮</b>——少一步操作，也避免空打卡（与 07 页规则「系统将自动为您记录打卡」一致）。</li>
+        <li><b>8</b> 中途退出：不写打卡记录、不累计天数、不记播放进度，下次进入从头播放（本版不做断点续播）。</li>
+        <li><b>9</b> 复听态：不重复打卡、不重复发礼品，底部提示换成「今日已打卡 · 查看礼品」，点击进「我的礼品」（05 页）。</li>
+        <li><b>10</b> 播放到结尾（end 事件）＝ <b>自动</b>调打卡接口（音频ID + 打卡日期）→ 写打卡记录 → 命中 3 / 5 / 7 档则发礼品 →
+            <b>自动跳</b>「打卡成功」页（04），<b>用户不需要点任何按钮</b>。记录中底部显示「已听完，正在记录…」，失败原地提示原因并允许重听重试。</li>
+      </ol>
+      <div class="block">
+        <h3>异常兜底</h3>
+        <div class="wtip">
+          音频加载失败：提示「音频加载失败，请稍后重试」，不上报打卡；
+          网络中断恢复后允许重试；同一用户同一天重复提交，服务端按「一天一条」幂等处理。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = { '活动规则': 'clockin/clockin-rule.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

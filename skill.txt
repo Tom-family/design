@@ -1,0 +1,11 @@
+这个是后台管理系统:https://test.xintongtong.cn/admin/#/service/service/clockin/service/clockin/mediaList
+这个是管理系统的代码:C:\project\xingtongtong2.0_admin
+这个是apk文件：C:\Users\94121\Desktop\3.0\axure\xtt_user_test_2.5.6.2.apk
+这个是后台设计稿：http://192.168.110.202/xtt3/
+这个是app设计稿：http://192.168.110.202/app3/
+现在需要你做一件事情
+将这个版本的打卡相关的后台实现逻辑：按照http://192.168.110.202/xtt3/设计一份  放在C:\Users\94121\Desktop\3.0\axure\web
+将这个版本的打卡相关的app实现逻辑：按照http://192.168.110.202/app3/设计一份  放在C:\Users\94121\Desktop\3.0\axure\app
+都以html跳转的形式来生成
+
+1.可以添加收藏音频的功能
