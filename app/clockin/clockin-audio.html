@@ -95,7 +95,7 @@
             <div class="dpt"><span class="bdg">12</span>本次积分已到账 · 本月累计 X 积分</div>
             <div class="dqr">
               <div class="img"><i class="qr"></i></div>
-              <div class="tx"><b><span class="bdg">13</span>邀请好友扫码注册</b>好友注册成功，你得相应积分</div>
+              <div class="tx"><b><span class="bdg">13</span>微信扫码，进入心通通小程序</b>好友注册成功后，你得相应积分</div>
             </div>
             <div class="dacts">
               <div class="pbtn"><span class="bdg">14</span>保存到相册</div>
@@ -104,6 +104,26 @@
           </div>
         </div>
         <div class="wtip" style="width:375px;margin-top:8px;text-align:center"><span class="bdg">16</span>状态三 · 听完自动暂停，本页弹出打卡成功卡片</div>
+      </div>
+
+      <div style="align-self:flex-start;width:300px;margin-left:22px">
+        <div class="poster">
+          <div class="pbg"></div>
+          <div class="ph"><span class="lg">心</span><span class="nm">心通通</span><span class="tg">每日打卡</span></div>
+          <div class="pm">
+            <div class="qm">“</div>
+            <div class="q">把注意力放回身体，<br>就是回到自己身边。</div>
+            <div class="ln"></div>
+            <div class="d">每天 3 分钟，和自己待一会儿</div>
+          </div>
+          <div class="pf">
+            <span class="mini"><i>心</i></span>
+            <div class="tx"><b>微信扫码，进入心通通小程序</b>打卡得积分 · 每天都有新日签</div>
+          </div>
+          <span class="bdg" style="top:13px">17</span>
+          <span class="bdg" style="top:325px">18</span>
+        </div>
+        <div class="wtip" style="width:300px;margin-top:8px;text-align:center"><span class="bdg">19</span>日签海报 · 保存 / 发朋友圈导出的就是这张</div>
       </div>
 
       <div style="flex:0 0 100%;min-width:0;margin-top:16px">
@@ -127,10 +147,14 @@
         <li><b>10</b> 打卡成功卡片：首次听完才弹，<b>复听不弹</b>；遮罩盖住播放器但仍看得见已暂停。</li>
         <li><b>11</b> <b>金句</b>取当天内容的「日签金句」，最长 <b>35 字</b>，与日签同一句；<b>不设兜底句</b>。</li>
         <li><b>12</b> <b>积分</b>按当天内容配的分值发（后台），成功即到账；只显示本次与本月累计，<b>不写死数字</b>。</li>
-        <li><b>13</b> <b>邀请二维码由后端生成</b>（带当前用户推荐标识）；好友扫码注册后你得相应积分（分值后台配）。</li>
-        <li><b>14</b> <b>保存到相册</b>：保存这张日签；成功提示「日签已保存到相册」，无相册权限提示去设置，<b>不影响</b>打卡与积分。</li>
+        <li><b>13</b> <b>邀请码为小程序码，由后端生成</b>（带当前用户推荐标识），<b>扫码直接进小程序，不引导下载 App</b>；好友注册后你得相应积分（分值后台配）。</li>
+        <li><b>14</b> <b>保存到相册</b>：保存的是<b>日签海报</b>（不是弹窗截图，见 17–19）；成功提示「日签已保存到相册」，无相册权限提示去设置，<b>不影响</b>打卡与积分。</li>
         <li><b>15</b> <b>发送到朋友圈</b>：把日签图发到朋友圈，<b>不额外发积分</b>。</li>
         <li><b>16</b> 关闭：右上 ✕ / 点遮罩收起，<b>停留本页</b>；回打卡页可见「今日已打卡 · 今日日签已生成」。</li>
+        <li><b>17</b> 右侧为<b>日签海报</b>（保存 / 分享导出的成品图），<b>不放日期、不放积分</b>。</li>
+        <li><b>18</b> 海报二维码为<b>小程序码</b>，微信扫码直接进小程序，由后端生成。</li>
+        <li><b>19</b> 保存 / 发朋友圈用的都是这张海报。</li>
+        <li><b>20</b> 进入页面即加载音频（显示加载中），加载完成<b>自动开始播放</b>，无需点按钮；加载失败提示「音频加载失败，请重试」，停在本页。</li>
       </ol>
     </div>
   </div>

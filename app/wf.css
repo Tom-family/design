@@ -271,6 +271,47 @@ body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #e
 .dcard .dacts .pbtn { flex: 1; height: 42px; border-radius: 21px; font-size: 13px; font-weight: 400; }
 .dcard .dacts .pbtn.line .bdg { background: #2b2f36; color: #fff; }
 
+/* ---------- 日签海报（保存 / 分享导出的成品图） ---------- */
+.poster { position: relative; width: 300px; height: 400px; flex: none;
+          background: linear-gradient(165deg, #fbfdfc 0%, #e6f2ec 100%);
+          border: 1px solid #cfe3da; border-radius: 12px; padding: 18px;
+          display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(31,77,67,.10); }
+.poster .pbg { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.poster .pbg::before { content: ''; position: absolute; right: -58px; top: -66px; width: 200px; height: 200px;
+                  border-radius: 50%; background: radial-gradient(circle, rgba(88,168,146,.26), rgba(88,168,146,0) 70%); }
+.poster .pbg::after { content: ''; position: absolute; left: -70px; bottom: -80px; width: 210px; height: 210px;
+                 border-radius: 50%; background: radial-gradient(circle, rgba(232,168,124,.24), rgba(232,168,124,0) 68%); }
+.poster .ph { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; }
+.poster .ph .lg { width: 20px; height: 20px; border-radius: 7px; color: #fff; font-size: 10px; font-weight: 700;
+                  background: linear-gradient(140deg, #33907a, #1d5a4c);
+                  display: flex; align-items: center; justify-content: center;
+                  box-shadow: 0 2px 6px rgba(29,90,76,.28); }
+.poster .ph .nm { font-size: 11px; font-weight: 700; color: #1f4d43; letter-spacing: 1px; }
+.poster .ph .tg { margin-left: auto; font-size: 8.5px; color: #4b7d6d; letter-spacing: 1px;
+                  padding: 2.5px 7px; border: 1px solid #cfe3da; border-radius: 9px;
+                  background: rgba(255,255,255,.65); }
+.poster .pm { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column;
+              align-items: center; justify-content: center; text-align: center; padding: 0 4px; }
+.poster .pm .qm { font-family: Georgia, 'Times New Roman', serif; font-size: 34px; line-height: 1;
+                  color: #e8a87c; margin-bottom: 2px; }
+.poster .pm .q { font-size: 18px; font-weight: 700; line-height: 1.95; color: #22453c; letter-spacing: .5px; }
+.poster .pm .ln { width: 24px; height: 2px; border-radius: 1px; margin: 13px 0 10px;
+                  background: linear-gradient(90deg, #e8a87c, rgba(232,168,124,0)); }
+.poster .pm .d { font-size: 9.5px; color: #6f8a80; letter-spacing: 1.3px; }
+.poster .pf { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px;
+              padding: 9px 10px; border: 1px solid #d9ebe3; border-radius: 10px;
+              background: rgba(255,255,255,.75); }
+.poster .pf .mini { position: relative; width: 48px; height: 48px; flex: none; border-radius: 50%;
+                    background: repeating-conic-gradient(#1f4d43 0 25%, #fff 0 50%) 0 0 / 4px 4px;
+                    box-shadow: 0 0 0 2px #fff, 0 0 0 3px #d6e9e1; }
+.poster .pf .mini i { position: absolute; inset: 15px; border-radius: 50%; background: #fff;
+                      color: #1f4d43; font-size: 7.5px; font-weight: 700; font-style: normal;
+                      display: flex; align-items: center; justify-content: center;
+                      box-shadow: 0 0 0 1px #e3efea; }
+.poster .pf .tx { font-size: 9px; color: #6f8a80; line-height: 1.6; text-align: left; }
+.poster .pf .tx b { display: block; font-size: 10.5px; font-weight: 700; color: #1f4d43; margin-bottom: 3px; }
+.poster .bdg { position: absolute; left: 306px; margin: 0; z-index: 2; }
+
 /* ---------- 标注 ---------- */
 .notes { width: 600px; flex: 1; border-top: 1px solid #e3e6ea; padding-top: 12px; }
 .notes h2 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
