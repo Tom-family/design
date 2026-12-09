@@ -42,7 +42,7 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
       按 <b>2026-12-08 需求纪要</b>做打卡：<b>只做打卡本身</b>——当月日历看打卡状态、当天听完内容即打卡、
       成功后出一张<b>带金句与引流二维码的日签</b>；奖励是<b>积分</b>。<br>
       打卡周期按<b>自然月</b>，<b>只有当月</b>内容可复听，跨月关闭。<br>
-      App 打卡线共 <b>5 页</b>。
+      App 打卡线共 <b>5 页</b>（含听完弹窗）。
     </div>
     <div class="chips">
       <span class="chip">灰阶线框</span>
@@ -65,11 +65,11 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
       </a>
       <a class="card" href="clockin/clockin-audio.html">
         <div class="top"><span class="no">03</span><b>收听今日内容</b><span class="kind">动作</span></div>
-        <em>封面 + 进度 + 控制；<b>听完才算打卡</b>；复听不发积分、不出日签</em>
+        <em>封面 + 可拖动进度 + 控制；听完<b>自动暂停、本页弹打卡成功卡片</b>（金句 / 积分 / 二维码 / 保存 / 朋友圈）；复听不发积分</em>
       </a>
       <a class="card" href="clockin/clockin-done.html">
         <div class="top"><span class="no">04</span><b>打卡成功 · 日签</b><span class="kind">结果</span></div>
-        <em>金句 + 天序号 + <b>引流二维码</b>；本次积分到账（后台配）；<b>保存到相册</b> / 完成回打卡页</em>
+        <em>金句 + 天序号 + <b>引流二维码</b>；本次积分到账（后台配）；<b>保存到相册 / 发送朋友圈</b>，完成回打卡页</em>
       </a>
       <a class="card" href="clockin/clockin-rule.html">
         <div class="top"><span class="no">05</span><b>打卡规则</b><span class="kind">弹层</span></div>
@@ -80,14 +80,15 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
 
   <div class="flow">
     <b>主线：</b>
-    <code>我的 · 每日打卡</code> → <code>打卡页</code> → 「听音频并打卡」→ <code>收听页</code>（播到最后 1 秒<b>自动暂停</b>、<b>不跳页</b>）→
-    返回 <code>打卡页</code>（当天 ✓ + 今日已打卡 + 今日日签已生成）→ 「查看日签」→ <code>打卡成功 · 日签页</code> → 保存 / 完成回打卡页。
+    <code>我的 · 每日打卡</code> → <code>打卡页</code> → 「听音频并打卡」→ <code>收听页</code>（播到最后 1 秒<b>自动暂停</b>）→
+    <b>本页弹打卡成功卡片</b>（金句 / 积分 / 二维码 / 保存 / 朋友圈）→ 关掉卡片、返回 <code>打卡页</code>（当天 ✓ + 今日已打卡 + 今日日签已生成）
+    → 「查看日签」→ <code>打卡成功 · 日签页</code> → 完成回打卡页。
     <br><b>复听：</b>
     <code>打卡页 · 本月回顾</code>（或点已打卡日期）→ <code>收听页 · 复听态</code> → 听完同样只暂停、停留本页 → 返回打卡页；不给积分、不出日签，仅当月内容。
     <br><b>规则：</b>
     <code>打卡页右上「打卡规则」</code> / 页底入口 → <code>打卡规则弹层</code> → 遮罩 / ✕ 回打卡页。
     <br><b>后台对应：</b>
-    <code>web 音频配置</code>（内容 + 金句 + 本条积分）→ <code>web 打卡配置</code>（复听仅当月 / 二维码）→ App 打卡 →
+    <code>web 音频配置</code>（内容 + 金句 + 本条积分）→ <code>web 打卡配置</code>（复听仅当月）→ 二维码<b>后端生成</b> → App 打卡 →
     <code>web 打卡记录</code>（到账 / 失败）→ 失败补发。
   </div>
 
@@ -98,7 +99,7 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
       <li><b>周期自然月</b>：日历按当月排（1 日～月末，周一起）；已打卡 ✓、今天描边；<b>不设连续打卡、不补卡</b>。</li>
       <li><b>一天一次</b>：播到结尾才算，复听不给积分。</li>
       <li><b>奖励只有积分</b>：分值按当天内容配（后台），成功后到账；页面不预告、不写具体数字。</li>
-      <li><b>日签</b>：模板 + 当天金句 + 引流二维码；只做保存到相册。</li>
+      <li><b>日签</b>：模板 + 当天金句（最长 35 字）+ 引流二维码（后端生成）；可保存到相册 / 发朋友圈。</li>
       <li><b>复听仅当月</b>：跨月内容不在日历与回顾中出现。</li>
       <li><b>入口</b>：「我的 → 每日打卡」，首页不承载打卡。</li>
       <li>目录：<code>clockin/</code> 4 页、<code>mine/</code> 1 页，根目录只留 <code>index.html</code> + <code>wf.css</code> / <code>wf.js</code>。</li>

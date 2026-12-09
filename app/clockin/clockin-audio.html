@@ -3,9 +3,9 @@
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
 <div class="page">
-  <div class="pghead"><span class="idx">03 / App · 每日打卡</span><h1>每日打卡 · 收听内容（打卡动作 / 复听两态）</h1><span class="size">画布 375 × 812 × 2</span></div>
+  <div class="pghead"><span class="idx">03 / App · 每日打卡</span><h1>每日打卡 · 收听内容（打卡动作 / 复听 / 听完弹窗）</h1><span class="size">画布 375 × 812 × 3</span></div>
   <div class="stage" style="flex-wrap:wrap">
-    <div style="display:flex;gap:22px">
+    <div style="display:flex;gap:26px 22px;flex-wrap:wrap">
 
       <div>
         <div class="phone">
@@ -65,6 +65,51 @@
         <div class="wtip" style="width:375px;margin-top:8px;text-align:center"><span class="bdg">9</span>状态二 · 复听（从打卡页日历 / 本月回顾点已打卡日期进来，仅当月开放）</div>
       </div>
 
+      <div>
+        <div class="phone">
+          <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+          <div class="navbar"><span class="back" data-back="clockin/clockin.html">‹</span>今日打卡</div>
+          <div class="screen" style="top:88px;padding-bottom:20px">
+
+            <div class="player">
+              <div class="cover">封面 1:1</div>
+              <div class="t">正念呼吸 · 把注意力放回身体</div>
+              <div class="s">2026 年 12 月 8 日 · 时长 03:56</div>
+              <div class="track"><div class="in" style="width:100%"></div><span class="knob" style="left:100%"></span></div>
+              <div class="times"><span>03:56</span><span class="r">03:56</span></div>
+              <div class="ctrl">
+                <div class="b">↺</div>
+                <div class="b main">▶</div>
+                <div class="b">↻</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mask" style="top:88px"></div>
+          <div class="dcard">
+            <div class="x">✕</div>
+            <div class="ic">✓</div>
+            <h3><span class="bdg">10</span>今日打卡成功</h3>
+            <div class="ds">12 月 8 日 · 本月已打卡 7 天</div>
+            <div class="dq"><span class="bdg">11</span>把注意力放回身体，<br>就是回到自己身边。</div>
+            <div class="dpt"><span class="bdg">12</span>本次积分已到账 · 本月累计 X 积分</div>
+            <div class="dqr">
+              <div class="img"><i class="qr"></i></div>
+              <div class="tx"><b><span class="bdg">13</span>邀请好友扫码注册</b>好友注册成功，你得相应积分</div>
+            </div>
+            <div class="dacts">
+              <div class="pbtn"><span class="bdg">14</span>保存到相册</div>
+              <div class="pbtn line"><span class="bdg">15</span>发送到朋友圈</div>
+            </div>
+          </div>
+        </div>
+        <div class="wtip" style="width:375px;margin-top:8px;text-align:center"><span class="bdg">16</span>状态三 · 听完自动暂停，本页弹出打卡成功卡片</div>
+      </div>
+
+      <div style="flex:0 0 100%;min-width:0;margin-top:16px">
+        <img src="share-flow.png" alt="保存到相册 → 打开朋友圈发表 → 带图发出去" style="display:block;width:100%;border:1px solid #e3e6ea;border-radius:6px">
+      </div>
+
     </div>
 
     <div class="notes" style="flex:1 1 100%;margin-top:18px">
@@ -74,11 +119,18 @@
         <li><b>2</b> 标题 / 日期 / 时长 / 音频文件都取当天那条配置。</li>
         <li><b>3</b> 进度条<b>可拖动</b>：拖动只改本次播放位置，判定仍看是否播到最后 1 秒。</li>
         <li><b>4</b> 播放控制只有<b>播放 / 暂停 + 前后 15 秒</b>，不做倍速与循环。</li>
-        <li><b>5</b> 播到最后 <b>1 秒</b>自动判定「听完」并结算打卡；播放<b>自动暂停</b>，<b>停留本页不跳转</b>，全程无需点按钮。</li>
+        <li><b>5</b> 播到最后 <b>1 秒</b>自动判定「听完」并结算打卡；播放<b>自动暂停</b>，<b>本页弹出打卡成功卡片</b>，全程无需点按钮、不跳页。</li>
         <li><b>6</b> <b>不记播放进度</b>：退出、返回、杀进程后重新进来一律从 00:00 开始；未听完不结算。打卡成功后不自动跳页：回打卡页可见「今日已打卡 · 积分已到账 / 今日日签已生成」；请求失败提示「打卡失败，请重试」，停留本页。</li>
         <li><b>7</b> 状态二为<b>复听</b>：从日历上已打卡的日期或「本月回顾」进入，标题下补一行「12-07 已打卡 · 本次为复听」。</li>
         <li><b>8</b> 复听听完只<b>自动暂停</b>，同样停留本页不跳转；不发积分、不新增记录、不出日签。</li>
         <li><b>9</b> 复听<b>仅当月</b>（后台「打卡配置 · 复听范围 = 仅当月」）；日历与回顾都只含当月。</li>
+        <li><b>10</b> 打卡成功卡片：首次听完才弹，<b>复听不弹</b>；遮罩盖住播放器但仍看得见已暂停。</li>
+        <li><b>11</b> <b>金句</b>取当天内容的「日签金句」，最长 <b>35 字</b>，与日签同一句；<b>不设兜底句</b>。</li>
+        <li><b>12</b> <b>积分</b>按当天内容配的分值发（后台），成功即到账；只显示本次与本月累计，<b>不写死数字</b>。</li>
+        <li><b>13</b> <b>邀请二维码由后端生成</b>（带当前用户推荐标识）；好友扫码注册后你得相应积分（分值后台配）。</li>
+        <li><b>14</b> <b>保存到相册</b>：保存这张日签；成功提示「日签已保存到相册」，无相册权限提示去设置，<b>不影响</b>打卡与积分。</li>
+        <li><b>15</b> <b>发送到朋友圈</b>：把日签图发到朋友圈，<b>不额外发积分</b>。</li>
+        <li><b>16</b> 关闭：右上 ✕ / 点遮罩收起，<b>停留本页</b>；回打卡页可见「今日已打卡 · 今日日签已生成」。</li>
       </ol>
     </div>
   </div>

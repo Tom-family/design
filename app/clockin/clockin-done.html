@@ -3,11 +3,11 @@
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
 <div class="page">
-  <div class="pghead"><span class="idx">04 / App · 每日打卡</span><h1>打卡成功 · 日签（金句 + 引流二维码 + 保存到相册）</h1><span class="size">画布 375 × 812</span></div>
+  <div class="pghead"><span class="idx">04 / App · 每日打卡</span><h1>打卡成功 · 日签（金句 + 引流二维码 + 保存 / 朋友圈）</h1><span class="size">画布 375 × 812</span></div>
   <div class="stage">
     <div class="phone">
       <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
-      <div class="screen flow" style="padding-bottom:104px">
+      <div class="screen flow" style="padding-bottom:150px">
 
         <div class="donehero" style="padding-top:26px">
           <div class="ic">✓</div>
@@ -21,10 +21,10 @@
           <div class="line"></div>
           <div class="from">心通通 · 每日打卡 · 第 24 天</div>
           <div class="qr">
-            <div class="img"><span class="bdg">3</span>二维码</div>
+            <div class="img"><i class="qr"></i></div>
             <div class="tx">
-              <b>扫码下载心通通，领 7 天新人陪伴</b>
-              通用引流码 · 扫码注册自动带上推荐标识
+              <b><span class="bdg">3</span>扫码下载心通通，领 7 天新人陪伴</b>
+              后端按用户推荐标识生成 · 扫码注册自动带上推荐
             </div>
           </div>
         </div>
@@ -32,13 +32,16 @@
         <div class="donept"><span class="bdg">4</span>本次积分已到账 · 本月累计 X 积分</div>
 
         <div class="wtip" style="margin:12px 16px 0;line-height:1.8">
-          <span class="bdg">5</span>日签在 App 内可<b>保存到相册</b>；<b>不做分享朋友圈</b>。
+          <span class="bdg">5</span>日签可<b>保存到相册</b>，也可<b>发送到朋友圈</b>。
         </div>
       </div>
 
       <div class="dock">
-        <div class="pbtn line" style="margin-bottom:10px"><span class="bdg">6</span>保存日签到相册</div>
-        <div class="pbtn" data-go="clockin/clockin.html"><span class="bdg">7</span>完成</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <div class="pbtn line" style="flex:1;height:42px;font-size:13px;font-weight:400"><span class="bdg">6</span>保存到相册</div>
+          <div class="pbtn line" style="flex:1;height:42px;font-size:13px;font-weight:400"><span class="bdg">7</span>发送朋友圈</div>
+        </div>
+        <div class="pbtn" data-go="clockin/clockin.html"><span class="bdg">8</span>完成</div>
       </div>
     </div>
 
@@ -46,20 +49,21 @@
       <h2>标注</h2>
       <ol>
         <li><b>1</b> 日签 = <b>日期 + 当天金句 + 天序号 + 引流二维码</b>。</li>
-        <li><b>2</b> 金句取当天内容的「<b>日签金句</b>」（≤24 字），一条一句；未配时用兜底句「今天也好好陪了自己一会儿。」</li>
-        <li><b>3</b> 二维码是<b>通用引流码</b>（后台「打卡配置」上传，全站同一张）；扫码注册带推荐标识，只出现在日签。</li>
+        <li><b>2</b> 金句取当天内容的「<b>日签金句</b>」，最长 <b>35 字</b>，一条一句；<b>不设兜底句</b>。</li>
+        <li><b>3</b> 二维码<b>由后端生成</b>（带当前用户推荐标识的引流码），只出现在日签与打卡成功弹窗。</li>
         <li><b>4</b> 积分按当天内容配的分值发（后台「音频配置」），成功即到账；本行显示本次与本月累计；<b>同天不重复发，复听不发</b>。分值不在前端写死。</li>
-        <li><b>5</b> App 端<b>只做保存到相册</b>，不做分享朋友圈。</li>
+        <li><b>5</b> 保存到相册 / 发送到朋友圈：保存或分享的是<b>日签图</b>；<b>分享不加分</b>、不发新积分。</li>
         <li><b>6</b> 保存成功提示「日签已保存到相册」，无相册权限时提示去设置；<b>不影响</b>打卡与积分。</li>
-        <li><b>7</b> 「完成」回<b>打卡页</b>：日历当天 ✓、今日卡变「已打卡」、多一行「今日日签已生成」。</li>
-        <li><b>8</b> 不预告奖励：只说本次拿到的积分。</li>
+        <li><b>7</b> 发送到朋友圈：分享日签图，<b>不额外发积分</b>。</li>
+        <li><b>8</b> 「完成」回<b>打卡页</b>：日历当天 ✓、今日卡变「已打卡」、多一行「今日日签已生成」。</li>
+        <li><b>9</b> 不预告奖励：只说本次拿到的积分。</li>
       </ol>
       <div class="block">
         <h3>与后台的对应</h3>
         <div class="wtip">
           日签金句 ← 后台「<b>音频配置</b>」每条内容的「日签金句」字段 ·
           本次积分 ← 后台「<b>音频配置</b>」那条内容的「打卡积分」字段 ·
-          二维码 / 二维码文案 ← 后台「<b>打卡配置</b>」 ·
+          二维码 ← <b>后端生成</b>（带推荐标识） ·
           本次到账与后续补发 ← 后台「<b>打卡记录</b>」。
         </div>
       </div>

@@ -62,9 +62,9 @@
           <div class="blk-b">
             <div class="qrbox">
               <div class="colrow">
-                <span class="lbl">引流二维码</span>
-                <div class="upbox" style="width:104px;height:104px"><span class="bdg">8</span>＋<span>上传二维码</span><span class="wtip">PNG</span></div>
-                <span class="wtip">全站同一张通用码</span>
+                <span class="lbl">邀请二维码</span>
+                <div class="inp ro" style="width:104px;text-align:center"><span class="bdg">8</span>后端生成</div>
+                <span class="wtip">按用户推荐标识生成，无需上传</span>
               </div>
               <div class="colrow" style="flex:1">
                 <span class="lbl">二维码下方文案</span>
@@ -72,7 +72,7 @@
                 <span class="wtip">≤20 字，出现在日签底部</span>
                 <span class="lbl" style="margin-top:8px">推荐关系</span>
                 <div class="inp ro">扫码注册自动带推荐标识（后端处理）</div>
-                <div class="hintbar" style="margin-top:10px"><span class="bdg">10</span>日签 = 模板 + 当天金句 + 二维码；App 只做保存到相册。</div>
+                <div class="hintbar" style="margin-top:10px"><span class="bdg">10</span>日签 = 模板 + 当天金句 + 二维码；App 可保存相册 / 发朋友圈。</div>
               </div>
               <div class="diaryprev">
                 <div class="dt">2026.12.08 · 打卡日签</div>
@@ -94,7 +94,7 @@
     <div class="statebar">
       <span><span class="bdg">12</span>保存成功：toast「已保存」并刷新当前值</span>
       <span><span class="bdg">13</span>校验：时段格式 / 结束需晚于开始</span>
-      <span><span class="bdg">14</span>二维码缺失：日签不出二维码区，其余照常</span>
+      <span><span class="bdg">14</span>二维码生成失败：日签不出二维码区，其余照常</span>
     </div>
   </div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
@@ -105,14 +105,14 @@
   </ol><ol>
     <li><b>5</b> <b>复听范围</b>默认「仅当月」；改「全部历史」需产品确认。</li>
     <li><b>6</b> App 侧：日历只画当月，本月回顾也只列当月。</li>
-    <li><b>7</b> 日签区只配<b>模板 + 二维码 + 二维码文案</b>；金句与积分在「音频配置」按天配。</li>
-    <li><b>8</b> 二维码是<b>通用引流码</b>，全站一张；更换后只影响新生成的日签。</li>
+    <li><b>7</b> 日签区只配<b>模板 + 二维码文案</b>；<b>二维码由后端生成</b>，金句与积分在「音频配置」按天配。</li>
+    <li><b>8</b> 邀请二维码<b>由后端按用户推荐标识生成</b>，本页不做上传；换码不影响历史日签。</li>
     <li><b>9</b> 二维码文案 ≤20 字，与 App 日签底部同源。</li>
     <li><b>10</b> 推荐关系由后端按码识别；右侧预览为只读示意。</li>
     <li><b>11</b> 保存整页一次提交，不做分块保存。</li>
     <li><b>12</b> 保存成功 toast 并回填；失败保留输入并提示原因。</li>
     <li><b>13</b> 时段校验：HH:mm 格式、<b>结束需晚于开始</b>；跨天时段暂不支持。</li>
-    <li><b>14</b> 二维码缺失时日签不出二维码区，其余正常。</li>
+    <li><b>14</b> 二维码生成失败时日签不出二维码区，其余正常。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
