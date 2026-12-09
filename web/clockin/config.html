@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>打卡配置 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">03 / 每日打卡 · 打卡配置</span><h1>每日打卡 · 打卡配置（打卡规则 / 复听 / 日签）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame">
+    <div class="topbar">
+      <div class="logo">心通通 · 后台管理</div>
+      <div class="navline">每日打卡 / 打卡配置</div>
+      <div class="topright">
+        <div class="navline" style="width:78px;justify-content:center">消息</div>
+        <div class="me"><div class="avatar">张</div><span class="wtip" style="color:#4a5158">张若彤</span><span class="wtip">▾</span></div>
+      </div>
+    </div>
+    <div class="shell">
+      <div class="side">
+        <div class="nav">每日打卡</div>
+        <div class="nav sub">音频配置</div>
+        <div class="nav sub on">打卡配置</div>
+        <div class="nav sub">打卡记录</div>
+      </div>
+      <div class="main">
+        <div class="crumb">每日打卡 / 打卡配置</div>
+
+        <div class="hintbar" style="margin:0 0 14px">
+          <span class="bdg">1</span>本页<b>不配积分</b>：积分按条配（音频配置弹窗，默认 20）。本页只管<b>规则、复听范围、日签模板</b>。
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="bdg">2</span>打卡规则</div>
+          <div class="blk-b">
+            <div class="grid2" style="margin-bottom:2px;column-gap:44px">
+              <div class="frow" style="margin-bottom:12px">
+                <span class="lbl">每天可打卡次数</span>
+                <div class="inp ro" style="flex:none;width:96px"><span class="bdg">3</span>1 次</div>
+                <span class="wtip">固定值，不可改</span>
+              </div>
+              <div class="frow" style="margin-bottom:12px">
+                <span class="lbl">打卡开放时段</span>
+                <div class="inp" style="flex:none;width:150px"><span class="bdg">4</span>00:00 - 23:59</div>
+                <span class="wtip">按服务器时间</span>
+              </div>
+              <div class="frow" style="margin-bottom:12px">
+                <span class="lbl">完成判定</span>
+                <div class="inp ro" style="flex:none;width:170px">当日内容播放至结尾</div>
+                <span class="wtip">只认播放到底</span>
+              </div>
+              <div class="frow" style="margin-bottom:12px">
+                <span class="lbl">复听范围</span>
+                <div class="radios">
+                  <div class="rd on"><span class="dot"></span><span class="bdg">5</span>仅当月</div>
+                  <div class="rd"><span class="dot"></span>全部历史</div>
+                </div>
+              </div>
+            </div>
+            <div class="hintbar" style="margin:0 0 12px"><span class="bdg">6</span>复听仅当月：跨月只留记录、不留播放；日历只展示当月。</div>
+          </div>
+        </div>
+
+        <div class="blk">
+          <div class="blk-h"><span class="bdg">7</span>打卡日签</div>
+          <div class="blk-b">
+            <div class="qrbox">
+              <div class="colrow">
+                <span class="lbl">引流二维码</span>
+                <div class="upbox" style="width:104px;height:104px"><span class="bdg">8</span>＋<span>上传二维码</span><span class="wtip">PNG</span></div>
+                <span class="wtip">全站同一张通用码</span>
+              </div>
+              <div class="colrow" style="flex:1">
+                <span class="lbl">二维码下方文案</span>
+                <div class="inp"><span class="bdg">9</span>扫码下载心通通，领 7 天新人陪伴</div>
+                <span class="wtip">≤20 字，出现在日签底部</span>
+                <span class="lbl" style="margin-top:8px">推荐关系</span>
+                <div class="inp ro">扫码注册自动带推荐标识（后端处理）</div>
+                <div class="hintbar" style="margin-top:10px"><span class="bdg">10</span>日签 = 模板 + 当天金句 + 二维码；App 只做保存到相册。</div>
+              </div>
+              <div class="diaryprev">
+                <div class="dt">2026.12.08 · 打卡日签</div>
+                <div class="q">把注意力放回身体，<br>就是回到自己身边。</div>
+                <div class="l"></div>
+                <div class="qrb"><i></i><span>扫码下载心通通，<br>领 7 天新人陪伴</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin:4px 0 0">
+          <div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">11</span>保存配置</div>
+          <div class="btn ghost">重置</div>
+          <div class="right"><div class="wtip">保存即生效，App 无需发版</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="statebar">
+      <span><span class="bdg">12</span>保存成功：toast「已保存」并刷新当前值</span>
+      <span><span class="bdg">13</span>校验：时段格式 / 结束需晚于开始</span>
+      <span><span class="bdg">14</span>二维码缺失：日签不出二维码区，其余照常</span>
+    </div>
+  </div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 本页只管<b>打卡规则、复听范围、日签模板</b>；<b>打卡积分不在本页</b>，在「音频配置」每条内容上配。</li>
+    <li><b>2</b> 全页参数：一天几次、何时能打、复听范围、日签样式。</li>
+    <li><b>3</b> 每天 1 次<b>固定不可改</b>。</li>
+    <li><b>4</b> 开放时段默认全天；限时后 App 打到时段外提示「今日打卡已结束」。</li>
+  </ol><ol>
+    <li><b>5</b> <b>复听范围</b>默认「仅当月」；改「全部历史」需产品确认。</li>
+    <li><b>6</b> App 侧：日历只画当月，本月回顾也只列当月。</li>
+    <li><b>7</b> 日签区只配<b>模板 + 二维码 + 二维码文案</b>；金句与积分在「音频配置」按天配。</li>
+    <li><b>8</b> 二维码是<b>通用引流码</b>，全站一张；更换后只影响新生成的日签。</li>
+    <li><b>9</b> 二维码文案 ≤20 字，与 App 日签底部同源。</li>
+    <li><b>10</b> 推荐关系由后端按码识别；右侧预览为只读示意。</li>
+    <li><b>11</b> 保存整页一次提交，不做分块保存。</li>
+    <li><b>12</b> 保存成功 toast 并回填；失败保留输入并提示原因。</li>
+    <li><b>13</b> 时段校验：HH:mm 格式、<b>结束需晚于开始</b>；跨天时段暂不支持。</li>
+    <li><b>14</b> 二维码缺失时日签不出二维码区，其余正常。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }</style>
+<script>window.WF_PAGE = {};</script>
+<script src="../wf.js"></script>
+</body></html>

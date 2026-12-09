@@ -11,25 +11,11 @@
     '__me__': 'clockin/audio.html',
     '每日打卡': 'clockin/audio.html',
     '音频配置': 'clockin/audio.html',
-    '礼品配置': 'clockin/gift.html',
+    '打卡配置': 'clockin/config.html',
     '打卡记录': 'clockin/record.html',
-    '积分管理': 'points/rule.html',
-    '积分规则': 'points/rule.html',
-    '积分任务配置': 'points/task.html',
-    '积分流水': 'points/flow.html',
-    '每日锦囊配置': 'tips/list.html',
-    '人工调整': 'points/flow-adjust.html',
-    '新增音频': 'clockin/audio-form.html',
-    '新增礼品': 'clockin/gift-form.html',
-    '服务管理': 'clockin/coupon-list.html',
-    '优惠券配置': 'clockin/coupon-list.html',
-    '轮播图配置': 'clockin/banner.html',
-    '新增优惠券': 'clockin/coupon-form.html',
-    '新增轮播图': 'clockin/banner-form.html',
-    '选择优惠券': 'clockin/coupon.html',
-    '更换': 'clockin/coupon.html',
-    '补发': 'clockin/gift-send.html',
-    '发放': 'clockin/gift-send.html',
+    '新增打卡内容': 'clockin/audio-form.html',
+    '补发': 'clockin/record-send.html',
+    '补发积分': 'clockin/record-send.html',
     '返回索引': 'index.html'
   };
 
@@ -37,8 +23,9 @@
   var P = window.WF_PAGE || {};
   for (var k in P) { M[k] = P[k]; }
 
-  var TODO = ['查询', '重置', '搜索', '删除', '播放', '试听', '上传', '编辑', '查看', '选择日期',
-    '导出', '下载', '批量', '停用', '启用', '关闭', '取消', '确定', '保存', '筛选', '排序'];
+  var TODO = ['查询', '重置', '搜索', '删除', '播放', '试听', '上传', '保存', '筛选', '排序',
+    '导出', '下载', '批量', '停用', '启用', '关闭', '取消', '确定'];
+  TODO.push('编辑', '查看', '选择日期');
 
   function label(el) {
     var c = el.cloneNode(true);
@@ -123,6 +110,7 @@
     if (me && M['__me__']) { location.href = BASE + M['__me__']; return; }
     var el = e.target.closest('.btn, .op, .x, .nav, .rd, .pg');
     if (!el) { return; }
+    if (el.classList.contains('no') || el.classList.contains('off')) { return; }
     var t = label(el);
     if (M[t]) { location.href = BASE + M[t]; return; }
     for (var i = 0; i < TODO.length; i++) {

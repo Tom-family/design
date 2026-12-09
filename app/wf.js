@@ -10,19 +10,15 @@
   var M = {
     '__me__': 'mine/mine.html',
     '我的': 'mine/mine.html',
-    '优惠券': 'coupon/coupon.html',
-    '打卡有礼': 'clockin/home.html',
-    '打卡动作页': 'clockin/clockin.html',
-    '立即参与打卡有礼': 'clockin/clockin.html',
-    '今日打卡': 'clockin/clockin.html',
-    '我的礼品': 'clockin/clockin-gifts.html',
-    '查看礼品': 'clockin/clockin-gifts.html',
+    '每日打卡': 'clockin/clockin.html',
+    '打卡规则': 'clockin/clockin-rule.html',
     '活动规则': 'clockin/clockin-rule.html',
-    '未签到，点击收听': 'clockin/clockin-audio.html',
-    '已签到，点击复听': 'clockin/clockin-audio.html',
-    '去听今日音频': 'clockin/clockin-audio.html',
+    '去打卡': 'clockin/clockin-audio.html',
+    '听音频并打卡': 'clockin/clockin-audio.html',
+    '复听': 'clockin/clockin-audio.html',
     '返回打卡页': 'clockin/clockin.html',
     '返回我的': 'mine/mine.html',
+    '完成': 'clockin/clockin.html',
     '返回索引': 'index.html'
   };
 
@@ -31,8 +27,9 @@
   for (var k in P) { M[k] = P[k]; }
 
   // 命中这些词的按钮给「未绘制」提示，避免误跳
-  var TODO = ['首页', '课程', '咨询', '消息', '保存', '使用', '去使用', '分享', '切换', '暂停', '播放',
-    '拖动', '客服', '编辑资料', '设置', '搜索', '筛选', '返回上一页'];
+  var TODO = ['首页', '课程', '咨询', '消息', '保存', '分享', '切换', '暂停', '播放', '拖动',
+    '客服', '编辑资料', '设置', '搜索', '筛选', '返回上一页'];
+  TODO.push('保存到相册');
 
   function label(el) {
     var c = el.cloneNode(true);
@@ -65,6 +62,9 @@
     // 2) 返回箭头（兜底回「我的」，不再回首页——打卡入口在「我的」）
     var back = e.target.closest('.navbar .back');
     if (back) { location.href = BASE + (back.getAttribute('data-back') || 'mine/mine.html'); return; }
+    // 2.5) 日历格（今天未打卡 / 错过日期）不跳页时给提示
+    var cal = e.target.closest('.cd.miss, .cd.today');
+    if (cal) { toast(label(cal) || '当月日历'); return; }
     // 2.5) 线框内的本地交互：收藏星标、分段切换（不跳页）
     var fav = e.target.closest('.rrow .fav');
     if (fav) {
@@ -85,7 +85,7 @@
     }
     // 3) 文字跳转 / 未绘制提示
     var el = e.target.closest('.pbtn, .tabbar .t, .navbar .act, .navbar .actl, .audio .go, .gcard .b, .gcard .ft .b, ' +
-      '.more, .sheet-h .x, .sheet .x, .mask, .mstone, .prow, .rrow, .rrow .fav, .rseg .s, .pop .pbtn, .wday, .wdy, .rulelink');
+      '.more, .sheet-h .x, .sheet .x, .mask, .prow, .rrow, .rrow .fav, .rseg .s, .pop .pbtn, .rulelink, .revrow .b');
     if (!el) { return; }
     // 置灰 / 不可点按钮：既不跳页也不提示
     if (el.classList.contains('hold') || el.classList.contains('off') || el.classList.contains('demo')) { return; }

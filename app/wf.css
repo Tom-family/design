@@ -35,6 +35,8 @@ body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #e
 .pbtn.sm { height: 34px; border-radius: 17px; font-size: 13px; font-weight: 400; }
 .dock { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #e3e6ea;
         padding: 10px 16px 22px; }
+.dockauto { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #f0f2f4;
+            padding: 13px 16px 22px; text-align: center; font-size: 11.5px; color: #8a9099; }
 .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; border-top: 1px solid #e3e6ea;
           display: flex; background: #fff; }
 .tabbar .t { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -144,9 +146,11 @@ body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #e
 .player .cover { width: 180px; height: 180px; border-radius: 12px; margin: 6px auto 16px; }
 .player .t { font-size: 15px; font-weight: 700; line-height: 1.5; }
 .player .s { font-size: 11.5px; color: #8a9099; margin-top: 6px; }
-.track { height: 4px; background: #eceef1; border-radius: 2px; margin: 18px 4px 6px; }
+.track { height: 4px; background: #eceef1; border-radius: 2px; margin: 18px 4px 6px; position: relative; }
 .track .in { height: 4px; background: #2b2f36; border-radius: 2px; }
-.times { display: flex; font-size: 10.5px; color: #9aa1a9; margin: 0 4px 16px; }
+.track .knob { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+              background: #fff; border: 2px solid #2b2f36; }
+.times { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: #9aa1a9; margin: 0 4px 16px; }
 .times .r { margin-left: auto; }
 .ctrl { display: flex; align-items: center; justify-content: center; gap: 26px; }
 .ctrl .b { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #cfd4da; display: flex;
@@ -219,8 +223,19 @@ body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #e
          padding: 16px 16px 22px; }
 .sheet-h { display: flex; align-items: center; font-size: 15px; font-weight: 700; margin-bottom: 14px; }
 .sheet-h .x { margin-left: auto; color: #9aa1a9; font-weight: 400; }
-.rule { font-size: 12px; color: #4a5158; line-height: 2; }
-.rule li { margin-left: 18px; }
+/* ---------- 打卡规则弹层 ---------- */
+.rule { font-size: 12px; color: #4a5158; }
+.rule .rs { padding: 8px 0 9px; border-bottom: 1px solid #f0f2f4; }
+.rule .rs:last-of-type { border-bottom: 0; padding-bottom: 4px; }
+.rule .rs h3 { display: flex; align-items: center; font-size: 12.5px; font-weight: 700; color: #2b2f36;
+              letter-spacing: .2px; margin-bottom: 5px; }
+.rule .rs p { color: #6b7280; line-height: 1.75; }
+.rule .rs p b { color: #2b2f36; }
+.rule .rs .rsub { margin-top: 5px; padding-left: 9px; border-left: 2px solid #cfd4da; color: #4a5158; }
+.rule .rnote { margin-top: 10px; background: #f7f8fa; border-radius: 9px; padding: 9px 11px; }
+.rule .rnote h3 { font-size: 12px; font-weight: 700; color: #2b2f36; margin-bottom: 4px; }
+.rule .rnote p { color: #6b7280; line-height: 1.7; }
+.rule .rquote { margin-top: 10px; text-align: center; font-size: 11.5px; color: #9aa1a9; letter-spacing: .3px; }
 .pop { position: absolute; left: 50%; top: 200px; transform: translateX(-50%); width: 268px; background: #fff;
        border-radius: 12px; padding: 18px 16px; text-align: center; border: 1px solid #e3e6ea;
        box-shadow: 0 8px 26px rgba(43,47,54,.12); }
@@ -323,9 +338,63 @@ body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #e
 .pts-row.frz .t { color: #b9bfc7; }
 .pts-row .amt.frz { font-size: 12px; font-weight: 400; color: #8a9099; }
 
+/* ---------- 打卡页 · 当月日历 ---------- */
+.cal { margin: 14px 16px 0; border: 1px solid #e3e6ea; border-radius: 12px; padding: 12px 12px 12px; }
+.cal-h { display: flex; align-items: center; justify-content: center; gap: 12px; padding-bottom: 9px;
+         font-size: 13px; font-weight: 700; }
+.cal-wk { display: grid; grid-template-columns: repeat(7, 1fr); padding-bottom: 3px;
+          font-size: 10px; color: #9aa1a9; text-align: center; }
+.cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cd { height: 38px; border-radius: 7px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; font-size: 12px; color: #5a6169; text-decoration: none;
+      position: relative; }
+.cd i { font-style: normal; font-size: 8px; line-height: 1; margin-top: 2px; color: #c3c9d0; }
+.cd.blk { color: #e3e6ea; }
+.cd.done { background: #2b2f36; color: #fff; font-weight: 700; }
+.cd.done i { color: rgba(255,255,255,.8); }
+.cd.today { border: 1.5px solid #2b2f36; color: #2b2f36; font-weight: 700; }
+.cd.today i { color: #2b2f36; }
+.cd.miss i { color: #dfe3e8; }
+.cal-ft { display: flex; align-items: center; gap: 12px; margin-top: 9px; padding-top: 9px;
+          border-top: 1px solid #f0f2f4; font-size: 9.5px; color: #9aa1a9; }
+.cal-ft .k { width: 9px; height: 9px; border-radius: 2px; background: #f2f4f6; display: inline-block;
+             margin-right: 4px; vertical-align: -1px; }
+.cal-ft .k.dk { background: #2b2f36; }
+.cal-ft .k.td { border: 1.5px solid #2b2f36; background: #fff; }
+.cal-ft .r { margin-left: auto; }
+
+/* ---------- 本月回顾（复听） ---------- */
+.rev { margin: 0 16px; }
+.revrow { display: flex; align-items: center; gap: 10px; padding: 11px 0; color: inherit;
+          text-decoration: none; border-bottom: 1px solid #f0f2f4; font-size: 12.5px; }
+.revrow .d { width: 46px; flex: none; font-weight: 700; }
+.revrow .d span { display: block; font-size: 9px; color: #9aa1a9; font-weight: 400; margin-top: 2px; }
+.revrow .m { flex: 1; min-width: 0; color: #5a6169; white-space: nowrap; overflow: hidden;
+             text-overflow: ellipsis; }
+.revrow .b { flex: none; height: 24px; padding: 0 10px; border: 1px solid #2b2f36; border-radius: 12px;
+             display: flex; align-items: center; font-size: 11px; color: #2b2f36; }
+
+/* ---------- 打卡日签 ---------- */
+.diary { margin: 16px 16px 0; border: 1px solid #dfe3e8; border-radius: 14px; background: #fff;
+         padding: 20px 18px 16px; text-align: center; box-shadow: 0 6px 20px rgba(43,47,54,.06); }
+.diary .dt { font-size: 10.5px; color: #9aa1a9; letter-spacing: 2px; }
+.diary .quote { font-size: 18px; font-weight: 700; line-height: 1.75; margin: 15px 0 0; }
+.diary .line { width: 24px; height: 2px; background: #2b2f36; margin: 14px auto; }
+.diary .from { font-size: 10px; color: #9aa1a9; letter-spacing: 1px; }
+.diary .qr { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px;
+             border-top: 1px dashed #e3e6ea; text-align: left; }
+.diary .qr .img { width: 52px; height: 52px; border: 1px dashed #c3c9d0; border-radius: 6px;
+                  background: #fafbfc; display: flex; align-items: center; justify-content: center;
+                  font-size: 8.5px; color: #9aa1a9; flex: none; text-align: center; line-height: 1.4; }
+.diary .qr .tx { font-size: 10px; color: #8a9099; line-height: 1.7; }
+.diary .qr .tx b { display: block; font-size: 11.5px; color: #2b2f36; margin-bottom: 2px; }
+.donept { margin: 12px 16px 0; height: 38px; border: 1px solid #e3e6ea; border-radius: 8px;
+          background: #f7f8fa; display: flex; align-items: center; justify-content: center;
+          font-size: 11.5px; color: #4a5158; }
+
 /* ---------- 演示站专用 ---------- */
 .pbtn, .audio .go, .gcard .b, .tabbar .t, .navbar .back, .sheet .x, .mask, .rrow, .mstone, .wday,
-.prow, .more, .sheet-h .x { cursor: pointer; }
+.prow, .more, .sheet-h .x, .cd, .revrow, .navbarlink { cursor: pointer; }
 #toast { position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%) translateY(12px);
          background: rgba(43,47,54,.94); color: #fff; font-size: 12.5px; line-height: 1.6;
          padding: 10px 18px; border-radius: 6px; opacity: 0; transition: opacity .18s, transform .18s;

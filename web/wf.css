@@ -189,6 +189,30 @@ table.wf.mini th, table.wf.mini td { padding: 6px 8px; }
 .mstone .v { font-size: 14px; font-weight: 700; margin-top: 4px; }
 .mstone.hit { border-color: #2b2f36; }
 
+/* ---- 打卡配置分区 ---- */
+.blk { border: 1px solid #e3e6ea; margin-bottom: 14px; }
+.blk-h { height: 40px; display: flex; align-items: center; padding: 0 14px; background: #f8f9fb;
+         border-bottom: 1px solid #e3e6ea; font-size: 12.5px; font-weight: 700; }
+.blk-b { padding: 14px 14px 2px; }
+.blk .frow .lbl { width: 106px; white-space: nowrap; }
+.frow.narrow .inp, .frow.narrow .sel { flex: none; width: 96px; }
+.unit { font-size: 12px; color: #8a9099; flex: none; }
+.qrbox { display: flex; gap: 16px; align-items: flex-start; }
+.diaryprev { width: 232px; border: 1px solid #dfe3e8; padding: 14px 12px; text-align: center;
+             background: #fcfcfd; flex: none; }
+.diaryprev .dt { font-size: 10px; color: #9aa1a9; letter-spacing: 1px; }
+.diaryprev .q { font-size: 12.5px; font-weight: 700; line-height: 1.75; margin: 10px 0 8px; }
+.diaryprev .l { width: 18px; height: 2px; background: #2b2f36; margin: 0 auto 9px; }
+.diaryprev .qrb { display: flex; gap: 8px; align-items: center; border-top: 1px dashed #e3e6ea;
+                  padding-top: 10px; text-align: left; }
+.diaryprev .qrb i { width: 32px; height: 32px; border: 1px dashed #c3c9d0; flex: none; }
+.diaryprev .qrb span { font-size: 9.5px; color: #9aa1a9; line-height: 1.5; }
+.statrow { display: flex; gap: 10px; }
+.statrow .st { flex: 1; border: 1px solid #e3e6ea; background: #fcfcfd; padding: 10px 12px; }
+.statrow .st .k { font-size: 11.5px; color: #8a9099; }
+.statrow .st .v { font-size: 16px; font-weight: 700; margin-top: 4px; }
+.statrow .st .v small { font-size: 11.5px; font-weight: 400; color: #8a9099; margin-left: 3px; }
+
 /* ---- 演示站专用 ---- */
 .btn, .op, .x, .nav, .rd, .me, .pg, .tag, .cb { cursor: pointer; }
 .op:hover { text-decoration: underline; }

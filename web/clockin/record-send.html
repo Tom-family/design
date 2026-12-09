@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>补发打卡积分 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">05 / 每日打卡 · 打卡记录</span><h1>每日打卡 · 补发打卡积分（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame"><div class="shell" style="position:relative">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+      <div class="nav">每日打卡</div>
+      <div class="nav sub">音频配置</div>
+      <div class="nav sub">打卡配置</div>
+      <div class="nav sub on">打卡记录</div>
+    </div>
+    <div class="main" style="margin-left:220px;opacity:.45">
+      <div class="crumb">每日打卡 / 打卡记录 / 补发积分</div>
+      <table class="wf">
+        <thead><tr><th style="width:100px">记录ID</th><th style="width:170px">用户</th><th style="width:110px">打卡日期</th><th style="width:100px">获得积分</th><th style="width:110px">积分状态</th></tr></thead>
+        <tbody><tr><td class="mono">800231</td><td>张若彤</td><td class="mono">2026-12-08</td><td>+20</td><td>已到账</td></tr>
+        <tr><td class="mono">800227</td><td>周敏</td><td class="mono">2026-12-07</td><td>+20</td><td>发放失败</td></tr>
+        <tr><td class="mono">800226</td><td>许知远</td><td class="mono">2026-12-07</td><td>+20</td><td>已到账</td></tr></tbody>
+      </table>
+    </div>
+    <div class="mask"></div>
+    <div class="modal" style="width:620px;top:60px">
+      <div class="mh"><span class="bdg">1</span>补发打卡积分<span class="x">✕</span></div>
+      <div class="mb">
+        <div class="infogrid">
+          <div class="ir"><span class="ik">用户</span><span class="iv">周敏 · 135****7788</span></div>
+          <div class="ir"><span class="ik">记录ID</span><span class="iv mono">800227</span></div>
+          <div class="ir"><span class="ik">打卡日期</span><span class="iv mono">2026-12-07 22:48</span></div>
+          <div class="ir"><span class="ik">积分状态</span><span class="iv" style="color:#b03a2e">发放失败</span></div>
+          <div class="ir"><span class="ik">打卡内容</span><span class="iv">身体扫描 · 从头到脚松一遍</span></div>
+          <div class="ir"><span class="ik">应发积分</span><span class="iv mono">+20</span></div>
+        </div>
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl req">补发积分</span>
+          <div class="inp mono" style="flex:none;width:120px"><span class="bdg">2</span>20</div>
+          <span class="unit">积分</span>
+          <span class="wtip">默认等于应发值，一般不改</span>
+        </div>
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl req">补发原因</span>
+          <div class="inp"><span class="bdg">3</span>例如：积分服务超时，用户反馈未到账</div>
+        </div>
+        <div class="hintbar"><span class="bdg">4</span>补发只<span style="color:#b03a2e">新增一条积分流水（类型：打卡补发）</span>，<b>不改打卡记录</b>；提交后不可撤回。</div>
+      </div>
+      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">5</span>确定补发</div></div>
+    </div>
+  </div>
+  <div class="statebar">
+    <span><span class="bdg">6</span>成功：状态转「已到账」+ toast「补发成功」</span>
+    <span><span class="bdg">7</span>失败：保留弹窗与输入，提示原因</span>
+    <span><span class="bdg">8</span>已补发过的记录：按钮置灰，防重复补</span>
+  </div></div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 从 04 列表<b>「发放失败」</b>行的「补发」打开，标题固定。</li>
+    <li><b>2</b> 默认 = 该条<b>应发积分</b>（打卡时的快照）；可微调，需 ≥ 1 且不超应发值 3 倍，超出二次确认。</li>
+    <li><b>3</b> 补发原因<b>必填</b>，写入操作日志。</li>
+    <li><b>4</b> 只记一笔积分流水（类型「打卡补发」），<b>不改打卡记录与时间</b>；同一记录只补一次。</li>
+    <li><b>5</b> 确定 → 写流水 + 状态转「已到账」→ 关弹窗、刷新列表并 toast。</li>
+  </ol><ol>
+    <li><b>6</b> 用户侧只增加积分余额，打卡成功页不重放。</li>
+    <li><b>7</b> 失败（积分服务异常 / 并发冲突）保留弹窗与输入，提示原因，可重试。</li>
+    <li><b>8</b> 已补发的记录再点「补发」置灰，提示「该记录已补发」；<b>不可撤回</b>。</li>
+    <li><b>9</b> 补发不批量，逐条处理。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }</style>
+<script>window.WF_PAGE = { '✕': 'clockin/record.html', '取消': 'clockin/record.html', '确定补发': 'clockin/record.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

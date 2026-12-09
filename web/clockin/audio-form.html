@@ -1,78 +1,88 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑音频 · 每日打卡</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑打卡内容 · 每日打卡</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">02 / 服务管理 · 每日打卡</span><h1>每日打卡 · 新增 / 编辑音频（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">02 / 每日打卡 · 打卡内容配置</span><h1>每日打卡 · 新增 / 编辑打卡内容（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
-                      <div class="nav">每日打卡</div>
-        <div class="nav sub on">音频配置</div><div class="nav sub">礼品配置</div><div class="nav sub">打卡记录</div>
-        <div class="nav">积分管理</div>
-        <div class="nav sub">积分规则</div><div class="nav sub">积分任务配置</div><div class="nav sub">积分流水</div><div class="nav sub">每日锦囊配置</div>
-        <div class="nav">服务管理</div>
-        <div class="nav sub">优惠券配置</div><div class="nav sub">轮播图配置</div>
-
+      <div class="nav">每日打卡</div>
+      <div class="nav sub on">音频配置</div>
+      <div class="nav sub">打卡配置</div>
+      <div class="nav sub">打卡记录</div>
     </div>
     <div class="main" style="margin-left:220px;opacity:.45">
-      <div class="crumb">服务管理 / 每日打卡 / 音频配置 / 新增音频</div>
+      <div class="crumb">每日打卡 / 音频配置 / 新增打卡内容</div>
       <table class="wf">
-        <thead><tr><th style="width:88px">音频ID</th><th style="width:250px">音频标题</th><th style="width:126px">打卡日期</th><th style="width:104px">音频状态</th></tr></thead>
-        <tbody><tr><td class="mono">1004</td><td>晨间正念 · 今日练习</td><td class="mono">2026-12-04</td><td>生效中</td></tr>
-        <tr><td class="mono">1005</td><td>睡前放松 · 渐进式肌肉</td><td class="mono">2026-12-05</td><td>未生效</td></tr>
-        <tr><td class="mono">1006</td><td>感恩三件事</td><td class="mono">2026-12-06</td><td>未生效</td></tr></tbody>
+        <thead><tr><th style="width:112px">打卡日期</th><th style="width:226px">内容标题</th><th style="width:92px">打卡积分</th><th style="width:280px">日签金句</th><th style="width:104px">状态</th></tr></thead>
+        <tbody><tr><td class="mono">2026-12-08</td><td>正念呼吸 · 把注意力放回身体</td><td>+20</td><td>把注意力放回身体，就是回到自己身边。</td><td>生效中</td></tr>
+        <tr><td class="mono">2026-12-09</td><td>睡前放松 · 渐进式肌肉</td><td>+20</td><td>手先松开，睡意才进得来。</td><td>未生效</td></tr>
+        <tr><td class="mono">2026-12-10</td><td>感恩三件小事</td><td>+30</td><td>三件小事写下来，今天就不算白过。</td><td>未生效</td></tr></tbody>
       </table>
     </div>
     <div class="mask"></div>
-    <div class="modal" style="width:780px;top:36px">
-      <div class="mh"><span class="bdg">1</span>新增音频<span class="x">✕</span></div>
+    <div class="modal" style="width:800px;top:26px">
+      <div class="mh"><span class="bdg">1</span>新增打卡内容<span class="x">✕</span></div>
       <div class="mb">
-        <div class="colrow" style="margin-bottom:14px">
-          <span class="lbl req">音频标题</span>
-          <div class="inp"><span class="bdg">2</span>请输入音频标题，建议「主题 · 动作」，30 字以内</div>
+        <div class="grid2" style="margin-bottom:14px">
+          <div class="frow"><span class="lbl req">打卡日期</span><div class="inp mono"><span class="bdg">2</span>2026-12-12</div></div>
+          <div class="frow"><span class="lbl req">内容标题</span><div class="inp"><span class="bdg">3</span>主题 · 动作，30 字以内</div></div>
         </div>
         <div class="colrow" style="margin-bottom:14px">
           <span class="lbl req">音频文件</span>
           <div class="filebar"><span class="play">▶</span>
-            <span style="flex:1"><span class="bdg">3</span>chenjiant_zheng nian_1204.mp3<span class="wtip"> · 03:56 · 3.6MB</span></span>
+            <span class="wave"></span>
+            <span><span class="bdg">4</span>zhengnian_huxi_1212.mp3<span class="wtip"> · 03:56 · 3.6MB</span></span>
             <span class="op">播放</span><span class="op">修改</span><span class="op danger">删除</span>
           </div>
+          <span class="wtip">只收 mp3；没有文件时这里只有上传框，两个状态不同时出现</span>
         </div>
-        <div style="display:flex;gap:24px">
+        <div class="frow" style="margin-bottom:14px">
+          <span class="lbl req">打卡积分</span>
+          <div class="inp mono" style="flex:none;width:120px"><span class="bdg">5</span>20</div>
+          <span class="unit">积分</span>
+          <span class="wtip">用户听完这条内容实际到账的分值；默认 20，整数 0~1000</span>
+        </div>
+        <div class="frow" style="margin-bottom:14px;align-items:flex-start">
+          <span class="lbl" style="padding-top:6px"></span>
+          <div class="hintbar" style="margin:0;flex:1">积分配在<b>每条内容</b>上，改完只影响之后新产生的记录。</div>
+        </div>
+        <div style="display:flex;gap:22px">
           <div class="colrow">
-            <span class="lbl req">音频封面</span>
-            <div class="upbox"><span class="bdg">4</span>＋<span>上传封面</span><span class="wtip">PNG / JPG</span></div>
-            <span class="wtip">建议 1:1，App 播放页顶部展示</span>
+            <span class="lbl req">封面图</span>
+            <div class="upbox"><span class="bdg">6</span>＋<span>上传封面</span><span class="wtip">PNG / JPG</span></div>
+            <span class="wtip">建议 1:1，App 打卡页与播放页共用</span>
           </div>
           <div class="colrow" style="flex:1">
-            <span class="lbl req">打卡日期</span>
-            <div class="inp mono"><span class="bdg">5</span>2026-12-05</div>
-            <span class="wtip">只能选<b>今天及之后</b>的日期，已过去的日期不可补录</span>
-            <div class="hintbar" style="margin-top:14px"><span class="bdg">6</span>保存后状态自动变为<b>未生效</b>；到打卡日期当天自动转为<b>生效中</b>，次日起转<b>已失效</b>。</div>
+            <span class="lbl req">日签金句</span>
+            <div class="inp" style="height:58px;align-items:flex-start;padding-top:8px;white-space:normal;line-height:1.6"><span class="bdg">7</span>把注意力放回身体，就是回到自己身边。</div>
+            <div style="display:flex;font-size:11.5px;color:#9aa1a9"><span>≤24 字，用户会截图保存，句子要短、要能自己念出来</span><span style="margin-left:auto">17 / 24</span></div>
+            <div class="hintbar" style="margin-top:12px"><span class="bdg">8</span>保存后状态自动为<b>未生效</b>；到打卡日期当天转<b>生效中</b>，次日转<b>已失效</b>，App 当天只播这一条。</div>
           </div>
         </div>
       </div>
-      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">7</span>确定</div></div>
+      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">9</span>确定</div></div>
     </div>
   </div>
   <div class="statebar">
-    <span><span class="bdg">8</span>查看态：全字段只读，底部只剩「关闭」</span>
-    <span><span class="bdg">9</span>校验失败：红字 + 聚焦</span>
-    <span><span class="bdg">10</span>未修改提交：提示「未修改无法提交」</span>
-    <span><span class="bdg">11</span>上传失败：格式 / 大小 / 网络</span>
+    <span><span class="bdg">10</span>查看态：全字段只读，底部只剩「关闭」</span>
+    <span><span class="bdg">11</span>校验失败：红字 + 聚焦</span>
+    <span><span class="bdg">12</span>积分非整数 / 超 1000：即时拦截</span>
+    <span><span class="bdg">13</span>金句超 24 字：即时拦截，不出保存</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 同一个弹窗承载<b>新增 / 编辑 / 查看</b>三态，标题分别为「新增音频 / 编辑音频 / 查看音频」，宽 780，点遮罩不关闭。</li>
-    <li><b>2</b> 音频标题<b>必填</b>，仅用于后台识别与打卡记录里的追溯，App 端不保证展示。</li>
-    <li><b>3</b> 音频文件<b>必填</b>，只收 <b>mp3</b>，<b>同一时刻只有一个文件</b>。这块只有两种样子：<b>没有文件</b> → 只有一个上传框；<b>已有文件</b> → 上传框消失，只剩这条文件行（文件名 · 时长 · 体积 + 播放 / 修改 / 删除），两个状态<b>不同时出现</b>。<b>修改</b>＝直接重选文件就地替换，不弹二次确认、不新增第二条；<b>删除</b>＝文件行消失、上传框回来，此时文件为空，不允许保存。</li>
-    <li><b>4</b> 封面<b>必填</b>，只收 png / jpg / jpeg；用于 App 打卡页与播放页头图，缺封面不允许保存。</li>
-    <li><b>5</b> 打卡日期<b>必填</b>，<b>只可选今天及未来的日期</b>（过去的日期置灰）：当天那条已进入打卡流程，补录会让当天用户听到两条音频。</li>
-    <li><b>6</b> 状态由日期推导，<b>表单里不出现状态字段</b>，也不允许人工指定。</li>
+    <li><b>1</b> 一个弹窗承载<b>新增 / 编辑 / 查看</b>，标题随态变化；点遮罩不关闭。</li>
+    <li><b>2</b> 打卡日期<b>必填</b>，只能选<b>今天及以后</b>。</li>
+    <li><b>3</b> 内容标题<b>必填</b>，App 直接展示。</li>
+    <li><b>4</b> 音频<b>必填</b>，只收 mp3，<b>单文件</b>：无文件显示上传框；有文件显示文件行（名 / 时长 / 体积 + 播放 / 修改 / 删除）；删除后不能保存。</li>
+    <li><b>5</b> <b>打卡积分配在本条</b>：默认 <b>20</b>，整数 0~1000，听完本条后发放。</li>
   </ol><ol>
-    <li><b>7</b> 提交：新增调用「新增音频」，编辑调用「编辑音频」；成功后关闭弹窗并刷新列表，toast 提示「新增成功 / 修改成功」。</li>
-    <li><b>8</b> 查看态：所有输入与上传区置灰，无「确定」，只有「关闭」；查看与编辑共用渲染，避免字段口径漂移。</li>
-    <li><b>9</b> 校验失败：标题 / 文件 / 封面 / 日期逐条红字，首个错误项自动聚焦。</li>
-    <li><b>10</b> 编辑态提交前比对原值：<b>四个字段都没改就提示「未修改无法提交」</b>，不发请求。</li>
-    <li><b>11</b> 上传失败分三种提示：格式不符（只支持 mp3 / 图片）、体积超限、网络失败；失败后按钮恢复可点。</li>
+    <li><b>6</b> 封面<b>必填</b>（png / jpg / jpeg），打卡页与收听页共用。</li>
+    <li><b>7</b> <b>日签金句必填，≤24 字</b>；不写诊断、不喊口号；留空时 App 用兜底句。</li>
+    <li><b>8</b> 表单不出现状态字段，<b>状态由日期推导</b>。</li>
+    <li><b>9</b> 提交后关弹窗、刷新列表并 toast；编辑无改动提示「未修改无法提交」。</li>
+    <li><b>10</b> 查看态与编辑共用渲染，输入与上传置灰，无「确定」。</li>
+    <li><b>11</b> 校验逐条红字、首个错误聚焦；积分只收 0~1000 整数；金句超 24 字拦截。</li>
+    <li><b>12</b> 上传失败分三类提示：格式 / 体积 / 网络。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
