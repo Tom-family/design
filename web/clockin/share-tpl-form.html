@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑默认标题内容 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">08 / 每日打卡 · 默认标题内容</span><h1>每日打卡 · 新增 / 编辑默认标题内容（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame"><div class="shell" style="position:relative">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+      <div class="nav">每日打卡</div>
+      <div class="nav sub">音频配置</div>
+      <div class="nav sub on">默认标题内容</div>
+      <div class="nav sub">预览内容审核</div>
+      <div class="nav sub">打卡记录</div>
+    </div>
+    <div class="main" style="margin-left:220px;opacity:.45">
+      <div class="crumb">每日打卡 / 默认标题内容 / 编辑默认文案</div>
+      <table class="wf">
+        <thead><tr><th style="width:56px">序号</th><th style="width:262px">标题</th><th style="width:436px">内容</th><th style="width:96px">使用次数</th><th style="width:152px">更新时间</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">01</td><td>今天也认真听完了这 3 分钟</td><td>今天完成了这段正念练习，3 分钟不算长……</td><td class="mono">1,280</td><td class="mono">2026-12-08 10:20</td></tr>
+          <tr><td class="mono">02</td><td>每天三分钟的正念呼吸，成了我最安心的习惯</td><td>今天的主题还是呼吸练习，跟着引导把气吸到腹部……</td><td class="mono">964</td><td class="mono">2026-12-08 10:12</td></tr>
+          <tr><td class="mono">03</td><td>忙碌的一天里，这三分钟是留给自己的缓冲</td><td>今天开会开到很晚，本来想直接跳过打卡……</td><td class="mono">812</td><td class="mono">2026-12-07 18:03</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mask"></div>
+    <div class="modal" style="width:720px;top:56px">
+      <div class="mh"><span class="bdg">1</span>编辑默认文案<span class="x">✕</span></div>
+      <div class="mb">
+        <div class="frow" style="margin-bottom:16px">
+          <span class="lbl req"><span class="bdg">2</span>标题</span>
+          <div class="inp" style="flex:1">今天也认真听完了这 3 分钟，慢慢找回自己的节奏</div>
+          <span class="wtip mono" style="flex:none">24 / 50</span>
+        </div>
+        <div class="frow" style="align-items:flex-start;margin-bottom:16px">
+          <span class="lbl req" style="padding-top:9px"><span class="bdg">3</span>内容</span>
+          <div style="flex:1;min-width:0">
+            <div class="inp" style="height:196px;display:block;align-items:flex-start;padding:10px 11px;white-space:normal;line-height:1.9;color:#5a6169">今天完成了这段正念练习，3 分钟不算长，但足够让我从忙碌里抽离出来。🌿<br><br>上午一直在赶方案，脑子转得很快，身体却一直绷着。跟着音频把注意力放回呼吸，肩膀和下巴的紧张感明显松了下来。<br><br>坚持不需要每天都有很大的改变，能按时坐下来听一听，本身就是照顾自己。明天继续，也允许自己做得没那么好 🙂</div>
+            <div style="display:flex;font-size:11.5px;color:#9aa1a9;margin-top:4px"><span>支持换行（空行分段）与表情</span><span style="margin-left:auto" class="mono">152 / 1000</span></div>
+          </div>
+        </div>
+        <div class="hintbar" style="margin-top:4px"><span class="bdg">4</span>保存时与<b>文章评论同一套合规校验</b>（先审后发）：不合规红字提示「内容不合规，请修改」，<b>不出保存</b>；通过后 App 点这条会同时填入标题与内容。</div>
+      </div>
+      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">5</span>保存</div></div>
+    </div>
+  </div>
+  <div class="statebar">
+    <span><span class="bdg">6</span>校验失败：红字 + 首个错误聚焦</span>
+    <span><span class="bdg">7</span>标题超 50 字 / 内容超 1000 字：即时拦截</span>
+    <span><span class="bdg">8</span>编辑无改动：「未修改无法提交」</span>
+    <span><span class="bdg">9</span>删除走列表，二次确认后逻辑删除</span>
+  </div></div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 入口：07 工具条「<b>+ 新增默认文案</b>」与行内「<b>编辑</b>」；<b>一个弹窗承载新增 / 编辑</b>，标题随态变化，点遮罩不关闭。</li>
+    <li><b>2</b> 标题<b>必填</b>，<b>≤50 字</b>，与 App 主标题同限制；右侧实时计数。</li>
+    <li><b>3</b> 内容<b>必填</b>，<b>≤1000 字</b>，支持换行（空行分段），保存原样下发。</li>
+    <li><b>4</b> 与文章评论<b>同一套合规校验</b>、<b>先审后发</b>；不通过就不出保存，避免后台自己写入违规文案。</li>
+    <li><b>5</b> 保存 → 关弹窗、刷新 07 列表并 toast「已保存」；新增与编辑共用同一校验。</li>
+  </ol><ol>
+    <li><b>6</b> 校验逐条红字、首个错误聚焦（标题空 / 内容空 / 不合规）。</li>
+    <li><b>7</b> 标题超 100、内容超 1000 字即时拦截，不出保存。</li>
+    <li><b>8</b> 编辑没改动时点保存提示「未修改无法提交」。</li>
+    <li><b>9</b> 本页不提供删除；删除在 07 行内操作，二次确认后<b>逻辑删除</b>，用户已采用与已发布的内容不受影响。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }</style>
+<script>window.WF_PAGE = { '✕': 'clockin/share-tpl.html', '取消': 'clockin/share-tpl.html', '保存': 'clockin/share-tpl.html' };</script>
+<script src="../wf.js"></script>
+</body></html>
