@@ -7,7 +7,6 @@
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
       <div class="nav sub on">音频配置</div>
-      <div class="nav sub">打卡配置</div>
       <div class="nav sub">打卡记录</div>
     </div>
     <div class="main" style="margin-left:220px;opacity:.45">
@@ -29,18 +28,17 @@
         </div>
         <div class="colrow" style="margin-bottom:14px">
           <span class="lbl req">音频文件</span>
-          <div class="filebar"><span class="play">▶</span>
-            <span class="wave"></span>
-            <span><span class="bdg">4</span>zhengnian_huxi_1212.mp3<span class="wtip"> · 03:56 · 3.6MB</span></span>
+          <div class="filebar">
+            <span style="flex:1"><span class="bdg">4</span>zhengnian_huxi_1212.mp3<span class="wtip"> · 03:56 · 3.6MB</span></span>
             <span class="op">播放</span><span class="op">修改</span><span class="op danger">删除</span>
           </div>
           <span class="wtip">只收 mp3；没有文件时这里只有上传框，两个状态不同时出现</span>
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl req">打卡积分</span>
-          <div class="inp mono" style="flex:none;width:120px"><span class="bdg">5</span>20</div>
+          <div class="inp mono" style="flex:none;width:120px;color:#3d444c"><span class="bdg">5</span>1</div>
           <span class="unit">积分</span>
-          <span class="wtip">用户听完这条内容实际到账的分值；默认 20，整数 0~1000</span>
+          <span class="wtip">用户听完这条内容实际到账的分值，默认 1，可修改</span>
         </div>
         <div class="frow" style="margin-bottom:14px;align-items:flex-start">
           <span class="lbl" style="padding-top:6px"></span>
@@ -74,14 +72,14 @@
     <li><b>2</b> 打卡日期<b>必填</b>，只能选<b>今天及以后</b>。</li>
     <li><b>3</b> 内容标题<b>必填</b>，App 直接展示。</li>
     <li><b>4</b> 音频<b>必填</b>，只收 mp3，<b>单文件</b>：无文件显示上传框；有文件显示文件行（名 / 时长 / 体积 + 播放 / 修改 / 删除）；删除后不能保存。</li>
-    <li><b>5</b> <b>打卡积分配在本条</b>：默认 <b>20</b>，整数 0~1000，听完本条后发放。</li>
+    <li><b>5</b> <b>打卡积分配在本条</b>：<b>默认 1</b>，整数 1~1000，听完本条后发放。</li>
   </ol><ol>
     <li><b>6</b> 封面<b>必填</b>（png / jpg / jpeg），打卡页与收听页共用。</li>
     <li><b>7</b> <b>日签金句必填，≤35 字</b>；不写诊断、不喊口号；<b>不做兜底句</b>。</li>
     <li><b>8</b> 表单不出现状态字段，<b>状态由日期推导</b>。</li>
     <li><b>9</b> 提交后关弹窗、刷新列表并 toast；编辑无改动提示「未修改无法提交」。</li>
     <li><b>10</b> 查看态与编辑共用渲染，输入与上传置灰，无「确定」。</li>
-    <li><b>11</b> 校验逐条红字、首个错误聚焦；积分只收 0~1000 整数；金句超 35 字拦截。</li>
+    <li><b>11</b> 校验逐条红字、首个错误聚焦；积分只收 1~1000 整数；金句超 35 字拦截。</li>
     <li><b>12</b> 上传失败分三类提示：格式 / 体积 / 网络。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>

@@ -11,9 +11,9 @@
     '__me__': 'clockin/audio.html',
     '每日打卡': 'clockin/audio.html',
     '音频配置': 'clockin/audio.html',
-    '打卡配置': 'clockin/config.html',
     '打卡记录': 'clockin/record.html',
     '新增打卡内容': 'clockin/audio-form.html',
+    '分享配置': 'clockin/share.html',
     '补发': 'clockin/record-send.html',
     '补发积分': 'clockin/record-send.html',
     '返回索引': 'index.html'

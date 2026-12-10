@@ -41,20 +41,20 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
       按 <b>2026-12-08 需求纪要</b>做打卡：打卡<b>得积分</b>；
       周期按<b>自然月的打卡日历</b>；打卡成功后出一张<b>带金句与小程序码的日签</b>；
       只有<b>当月</b>内容可复听，跨月关闭。<br>
-      后台共 <b>3 个菜单</b>：<b>音频配置</b>（每天一条内容 + 日签金句 + <b>打卡积分</b>）、<b>打卡配置</b>（打卡规则 / 复听范围 / 日签文案），
-      <b>打卡记录</b>（只读 + 补发积分）。邀请<b>小程序码</b>由后端生成，后台不配。<br>
-      <b>共 5 页</b>，弹窗单独成页，点页面里的按钮可跳转。
+      后台共 <b>2 个菜单</b>：<b>音频配置</b>（每天一条内容 + 日签金句 + <b>打卡积分</b>）、
+      <b>打卡记录</b>（只读 + 补发积分）。<b>打卡规则、复听范围、日签文案在 App 端固定</b>，后台不配；邀请<b>小程序码</b>由后端生成。<br>
+      <b>共 6 页</b>，弹窗单独成页，点页面里的按钮可跳转。
     </div>
     <div class="chips">
       <span class="chip">灰阶线框</span>
       <span class="chip">画布 1440 × 900</span>
-      <span class="chip">菜单：每日打卡（音频配置 / 打卡配置 / 打卡记录）</span>
+      <span class="chip">菜单：每日打卡（音频配置 / 打卡记录）</span>
       <span class="chip">App 端线框：<a href="../app/index.html" style="color:#1b4b7a">app/index.html</a></span>
     </div>
   </header>
 
   <section>
-    <h2>音频配置 · 每天一条打卡内容<span>2 页</span></h2>
+    <h2>音频配置 · 每天一条打卡内容<span>3 页</span></h2>
     <div class="grid">
       <a class="card" href="clockin/audio.html">
         <div class="top"><span class="no">01</span><b>打卡内容配置 · 列表</b><span class="kind">列表</span></div>
@@ -62,30 +62,28 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
       </a>
       <a class="card" href="clockin/audio-form.html">
         <div class="top"><span class="no">02</span><b>新增 / 编辑打卡内容</b><span class="kind">弹窗</span></div>
-        <em>日期 + 标题 + mp3 + <b>打卡积分（默认 20，0~1000 整数）</b> + 封面 + <b>日签金句 ≤ 35 字</b>；状态由日期推导</em>
+        <em>日期 + 标题 + mp3 + <b>打卡积分（默认 1，可改）</b> + 封面 + <b>日签金句 ≤ 35 字</b>；状态由日期推导</em>
+      </a>
+      <a class="card" href="clockin/share.html">
+        <div class="top"><span class="no">03</span><b>分享配置 · 宣传图 / 扫码积分</b><span class="kind">弹窗</span></div>
+        <em>只两项：微信聊天转发的<b>宣传图</b>（5:4 封面）；<b>新用户扫码注册</b>后邀请人得多少积分；全局一份</em>
       </a>
     </div>
   </section>
 
   <section>
-    <h2>打卡配置 · 规则 / 复听 / 日签<span>1 页</span></h2>
-    <div class="grid">
-      <a class="card" href="clockin/config.html">
-        <div class="top"><span class="no">03</span><b>打卡配置 · 规则 / 复听 / 日签</b><span class="kind">配置</span></div>
-        <em>每天 1 次 + 开放时段 + <b>复听仅当月</b>；<b>不配积分</b>；小程序码<b>后端生成</b>，只配日签文案 + 预览</em>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <h2>打卡记录 · 只读 + 补发<span>2 页</span></h2>
+    <h2>打卡记录 · 只读 + 补发<span>3 页</span></h2>
     <div class="grid">
       <a class="card" href="clockin/record.html">
         <div class="top"><span class="no">04</span><b>打卡记录 · 列表</b><span class="kind">列表</span></div>
-        <em>3 项筛选 + 8 列表格（用户 / 日期 / 时间 / 内容 / 获得积分 / 状态）；只读，只可对「发放失败」<b>补发</b></em>
+        <em>3 项筛选 + 8 列表格（用户 / 日期 / 时间 / 内容 / 获得积分 / 状态）；只读，只可对「发放失败」<b>补发</b>；「查看」→ 05</em>
+      </a>
+      <a class="card" href="clockin/record-detail.html">
+        <div class="top"><span class="no">05</span><b>打卡记录 · 详情</b><span class="kind">弹窗</span></div>
+        <em>带出该条记录：用户 / 打卡时间 / 内容 / <b>获得积分（快照）</b> / 积分状态 / 日签 + <b>处理过程</b>；只读，只有「关闭」</em>
       </a>
       <a class="card" href="clockin/record-send.html">
-        <div class="top"><span class="no">05</span><b>补发打卡积分</b><span class="kind">弹窗</span></div>
+        <div class="top"><span class="no">06</span><b>补发打卡积分</b><span class="kind">弹窗</span></div>
         <em>带出用户与打卡信息 → 填补发积分与原因 → 写一条补发流水；不改记录、不可撤回、只补一次</em>
       </a>
     </div>
@@ -94,10 +92,10 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
   <div class="tip">
     <h3>怎么点 &amp; 逻辑口径</h3>
     <ol>
-      <li>左侧一级菜单仅<b>「每日打卡」</b>，下挂音频配置 / 打卡配置 / 打卡记录。</li>
-      <li>01 点「新增打卡内容」→ 02 弹窗；✕ / 取消 / 确定 → 回 01。04「发放失败」行「补发」→ 05。</li>
+      <li>左侧一级菜单仅<b>「每日打卡」</b>，下挂音频配置 / 打卡记录。</li>
+      <li>01 点「新增打卡内容」→ 02 弹窗；✕ / 取消 / 确定 → 回 01。01 工具条「分享配置」→ 03。04 行内「查看」→ 05 详情；「发放失败」行「补发」→ 06。</li>
       <li><b>主线</b>：<code>音频配置</code>每天一条（内容 + 金句 + <b>本条积分</b>）→ App 听完 → 记一条<b>打卡记录</b> → 发分 → 出<b>日签</b>；失败由后台<b>补发</b>。</li>
-      <li><b>积分按条配</b>：分值写在每条内容里（默认 20），<b>不在打卡配置里配</b>；改分值只影响之后新产生的记录。</li>
+      <li><b>积分按条配</b>：分值写在每条内容里（<b>默认 1</b>）；改分值只影响之后新产生的记录。</li>
       <li>状态<b>由日期推导</b>：未生效 / 生效中 / 已失效；App 当天只播生效中那条。</li>
       <li><b>复听仅当月</b>：跨月内容只留记录、不留音频地址。</li>
       <li>打卡内容<b>逻辑删除</b>；打卡记录<b>不删除</b>。</li>
