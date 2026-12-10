@@ -42,15 +42,15 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
       周期按<b>自然月的打卡日历</b>；打卡成功后出一张<b>带金句与小程序码的日签</b>；
       只有<b>当月</b>内容可复听，跨月关闭。<br>
       后台共 <b>4 个菜单</b>：<b>音频配置</b>（每天一条内容 + 日签金句 + <b>打卡积分</b>）、
-      <b>默认标题内容</b>（App「不会写？直接用一段」的文案库，可增删改）、
-      <b>预览内容审核</b>（App「保存并预览」提交的标题与内容，可审核 / 下架）、
+      <b>打卡模板</b>（App「不会写？直接用一段」的文案库，可增删改）、
+      <b>打卡分享记录</b>（App「保存并预览」提交的标题与内容，可查看 / 删除）、
       <b>打卡记录</b>（只读 + 补发积分）。<b>打卡规则、复听范围、日签文案在 App 端固定</b>，后台不配；邀请<b>小程序码</b>由后端生成。<br>
       <b>共 10 页</b>，弹窗单独成页，点页面里的按钮可跳转。
     </div>
     <div class="chips">
       <span class="chip">灰阶线框</span>
       <span class="chip">画布 1440 × 900</span>
-      <span class="chip">菜单：每日打卡（音频配置 / 默认标题内容 / 预览内容审核 / 打卡记录）</span>
+      <span class="chip">菜单：每日打卡（音频配置 / 打卡模板 / 打卡分享记录 / 打卡记录）</span>
       <span class="chip">App 端线框：<a href="../app/index.html" style="color:#1b4b7a">app/index.html</a></span>
     </div>
   </header>
@@ -92,10 +92,10 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
   </section>
 
   <section>
-    <h2>默认标题内容 · App「不会写？直接用一段」文案库<span>2 页</span></h2>
+    <h2>打卡模板 · App「不会写？直接用一段」文案库<span>2 页</span></h2>
     <div class="grid">
       <a class="card" href="clockin/share-tpl.html">
-        <div class="top"><span class="no">07</span><b>默认标题内容 · 列表</b><span class="kind">列表</span></div>
+        <div class="top"><span class="no">07</span><b>打卡模板 · 列表</b><span class="kind">列表</span></div>
         <em>标题 + 内容成对维护（<b>新增 / 编辑 / 删除</b>）；库里文案全部下发，App 每次取 5 条，「换一批」请求下一页</em>
       </a>
       <a class="card" href="clockin/share-tpl-form.html">
@@ -106,15 +106,15 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
   </section>
 
   <section>
-    <h2>预览内容审核 · App「保存并预览」提交的内容<span>2 页</span></h2>
+    <h2>打卡分享记录 · App「保存并预览」提交的内容<span>2 页</span></h2>
     <div class="grid">
       <a class="card" href="clockin/share-audit.html">
-        <div class="top"><span class="no">09</span><b>预览内容审核 · 列表</b><span class="kind">列表</span></div>
-        <em>App 提交的主标题 + 内容（带用户 / 打卡日期）；状态待审核 / 已通过 / 已下架；行内「审核」「删除」</em>
+        <div class="top"><span class="no">09</span><b>打卡分享记录 · 列表</b><span class="kind">列表</span></div>
+        <em>App 提交的主标题 + 内容（带用户 / 打卡日期）；行内只有「查看」「删除」，不设状态</em>
       </a>
       <a class="card" href="clockin/share-audit-detail.html">
-        <div class="top"><span class="no">10</span><b>预览内容审核 · 详情</b><span class="kind">弹窗</span></div>
-        <em>对照 App 预览页的封面图 + 金句看标题 / 内容；<b>审核通过</b> 或 <b>删除下架</b>（原因必填，数据库随机替换合规文案）</em>
+        <div class="top"><span class="no">10</span><b>打卡分享记录 · 详情</b><span class="kind">弹窗</span></div>
+        <em>对照 App 预览页的封面图 + 金句看标题 / 内容；只读，<b>不提供删除</b>，删除在 09 行内操作（原因必填，数据库随机替换合规文案）</em>
       </a>
     </div>
   </section>
@@ -122,17 +122,17 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
   <div class="tip">
     <h3>怎么点 &amp; 逻辑口径</h3>
     <ol>
-      <li>左侧一级菜单仅<b>「每日打卡」</b>，下挂音频配置 / 默认标题内容 / 预览内容审核 / 打卡记录。</li>
+      <li>左侧一级菜单仅<b>「每日打卡」</b>，下挂音频配置 / 打卡模板 / 打卡分享记录 / 打卡记录。</li>
       <li>01 点「新增打卡内容」→ 02 弹窗；✕ / 取消 / 确定 → 回 01。01 工具条「分享配置」→ 03。04 行内「查看」→ 05 详情；「发放失败」行「补发」→ 06。</li>
       <li>07 点「新增默认文案」或行内「编辑」→ 08 弹窗，✕ / 取消 / 保存 → 回 07；行内「删除」二次确认后逻辑删除。</li>
-      <li>09 行内「审核 / 查看」→ 10 详情；详情可「审核通过」或「删除下架」，关闭 / ✕ → 回 09。</li>
+      <li>09 行内「查看」→ 10 详情（只读，仅「关闭」），关闭 / ✕ → 回 09；删除只在 09 行内操作。</li>
       <li><b>主线</b>：<code>音频配置</code>每天一条（内容 + 金句 + <b>本条积分</b>）→ App 听完 → 记一条<b>打卡记录</b> → 发分 → 出<b>日签</b>；失败由后台<b>补发</b>。</li>
       <li><b>积分按条配</b>：分值写在每条内容里（<b>默认 1</b>）；改分值只影响之后新产生的记录。</li>
       <li>状态<b>由日期推导</b>：未生效 / 生效中 / 已失效；App 当天只播生效中那条。</li>
       <li><b>复听仅当月</b>：跨月内容只留记录、不留音频地址。</li>
       <li>打卡内容<b>逻辑删除</b>；打卡记录<b>不删除</b>。</li>
       <li><b>默认文案库</b>（07 / 08）：标题 + 内容成对维护，App「不会写？直接用一段」默认取 5 条，「换一批」请求下一页；删除立即不再下发。</li>
-      <li><b>预览审核</b>（09 / 10）：App 点「保存并预览」先把标题与内容<b>存草稿并过机审</b>（与文章评论同一套），机审不过拦在 App；进列表后人工只能<b>通过或删除下架</b>，下架后 App 侧隐藏并由<b>数据库随机取一条合规文案替换</b>。</li>
+      <li><b>打卡分享记录</b>（09 / 10）：App 点「保存并预览」先把标题与内容<b>存草稿并过机审</b>（与文章评论同一套），机审不过拦在 App；进列表后<b>没有审核、只有查看与删除</b>，删除后 App 侧隐藏并由<b>数据库随机取一条合规文案替换</b>。</li>
       <li>单页地址（如 <code>clockin/audio.html</code>）可直接打开。</li>
     </ol>
   </div>
