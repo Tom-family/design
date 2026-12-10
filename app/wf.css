@@ -440,6 +440,7 @@ body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #e
              text-overflow: ellipsis; }
 .revrow .b { flex: none; height: 24px; padding: 0 10px; border: 1px solid #2b2f36; border-radius: 12px;
              display: flex; align-items: center; font-size: 11px; color: #2b2f36; }
+.revrow .b.sub { border-color: #c3c9d0; color: #5a6169; font-size: 10.5px; padding: 0 8px; }
 
 /* ---------- 打卡日签 ---------- */
 .diary { margin: 16px 16px 0; border: 1px solid #dfe3e8; border-radius: 14px; background: #fff;
@@ -472,3 +473,89 @@ body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #e
 .idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
            background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
            text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
+
+/* ---------- 发朋友圈 · 编辑 ---------- */
+.fbprev { margin: 12px 16px 0; border: 1px solid #e3e6ea; border-radius: 12px; padding: 11px;
+          display: flex; gap: 11px; align-items: center; background: #fff; }
+.fbprev .thumb { width: 76px; height: 76px; border-radius: 8px; flex: none;
+  background: #f2f4f6; border: 1px solid #e3e6ea; color: #9aa1a9;
+  display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center;
+  font-size: 9.5px; line-height: 1.5; text-align: center; }
+.fbprev .info { flex: 1; min-width: 0; }
+.fbprev .info .k { display: flex; align-items: center; font-size: 10.5px; color: #8a9099; }
+.fbprev .info .q { font-size: 13px; font-weight: 700; line-height: 1.6; margin-top: 7px; }
+.fbprev .info .hint { font-size: 10px; color: #9aa1a9; margin-top: 7px; }
+.fbrow { margin: 16px 16px 0; }
+.fbrow .k { display: flex; align-items: center; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
+.fbrow .k .wtip { margin-left: auto; font-weight: 400; }
+.fbin { border: 1px solid #dfe3e8; border-radius: 10px; background: #fff; padding: 11px 12px;
+        font-size: 13px; line-height: 1.6; color: #3d444c; }
+.fbin.ph { color: #b3b9c0; }
+.fbbody { border: 1px solid #dfe3e8; border-radius: 10px; background: #fff; padding: 11px 12px 8px; }
+.fbbody .tx { font-size: 13px; line-height: 1.95; color: #3d444c; min-height: 96px; white-space: pre-line; }
+.fbbody .tx.ph { color: #b3b9c0; white-space: normal; }
+.fbbody .caret { display: inline-block; width: 1px; height: 14px; background: #2b2f36;
+                 vertical-align: -2px; margin-left: 2px; }
+.fbbar { display: flex; align-items: center; margin-top: 8px; padding-top: 8px;
+         border-top: 1px solid #f0f2f4; }
+.fbbar .r { margin-left: auto; font-size: 10px; color: #9aa1a9; }
+.fbtpl { display: flex; flex-direction: column; gap: 8px; }
+.fbtpl .t { border: 1px dashed #c3c9d0; background: #fafbfc; border-radius: 9px; padding: 9px 11px;
+            font-size: 11.5px; color: #5a6169; line-height: 1.7; }
+.fbtpl .t span { color: #9aa1a9; }
+.fbtpl-more { margin-top: 2px; padding: 8px 0; display: flex; align-items: center; justify-content: center;
+  gap: 5px; font-size: 11.5px; color: #5a6169; background: #fff; border: 1px dashed #c3c9d0;
+  border-radius: 9px; }
+.fbnote { margin: 14px 16px 0; font-size: 10.5px; color: #9aa1a9; line-height: 1.8; }
+
+/* ---------- 发朋友圈 · 预览 ---------- */
+.pvlead { margin: 12px 16px 0; font-size: 10.5px; color: #9aa1a9; }
+.mcard { margin: 10px 16px 0; border: 1px solid #e3e6ea; border-radius: 12px; background: #fff;
+         padding: 14px 14px 12px; box-shadow: 0 6px 18px rgba(43,47,54,.05); }
+.mhead { display: flex; align-items: center; gap: 9px; }
+.mhead .av { width: 34px; height: 34px; border-radius: 8px; flex: none; color: #fff; font-size: 13px;
+             font-weight: 700; display: flex; align-items: center; justify-content: center;
+             background: linear-gradient(140deg, #33907a, #1d5a4c); box-shadow: 0 2px 6px rgba(29,90,76,.24); }
+.mhead .nm { font-size: 12.5px; font-weight: 700; }
+.mhead .tm { font-size: 10px; color: #9aa1a9; margin-top: 2px; }
+.mhead .more { margin-left: auto; color: #c3c9d0; font-size: 14px; letter-spacing: 1px; }
+.mtitle { margin: 12px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.6; }
+.mtext { margin: 7px 0 0; font-size: 12.5px; color: #4a5158; line-height: 1.95; white-space: pre-line; }
+.mposter { position: relative; margin: 12px 0 0; border-radius: 12px; overflow: hidden;
+           border: 1px solid #d5e7df; padding: 15px 15px 12px;
+           background: linear-gradient(160deg, #fdfefd 0%, #e8f3ee 58%, #f9f0e7 100%); }
+.mposter .glow1, .mposter .glow2 { position: absolute; border-radius: 50%; pointer-events: none; }
+.mposter .glow1 { right: -46px; top: -52px; width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(88,168,146,.22), rgba(88,168,146,0) 70%); }
+.mposter .glow2 { left: -52px; bottom: -64px; width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(232,168,124,.20), rgba(232,168,124,0) 68%); }
+.mposter .top { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; }
+.mposter .top .lg { width: 17px; height: 17px; border-radius: 6px; color: #fff; font-size: 9px;
+  font-weight: 700; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(140deg, #33907a, #1d5a4c); }
+.mposter .top .nm { font-size: 10px; font-weight: 700; color: #1f4d43; letter-spacing: .5px; }
+.mposter .top .dt { margin-left: auto; font-size: 8.5px; color: #4b7d6d; background: rgba(255,255,255,.72);
+  border: 1px solid #cfe3da; border-radius: 9px; padding: 2px 7px; white-space: nowrap; }
+.mposter .qm { position: relative; z-index: 1; text-align: center; margin: 10px 0 0;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 26px; line-height: .8; color: #e8a87c; }
+.mposter .q { position: relative; z-index: 1; text-align: center; margin: 4px 0 0;
+  font-size: 16px; font-weight: 700; line-height: 1.9; color: #22453c; letter-spacing: .3px; }
+.mposter .ln { position: relative; z-index: 1; width: 20px; height: 2px; border-radius: 1px;
+  margin: 9px auto 10px; background: linear-gradient(90deg, #e8a87c, rgba(232,168,124,0)); }
+.mposter .voice { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px;
+  padding: 6px 11px 6px 6px; border: 1px solid #cfe3da; border-radius: 20px;
+  background: rgba(255,255,255,.78); }
+.mposter .voice .p { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font-size: 9px;
+  display: flex; align-items: center; justify-content: center; background: #1f4d43; }
+.mposter .voice .wv { flex: 1; display: flex; align-items: center; gap: 2px; height: 16px; }
+.mposter .voice .wv i { flex: 1; border-radius: 1px; background: #8fc0b0; }
+.mposter .voice .tm { flex: none; font-size: 9px; color: #4b7d6d; }
+.mposter .foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px;
+  margin-top: 10px; padding-top: 9px; border-top: 1px dashed #cfe3da; }
+.mposter .foot .mini { width: 32px; height: 32px; border-radius: 50%; flex: none;
+  background: repeating-conic-gradient(#1f4d43 0 25%, #fff 0 50%) 0 0 / 3.4px 3.4px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #d9ebe3; }
+.mposter .foot .tx { font-size: 8.5px; color: #6f8a80; line-height: 1.55; }
+.mposter .foot .tx b { display: block; font-size: 9.5px; color: #1f4d43; margin-bottom: 1px; }
+.mbar { display: flex; align-items: center; gap: 12px; margin-top: 11px; padding-top: 10px;
+  border-top: 1px solid #f0f2f4; font-size: 10.5px; color: #9aa1a9; }
