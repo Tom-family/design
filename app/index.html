@@ -42,7 +42,7 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
       按 <b>2026-12-08 需求纪要</b>做打卡：<b>只做打卡本身</b>——当月日历看打卡状态、当天听完内容即打卡、
       成功后出一张<b>带金句与小程序码的日签</b>；奖励是<b>积分</b>。<br>
       打卡周期按<b>自然月</b>，<b>只有当月</b>内容可复听，跨月关闭。<br>
-      App 打卡线共 <b>8 页</b>（含本月回顾、听完弹窗、发朋友圈编辑与预览）。
+      App 打卡线共 <b>9 页</b>（含本月回顾、听完弹窗、发朋友圈编辑与预览、情绪定时追踪）。
     </div>
     <div class="chips">
       <span class="chip">灰阶线框</span>
@@ -53,7 +53,7 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
   </header>
 
   <section>
-    <h2>主流程<span>8 页 · 我的 → 打卡 → 本月回顾 → 收听 → 日签 → 发朋友圈</span></h2>
+    <h2>主流程<span>9 页 · 我的 → 打卡 → 本月回顾 → 收听 → 日签 → 发朋友圈 → 积分活动</span></h2>
     <div class="grid">
       <a class="card" href="mine/mine.html">
         <div class="top"><span class="no">01</span><b>我的 · 打卡入口</b><span class="kind">入口</span></div>
@@ -87,6 +87,10 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
         <div class="top"><span class="no">08</span><b>发朋友圈 · 预览</b><span class="kind">预览</span></div>
         <em>朋友圈卡片效果：标题 + 正文 + <b>海报（打卡日期 · 金句 · 当天语音）</b>；确认后「发布到朋友圈」</em>
       </a>
+      <a class="card" href="clockin/emotion.html">
+        <div class="top"><span class="no">09</span><b>积分活动 · 情绪定时追踪</b><span class="kind">活动</span></div>
+        <em>打卡页页底「<b>积分活动</b>」进入；每天 <b>5 个时刻</b>（苏醒时分 / 日中小憩 / 午后微光 / 暮色降临 / 夜阑心语），<b>只有到点的那一档可点，其余置灰</b>；选心情（元气满满 / 心平气和 / 有点emo / 疲惫不堪）→ 打卡成功得积分；<b>emo / 疲惫时多一条「找咨询师 1v1 解析」</b></em>
+      </a>
     </div>
   </section>
 
@@ -104,6 +108,8 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
     <code>收听页右上「分享」</code>（<b>仅 App 有，小程序内没有</b>）→ 底部<b>「分享至」面板</b>：<code>微信好友</code>（好友 / 群，标题 = 打卡标题，图片 = 后台宣传图）或 <code>朋友圈</code> → <code>07 编辑页</code>（左上 ‹ 返回到今日打卡页面，默认关闭打卡页面的所有弹窗）→ <code>08 预览</code>（左上 ‹ 返回到今日打卡页面，分享进来的进每日打卡页面）。
     <br><b>悬浮窗：</b>
     播放中离开收听页 → 浮出<b>小兔子悬浮窗</b>（打卡页 / 我的 / 首页全局），<b>整只就是一只兔子</b>：<b>圆圆的脸外圈</b>就是播放进度（无进度条无时间）；<b>左耳 = 暂停 / 继续</b>、<b>右耳 = 关闭</b>、点<b>脸蛋</b>进<b>今日打卡 · 播放页（收听页）</b>；<b>3 秒无操作自动收起</b>：兔子<b>侧躺</b>贴边、<b>只露两只耳朵和眼睛</b>（耳内图标隐藏；眼睛一直会眨），<b>点一下</b>再展开成完整形态；<b>可自由拖动</b>、松手贴左右边缘、位置记住；<b>切后台 / 锁屏暂停</b>；<b>进直播页 / 听课页自动暂停</b>（变暂停态），离开不自动续播；窗里听完<b>同样算打卡</b>。
+    <br><b>积分活动：</b>
+    <code>打卡页页底「积分活动 → 情绪定时追踪」</code>（9 页）→ 当天 <b>5 个时刻</b>只有到点的那一档可点（其余置灰）→ 点「打卡」选心情（元气满满 / 心平气和 / 有点emo / 疲惫不堪）→ <code>打卡成功</code>（显示本次实际到账积分，每次可能不一样）→ 选「有点emo / 疲惫不堪」时多一条「<b>走，立刻找咨询师 1v1 解析</b>」→ 关闭停留本页，左上 ‹ 回打卡页。
     <br><b>后台对应：</b>
     <code>web 音频配置</code>（内容 + 金句 + 本条积分）→ 小程序码<b>后端生成</b> → App 打卡 →
     <code>web 打卡记录</code>（到账 / 失败）→ 失败补发。
@@ -120,7 +126,7 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
       <li><b>发朋友圈</b>：先编辑（标题 + 内容）再预览。朋友圈卡片按微信限制只有<b>当天封面图 + 金句</b>；点开后是正文 + 海报（打卡日期 / 金句 / 当天语音 / 小程序码）；<b>不额外发积分</b>。</li>
       <li><b>复听仅当月</b>：跨月内容不在日历与回顾中出现。</li>
       <li><b>入口</b>：「我的 → 每日打卡」，首页不承载打卡。</li>
-      <li>目录：<code>clockin/</code> 6 页、<code>mine/</code> 1 页，根目录只留 <code>index.html</code> + <code>wf.css</code> / <code>wf.js</code>。</li>
+      <li>目录：<code>clockin/</code> 7 页、<code>mine/</code> 1 页，根目录只留 <code>index.html</code> + <code>wf.css</code> / <code>wf.js</code>。</li>
       <li>单页地址（如 <code>clockin/clockin.html</code>）可直接打开。</li>
     </ol>
   </div>

@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><title>每日打卡 · 打卡页</title>
-<link rel="stylesheet" href="../wf.css"></head>
+<link rel="stylesheet" href="../wf.css">
+<style>
+/* 打卡页 · 积分活动入口（仅本页） */
+.actcard { margin: 10px 16px 0; display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  background: #fff; border: 1px solid #e3e6ea; border-radius: 12px; cursor: pointer; position: relative; }
+.actcard:hover { border-color: #b9bfc7; }
+.actcard .ac-n { font-size: 13px; font-weight: 700; color: #2b2f36; }
+.actcard .ac-d { margin-top: 3px; font-size: 11px; color: #8a9099; }
+.actcard .ac-go { margin-left: auto; flex: none; height: 26px; padding: 0 11px; border: 1px solid #2b2f36;
+  border-radius: 13px; font-size: 11.5px; display: flex; align-items: center; white-space: nowrap; }
+</style></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
 <div class="page">
   <div class="pghead"><span class="idx">02 / App · 每日打卡</span><h1>每日打卡 · 打卡页（当月日历 / 今日内容 / 本月复听）</h1><span class="size">画布 375 × 812</span></div>
@@ -98,6 +108,17 @@
           <span class="bdg">8</span><b>空态</b>：当天后台没配内容时，今日卡整体换成「今日暂无打卡内容，明天再来」，按钮置灰；日历照常。
         </div>
 
+        <div class="sec" style="margin-top:16px">
+          <div class="sec-h"><span class="bdg">11</span>积分活动</div>
+          <div class="actcard" data-go="clockin/emotion.html">
+            <div class="ac-l">
+              <div class="ac-n">情绪定时追踪</div>
+              <div class="ac-d">每天 5 个时刻 · 记录此刻心情得积分</div>
+            </div>
+            <span class="ac-go">去打卡 ›</span>
+          </div>
+        </div>
+
         <div class="rulelink" data-go="clockin/clockin-rule.html" style="margin:16px 16px 0"><span class="bdg">1</span>查看打卡规则 ›</div>
       </div>
 
@@ -158,6 +179,7 @@
         <li><b>8</b> 三种异常都只换「今天的内容」这张卡，日历照常、标题栏「本月回顾」照常能进。<br>· 当天后台没配内容 → 「今日暂无打卡内容，明天再来」，按钮置灰；<br>· 进页加载失败 → 「加载失败，点击重试」；<br>· 断网 → 「网络不给力，请检查网络后重试」。</li>
         <li><b>9</b> <b>打卡前不预告分值</b>；打完卡显示<b>本次实际到账的分值</b>（示例 +1，取后台该条配置），<b>前端不写死</b>。</li>
         <li><b>10</b> <b>音频悬浮窗</b>：播放中离开收听页 → 浮出<b>小兔子悬浮窗</b>（约 <b>58×75</b>，<b>整只就是一只兔子</b>），<b>不显示进度条 / 时间</b>：<b>圆圆的脸外圈就是进度</b>，随播放<b>实时推进</b>（已播那段加深、缺口处是剩余）。<b>左耳 = 暂停 / 继续</b>（暂停时耳内图标变▶、兔子闭眼、脸外圈停走），<b>右耳 = 关闭</b>，<b>点脸蛋</b>（兔子身上除两只耳朵外都算）= 进<b>今日打卡 · 播放页（收听页，状态一 / 状态二）</b>。<b>3 秒</b>无操作自动收起：兔子整体<b>侧躺</b>（逆时针转 90°）贴到屏幕上，<b>只露两只耳朵和眼睛</b>、<b>耳内的暂停 / 关闭图标隐藏</b>（不遮内容、不挡操作）；兔子眼睛<b>一直会眨</b>（展开、收起都在眨，只暂停时闭眼），<b>点一下</b>回到完整形态。<b>可自由拖动</b>，松手贴到左右边缘，位置记住。<b>右耳关闭</b> = 停止并<b>放弃本次</b>（不结算、不记进度，下次从 00:00）。</li>
+        <li><b>11</b> <b>积分活动</b>：页底只放<b>一个入口</b>「情绪定时追踪」（在「查看打卡规则」上方），进 <b>09 页</b>。每天固定 <b>5 个时刻</b>（苏醒时分 07:00–09:00 / 日中小憩 12:00–13:00 / 午后微光 15:00–16:00 / 暮色降临 18:00–19:00 / 夜阑心语 21:00–22:00），<b>只有到点的那一档可点，其余置灰不可点</b>；点开选心情（元气满满 / 心平气和 / 有点emo / 疲惫不堪）→ 打卡成功得积分；选「有点emo / 疲惫不堪」多一条<b>找咨询师 1v1 解析</b>。规则仍在下方，两块互不影响。</li>
       </ol>
       <div class="block">
         <h3>本页定位</h3>

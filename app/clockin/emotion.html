@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>情绪定时追踪 · 积分活动</title>
+<link rel="stylesheet" href="../wf.css">
+<style>
+/* ===== 09 页 · 情绪定时追踪（本页局部样式，不引响其它页面） ===== */
+.emoscr { position: absolute; left: 0; right: 0; top: 88px; bottom: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #FFF0D9 0%, #F0F9EF 46%, #DDECF9 100%); }
+.emohero { position: relative; padding: 22px 16px 16px;
+  background: radial-gradient(140px 100px at 94% 0%, rgba(255,205,136,.62), rgba(255,205,136,0) 72%),
+              radial-gradient(160px 130px at 0% -10%, rgba(172,232,203,.66), rgba(172,232,203,0) 72%); }
+.emoeyebrow { font-size: 9px; letter-spacing: 3.4px; color: #86AC99; font-weight: 700; }
+.emotitle { margin-top: 7px; font-size: 27px; line-height: 1.12; font-weight: 800; letter-spacing: 1.6px; color: #12503C; }
+.emotitle .g { background: linear-gradient(100deg, #2E8B62 0%, #F2994A 96%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.emosub { margin-top: 9px; font-size: 11.5px; line-height: 1.7; color: #5F7F70; }
+.emoprog { margin-top: 14px; }
+.emoprog .pbar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.78); overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(18,80,60,.06); }
+.emoprog .pbar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #55C894, #2E8B62); }
+.emoprog .ptxt { margin-top: 7px; font-size: 10px; color: #6E8C7D; letter-spacing: .3px; }
+.emoprog .ptxt b { color: #12503C; font-size: 11px; }
+
+.emocard { margin: 14px 12px 0; background: #fff; border-radius: 20px; padding: 4px 15px 10px;
+  box-shadow: 0 12px 28px rgba(24,74,54,.10); }
+.emotop { display: flex; align-items: center; padding: 13px 0 9px; border-bottom: 1px solid #F1F5F2; }
+.emotop b { font-size: 13px; color: #12503C; font-weight: 800; }
+.emotop b i { font-style: normal; color: #F2994A; }
+.emotop .r { margin-left: auto; font-size: 10.5px; color: #93A69C; }
+.emorow { display: flex; align-items: center; gap: 11px; padding: 12px 0; border-bottom: 1px solid #F4F7F5; }
+.emorow:last-child { border-bottom: 0; }
+.emodot { width: 9px; height: 9px; border-radius: 50%; background: #DCE6E0; flex: none; }
+.emorow.done .emodot { background: #2E8B62; box-shadow: 0 0 0 4px rgba(46,139,98,.13); }
+.emorow.on .emodot { background: #F2994A; box-shadow: 0 0 0 4px rgba(242,153,74,.16); }
+.emoinfo { min-width: 0; }
+.emonm { font-size: 12.5px; font-weight: 700; color: #25453A; letter-spacing: .3px; }
+.emorow:not(.on):not(.done) .emonm { color: #9AAFA4; font-weight: 400; }
+.emotm { margin-top: 2px; font-size: 9.5px; color: #A6B7AE; letter-spacing: .4px; }
+.emobtn { margin-left: auto; height: 31px; padding: 0 13px; border-radius: 16px; display: flex; align-items: center;
+  background: linear-gradient(135deg, #FFB55F, #F0842F); color: #fff; font-size: 11.5px; font-weight: 800;
+  box-shadow: 0 7px 15px rgba(240,132,47,.30); cursor: pointer; letter-spacing: .3px; }
+.emodone { margin-left: auto; display: inline-block; padding: 4px 9px; border-radius: 11px;
+  background: #EAF7F0; color: #2E8B62; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.emonum { margin-left: auto; font-size: 10.5px; color: #BECDC5; white-space: nowrap; }
+.emofoot { margin: auto 20px 0; padding: 14px 0 18px; text-align: center; font-size: 10px; line-height: 1.7; color: #9AAA9F; }
+
+.emoweek { margin: 12px 14px 0; background: rgba(255,255,255,.74); border: 1px solid rgba(46,139,98,.10);
+  border-radius: 16px; padding: 11px 14px 12px; box-shadow: 0 8px 20px rgba(24,74,54,.06); }
+.ew-h { display: flex; align-items: center; font-size: 10px; color: #6E8C7D; }
+.ew-h b { font-size: 11px; color: #12503C; font-weight: 800; }
+.ew-h span { margin-left: auto; color: #93A69C; }
+.ew-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 9px; }
+.ew-d { text-align: center; font-size: 9px; color: #A6B7AE; }
+.ew-d i { display: block; width: 9px; height: 9px; margin: 0 auto 5px; border-radius: 50%; background: #E2EBE5; }
+.ew-d.on i { background: linear-gradient(135deg, #57C795, #2E8B62); box-shadow: 0 0 0 3px rgba(46,139,98,.12); }
+.ew-d.on { color: #2E8B62; font-weight: 700; }
+
+/* 弹层 */
+.emomask { position: absolute; inset: 0; background: rgba(18,44,34,.34); z-index: 5; }
+.emomood { position: absolute; left: 16px; right: 16px; top: 158px; z-index: 6; background: #fff;
+  border-radius: 22px; padding: 20px 16px 16px; box-shadow: 0 22px 46px rgba(14,40,30,.22); }
+.emomood .k { text-align: center; font-size: 10.5px; letter-spacing: .6px; color: #93A69C; }
+.emomood .t { margin-top: 6px; text-align: center; font-size: 16.5px; font-weight: 800; color: #12503C; letter-spacing: .6px; }
+.moodgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+.mood { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 13px 0 11px;
+  border-radius: 15px; background: #F8FBF9; border: 1px solid #EAF1EC; cursor: pointer; }
+.mood svg { display: block; }
+.mood span { font-size: 11.5px; font-weight: 700; color: #33544A; }
+.mood.warm svg { color: #2E8B62; }
+.mood.calm svg { color: #4A90C2; }
+.mood.emo svg { color: #7C6BF2; }
+.mood.tired svg { color: #97A0A8; }
+.emomood .hint { margin-top: 12px; text-align: center; font-size: 10px; color: #A8B6AD; }
+.emoclose { position: absolute; right: 12px; top: 12px; width: 22px; height: 22px; border-radius: 50%;
+  background: #F2F6F3; color: #8FA39A; font-size: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+.emook { position: absolute; left: 24px; right: 24px; top: 150px; z-index: 6; background: #fff;
+  border-radius: 24px; padding: 26px 18px 18px; text-align: center; box-shadow: 0 22px 46px rgba(14,40,30,.22); }
+.emotick { width: 58px; height: 58px; margin: 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #55C894, #2E8B62); box-shadow: 0 12px 24px rgba(46,139,98,.30); }
+.emook h3 { margin-top: 13px; font-size: 18px; font-weight: 800; color: #12503C; letter-spacing: 1px; }
+.emook .amt { margin-top: 7px; font-size: 13px; color: #F2994A; font-weight: 800; letter-spacing: .4px; }
+.emook .sub { margin-top: 6px; font-size: 10.5px; color: #93A69C; letter-spacing: .3px; }
+.emolow { margin-top: 15px; border-radius: 15px; padding: 12px 12px 12px; background: linear-gradient(180deg, #FFF3E6, #FFF8F1);
+  border: 1px solid #FBE0C5; }
+.emolow .say { font-size: 10px; color: #C08C57; letter-spacing: .4px; }
+.emolow .cbtn { margin-top: 9px; height: 38px; border-radius: 19px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #FFB55F, #F0842F); color: #fff; font-size: 12.5px; font-weight: 800;
+  box-shadow: 0 8px 16px rgba(240,132,47,.26); cursor: pointer; letter-spacing: .3px; }
+.emoprimary { margin-top: 14px; height: 42px; border-radius: 21px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #2E8B62, #12503C); color: #fff; font-size: 13px; font-weight: 800;
+  box-shadow: 0 10px 20px rgba(18,80,60,.22); cursor: pointer; letter-spacing: .5px; }
+</style></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">09 / App · 每日打卡</span><h1>积分活动 · 情绪定时追踪（每天 5 个时刻 / 心情选择 / 打卡成功）</h1><span class="size">画布 375 × 812 × 3</span></div>
+  <div class="stage" style="flex-wrap:wrap">
+    <div style="display:flex;gap:26px 22px;flex-wrap:wrap">
+
+      <!-- 状态一：日中小憩可打卡（可点，其余置灰） -->
+      <div>
+        <div class="phone">
+          <div class="status">12:05<span class="r">●●● ⌁ ▮</span></div>
+          <div class="navbar" style="border-bottom:0;background:transparent"><span class="back" data-back="clockin/clockin.html"><span class="bdg">1</span>‹</span>情绪定时追踪</div>
+          <div class="emoscr" id="emoA">
+            <div class="emohero">
+              <div class="emoeyebrow">EMOTION TRACKING<span class="bdg" style="margin-left:6px;letter-spacing:0">2</span></div>
+              <div class="emotitle">情绪<span class="g">定时追踪</span></div>
+              <div class="emosub">每天 5 个时刻，停下来，听听此刻的自己</div>
+              <div class="emoprog"><div class="pbar"><i style="width:20%"></i></div><div class="ptxt">今日已记录 <b>1</b>/5 个时刻</div></div>
+            </div>
+
+            <div class="emocard">
+              <div class="emotop">
+                <b><span class="bdg">3</span>已连续记录 <i>3</i> 天</b>
+              </div>
+
+              <div class="emorow done">
+                <i class="emodot"></i>
+                <div class="emoinfo"><div class="emonm">苏醒时分</div><div class="emotm">07:00–09:00</div></div>
+                <span class="emodone">已记录 · 元气满满</span>
+              </div>
+              <div class="emorow on">
+                <i class="emodot"></i>
+                <div class="emoinfo"><div class="emonm">日中小憩</div><div class="emotm">12:00–13:00</div></div>
+                <span class="emobtn"><span class="bdg">5</span>打卡</span>
+              </div>
+              <div class="emorow">
+                <i class="emodot"></i>
+                <div class="emoinfo"><div class="emonm">午后微光</div><div class="emotm">15:00–16:00</div></div>
+                <span class="emonum">未到时间</span>
+              </div>
+              <div class="emorow">
+                <i class="emodot"></i>
+                <div class="emoinfo"><div class="emonm">暮色降临</div><div class="emotm">18:00–19:00</div></div>
+                <span class="emonum">未到时间</span>
+              </div>
+              <div class="emorow">
+                <i class="emodot"></i>
+                <div class="emoinfo"><div class="emonm">夜阑心语</div><div class="emotm">21:00–22:00</div></div>
+                <span class="emonum">未到时间</span>
+              </div>
+            </div>
+
+            <div class="emoweek">
+              <div class="ew-h"><b>本周记录</b><span>4 / 7 天</span></div>
+              <div class="ew-days">
+                <div class="ew-d on"><i></i><span>一</span></div>
+                <div class="ew-d on"><i></i><span>二</span></div>
+                <div class="ew-d on"><i></i><span>三</span></div>
+                <div class="ew-d on"><i></i><span>四</span></div>
+                <div class="ew-d"><i></i><span>五</span></div>
+                <div class="ew-d"><i></i><span>六</span></div>
+                <div class="ew-d"><i></i><span>日</span></div>
+              </div>
+            </div>
+
+            <div class="emofoot"><span class="bdg">6</span>每个时刻记 1 次 · 只有到点的那一档能点</div>
+
+            <!-- 心情弹窗 -->
+            <div class="emomask" style="display:none"></div>
+            <div class="emomood" style="display:none">
+              <div class="emoclose">✕</div>
+              <div class="k"><span class="bdg">7</span>12:00–13:00 · 日中小憩</div>
+              <div class="t">此刻，你的心情是？</div>
+              <div class="moodgrid">
+                <div class="mood warm" data-name="元气满满" data-low="0">
+                  <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><circle cx="11.6" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="20.4" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><path d="M10.6 18.4q5.4 6 10.8 0"/></svg>
+                  <span>元气满满</span>
+                </div>
+                <div class="mood calm" data-name="心平气和" data-low="0">
+                  <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><circle cx="11.6" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="20.4" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><path d="M11 19.6h10"/></svg>
+                  <span>心平气和</span>
+                </div>
+                <div class="mood emo" data-name="有点emo" data-low="1">
+                  <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><circle cx="11.6" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="20.4" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><path d="M10.6 21.8q5.4-6 10.8 0"/></svg>
+                  <span>有点emo</span>
+                </div>
+                <div class="mood tired" data-name="疲惫不堪" data-low="1">
+                  <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><path d="M9.6 12.8l3.4 1.6M22.4 12.8l-3.4 1.6"/><path d="M11 20.6h10"/></svg>
+                  <span>疲惫不堪</span>
+                </div>
+              </div>
+              <div class="hint"><span class="bdg">8</span>选完即记录本次时刻</div>
+            </div>
+
+            <!-- 打卡成功弹窗（选「有点emo / 疲惫不堪」时多一条咨询入口） -->
+            <div class="emook" style="display:none">
+              <div class="emotick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.6l5 5L20 6.4"/></svg></div>
+              <h3><span class="bdg">9</span>打卡成功</h3>
+              <div class="amt">+5 积分已到账</div>
+              <div class="sub">12:00–13:00 · 日中小憩 · <span class="okmood">有点emo</span></div>
+              <div class="emolow">
+                <div class="say">今天的情绪有点重，别自己扛着</div>
+                <div class="cbtn"><span class="bdg">10</span>走，立刻找咨询师 1v1 解析</div>
+              </div>
+              <div class="emoprimary emookbtn">我知道了</div>
+            </div>
+          </div>
+        </div>
+        <div class="wtip" style="width:375px;margin-top:8px;text-align:center">状态一 · 到点的「日中小憩」可点，其余时刻置灰</div>
+      </div>
+
+      <!-- 状态二：心情选择弹窗 -->
+      <div>
+        <div class="phone">
+          <div class="status">12:05<span class="r">●●● ⌁ ▮</span></div>
+          <div class="navbar" style="border-bottom:0;background:transparent"><span class="back" data-back="clockin/clockin.html">‹</span>情绪定时追踪</div>
+          <div class="emoscr" id="emoB">
+            <div class="emohero">
+              <div class="emoeyebrow">EMOTION TRACKING</div>
+              <div class="emotitle">情绪<span class="g">定时追踪</span></div>
+              <div class="emosub">每天 5 个时刻，停下来，听听此刻的自己</div>
+              <div class="emoprog"><div class="pbar"><i style="width:20%"></i></div><div class="ptxt">今日已记录 <b>1</b>/5 个时刻</div></div>
+            </div>
+            <div class="emocard">
+              <div class="emotop"><b>已连续记录 <i>3</i> 天</b></div>
+              <div class="emorow done"><i class="emodot"></i><div class="emoinfo"><div class="emonm">苏醒时分</div><div class="emotm">07:00–09:00</div></div><span class="emodone">已记录 · 元气满满</span></div>
+              <div class="emorow on"><i class="emodot"></i><div class="emoinfo"><div class="emonm">日中小憩</div><div class="emotm">12:00–13:00</div></div><span class="emobtn">打卡</span></div>
+              <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">午后微光</div><div class="emotm">15:00–16:00</div></div><span class="emonum">未到时间</span></div>
+              <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">暮色降临</div><div class="emotm">18:00–19:00</div></div><span class="emonum">未到时间</span></div>
+              <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">夜阑心语</div><div class="emotm">21:00–22:00</div></div><span class="emonum">未到时间</span></div>
+            </div>
+            <div class="emoweek">
+              <div class="ew-h"><b>本周记录</b><span>4 / 7 天</span></div>
+              <div class="ew-days">
+                <div class="ew-d on"><i></i><span>一</span></div>
+                <div class="ew-d on"><i></i><span>二</span></div>
+                <div class="ew-d on"><i></i><span>三</span></div>
+                <div class="ew-d on"><i></i><span>四</span></div>
+                <div class="ew-d"><i></i><span>五</span></div>
+                <div class="ew-d"><i></i><span>六</span></div>
+                <div class="ew-d"><i></i><span>日</span></div>
+              </div>
+            </div>
+            <div class="emofoot">每个时刻记 1 次 · 只有到点的那一档能点</div>
+
+            <div class="emomask"></div>
+            <div class="emomood">
+              <div class="emoclose">✕</div>
+              <div class="k">12:00–13:00 · 日中小憩</div>
+              <div class="t">此刻，你的心情是？</div>
+              <div class="moodgrid">
+                <div class="mood warm"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><circle cx="11.6" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="20.4" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><path d="M10.6 18.4q5.4 6 10.8 0"/></svg><span>元气满满</span></div>
+                <div class="mood calm"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><circle cx="11.6" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="20.4" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><path d="M11 19.6h10"/></svg><span>心平气和</span></div>
+                <div class="mood emo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><circle cx="11.6" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="20.4" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><path d="M10.6 21.8q5.4-6 10.8 0"/></svg><span>有点emo</span></div>
+                <div class="mood tired"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><path d="M9.6 12.8l3.4 1.6M22.4 12.8l-3.4 1.6"/><path d="M11 20.6h10"/></svg><span>疲惫不堪</span></div>
+              </div>
+              <div class="hint">选完即记录本次时刻</div>
+            </div>
+          </div>
+        </div>
+        <div class="wtip" style="width:375px;margin-top:8px;text-align:center">状态二 · 点「打卡」弹心情选择，四选一</div>
+      </div>
+
+      <!-- 状态三：打卡成功（有点emo / 疲惫不堪 多一条咨询入口） -->
+      <div>
+        <div class="phone">
+          <div class="status">12:05<span class="r">●●● ⌁ ▮</span></div>
+          <div class="navbar" style="border-bottom:0;background:transparent"><span class="back" data-back="clockin/clockin.html">‹</span>情绪定时追踪</div>
+          <div class="emoscr" id="emoC">
+            <div class="emohero">
+              <div class="emoeyebrow">EMOTION TRACKING</div>
+              <div class="emotitle">情绪<span class="g">定时追踪</span></div>
+              <div class="emosub">每天 5 个时刻，停下来，听听此刻的自己</div>
+              <div class="emoprog"><div class="pbar"><i style="width:40%"></i></div><div class="ptxt">今日已记录 <b>2</b>/5 个时刻</div></div>
+            </div>
+            <div class="emocard">
+              <div class="emotop"><b>已连续记录 <i>3</i> 天</b></div>
+              <div class="emorow done"><i class="emodot"></i><div class="emoinfo"><div class="emonm">苏醒时分</div><div class="emotm">07:00–09:00</div></div><span class="emodone">已记录 · 元气满满</span></div>
+              <div class="emorow done"><i class="emodot"></i><div class="emoinfo"><div class="emonm">日中小憩</div><div class="emotm">12:00–13:00</div></div><span class="emodone">已记录 · 有点emo</span></div>
+              <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">午后微光</div><div class="emotm">15:00–16:00</div></div><span class="emonum">未到时间</span></div>
+              <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">暮色降临</div><div class="emotm">18:00–19:00</div></div><span class="emonum">未到时间</span></div>
+              <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">夜阑心语</div><div class="emotm">21:00–22:00</div></div><span class="emonum">未到时间</span></div>
+            </div>
+            <div class="emoweek">
+              <div class="ew-h"><b>本周记录</b><span>4 / 7 天</span></div>
+              <div class="ew-days">
+                <div class="ew-d on"><i></i><span>一</span></div>
+                <div class="ew-d on"><i></i><span>二</span></div>
+                <div class="ew-d on"><i></i><span>三</span></div>
+                <div class="ew-d on"><i></i><span>四</span></div>
+                <div class="ew-d"><i></i><span>五</span></div>
+                <div class="ew-d"><i></i><span>六</span></div>
+                <div class="ew-d"><i></i><span>日</span></div>
+              </div>
+            </div>
+            <div class="emofoot">每个时刻记 1 次 · 只有到点的那一档能点</div>
+
+            <div class="emomask"></div>
+            <div class="emook">
+              <div class="emotick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.6l5 5L20 6.4"/></svg></div>
+              <h3>打卡成功</h3>
+              <div class="amt"><span class="bdg">4</span>+5 积分已到账</div>
+              <div class="sub">12:00–13:00 · 日中小憩 · <span class="okmood">有点emo</span></div>
+              <div class="emolow">
+                <div class="say">今天的情绪有点重，别自己扛着</div>
+                <div class="cbtn">走，立刻找咨询师 1v1 解析</div>
+              </div>
+              <div class="emoprimary">我知道了</div>
+            </div>
+          </div>
+        </div>
+        <div class="wtip" style="width:375px;margin-top:8px;text-align:center">状态三 · 选「有点emo / 疲惫不堪」时，成功弹窗下多一条咨询师入口</div>
+      </div>
+
+    </div>
+
+    <div class="notes" style="flex:1 1 100%;margin-top:18px">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 左上 ‹ 回<b>打卡页</b>（本活动从打卡页页底「积分活动 → 情绪定时追踪」进入，<b>只有这一个入口</b>）。</li>
+        <li><b>2</b> 每天固定 <b>5 个时刻</b>，名称与时间<b>固定不可配</b>：<b>苏醒时分 07:00–09:00</b>、<b>日中小憩 12:00–13:00</b>、<b>午后微光 15:00–16:00</b>、<b>暮色降临 18:00–19:00</b>、<b>夜阑心语 21:00–22:00</b>。</li>
+        <li><b>3</b> 「已连续记录 X 天」= 当天至少记录 1 个时刻记 1 天，断一天归零；只做展示，不影响积分。</li>
+        <li><b>4</b> <b>积分按当天活动配置下发，每次可能不一样</b>（示例 +5，取后端返回值），<b>前端不写死</b>；<b>打卡前不预告分值</b>，成功后显示本次实际到账；一天最多 5 次，每档 1 次。</li>
+        <li><b>5</b> <b>只有到点的那一档可点</b>（按<b>服务器时间</b>判定），其余全部<b>置灰不可点</b>：未到点显示「未到时间」，已记录显示「已记录 · 心情」，时段过了没记显示「已错过」，<b>不补记</b>。</li>
+        <li><b>6</b> 底部提示与页面上各时刻状态一致，评审看这一屏即可确认「只有一个档能点」。</li>
+        <li><b>7</b> 点「打卡」弹<b>心情选择</b>，标题固定「此刻，你的心情是？」，上面一行显示<b>当前时刻与时间段</b>；✕ 或点遮罩关闭，不加积分。</li>
+        <li><b>8</b> 心情<b>四选一、必选</b>：<b>元气满满 / 心平气和 / 有点emo / 疲惫不堪</b>；<b>不选不能继续</b>，选完立即记录并弹结果，不再二次确认。</li>
+        <li><b>9</b> 「打卡成功」弹窗：对勾 + 标题 + <b>本次到账积分</b> + 时刻与所选心情；关闭后<b>停留本页</b>，该档变「已记录」。</li>
+        <li><b>10</b> 选<b>「有点emo / 疲惫不堪」</b>时，成功弹窗下方<b>多一条「走，立刻找咨询师 1v1 解析」</b>，点击进 <b>1v1 咨询</b>（咨询师在线、私聊）；选「元气满满 / 心平气和」<b>不出现</b>这一条。</li>
+        <li><b>11</b> 心情结果<b>只服务本活动</b>：不写入打卡记录、不影响日签与朋友圈，也不进「我的」页面展示。</li>
+      </ol>
+      <div class="block">
+        <h3>为什么分 5 个时刻</h3>
+        <div class="wtip">
+          不是催打卡，是给一天几个<b>停下来听自己</b>的落点：早上醒来、午间歇一会、下午最闷的时候、下班天黑、睡前。
+          每个落点只问一句心情，<b>不追问、不打分</b>；情绪重的时候（有点emo / 疲惫不堪）顺手给一条找咨询师的近路。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('emoA');
+  if (!root) return;
+  var mask = root.querySelector('.emomask');
+  var mood = root.querySelector('.emomood');
+  var ok = root.querySelector('.emook');
+  var row = root.querySelector('.emorow.on');
+  var btn = row ? row.querySelector('.emobtn') : null;
+  var moodName = ok.querySelector('.okmood');
+  var lowBox = ok.querySelector('.emolow');
+  var pill = root.querySelector('.emoprog .ptxt b');
+
+  function showBox(el) { mask.style.display = 'block'; if (el) el.style.display = 'block'; }
+  function hideAll() { mask.style.display = 'none'; mood.style.display = 'none'; ok.style.display = 'none'; }
+
+  if (btn) btn.addEventListener('click', function () { showBox(mood); });
+
+  Array.prototype.forEach.call(mood.querySelectorAll('.mood'), function (m) {
+    m.addEventListener('click', function () {
+      moodName.textContent = m.getAttribute('data-name');
+      lowBox.style.display = m.getAttribute('data-low') === '1' ? 'block' : 'none';
+      mood.style.display = 'none';
+      ok.style.display = 'block';
+    });
+  });
+
+  ok.querySelector('.emookbtn').addEventListener('click', function () {
+    hideAll();
+    if (row) {
+      row.classList.remove('on');
+      row.classList.add('done');
+      btn.style.display = 'none';
+      var tag = document.createElement('span');
+      tag.className = 'emodone';
+      tag.textContent = '已记录 · ' + moodName.textContent;
+      row.appendChild(tag);
+    }
+    if (pill) pill.textContent = '2';
+  });
+
+  root.querySelector('.emoclose').addEventListener('click', hideAll);
+  mask.addEventListener('click', hideAll);
+})();
+</script>
+<script src="../wf.js"></script>
+</body></html>
