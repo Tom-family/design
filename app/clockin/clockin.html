@@ -5,9 +5,11 @@
 <div class="page">
   <div class="pghead"><span class="idx">02 / App · 每日打卡</span><h1>每日打卡 · 打卡页（当月日历 / 今日内容 / 本月复听）</h1><span class="size">画布 375 × 812</span></div>
   <div class="stage">
+
+    <div>
     <div class="phone">
       <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
-      <div class="navbar"><span class="back" data-back="mine/mine.html">‹</span>每日打卡</div>
+      <div class="navbar"><span class="back" data-back="mine/mine.html">‹</span>每日打卡<span class="actl revlink" data-go="clockin/clockin-review.html"><span class="bdg">7</span>本月回顾</span></div>
       <div class="screen flow" style="top:88px;padding-bottom:22px">
 
         <div class="cal">
@@ -92,27 +94,6 @@
           </div>
         </div>
 
-        <div class="sec" style="margin-top:16px">
-          <div class="sec-h"><span class="bdg">7</span>本月回顾<span class="more">共 6 条 · 仅本月可复听</span></div>
-          <div class="rev">
-            <div class="revrow">
-              <div class="d">12-07<span>周一</span></div>
-              <span class="m">身体扫描 · 从头到脚松一遍</span>
-              <span class="b" data-go="clockin/clockin-audio.html">复听</span>
-            </div>
-            <div class="revrow">
-              <div class="d">12-05<span>周六</span></div>
-              <span class="m">情绪命名 · 这份感受叫什么</span>
-              <span class="b" data-go="clockin/clockin-audio.html">复听</span>
-            </div>
-            <div class="revrow">
-              <div class="d">12-04<span>周五</span></div>
-              <span class="m">睡前放松 · 渐进式肌肉</span>
-              <span class="b" data-go="clockin/clockin-audio.html">复听</span>
-            </div>
-          </div>
-        </div>
-
         <div class="pointline" style="text-align:left;margin-top:14px">
           <span class="bdg">8</span><b>空态</b>：当天后台没配内容时，今日卡整体换成「今日暂无打卡内容，明天再来」，按钮置灰；日历照常。
         </div>
@@ -161,6 +142,8 @@
         </svg>
       </div>
     </div>
+    <div class="wtip" style="width:375px;margin-top:8px;text-align:center">标题栏最右「<b>本月回顾</b>」→ 跳转<b>本月回顾页</b>（整页列表）</div>
+    </div>
 
     <div class="notes">
       <h2>标注</h2>
@@ -171,8 +154,8 @@
         <li><b>4</b> 「听音频并打卡」→<b>收听页</b>（进页即加载、<b>加载完自动播放</b>）；<b>听完才记打卡</b>；听的过程中返回本页，音频转<b>悬浮窗</b>继续播（见 10），<b>只有关掉悬浮窗 / 杀进程才作废</b>。</li>
         <li><b>5</b> 已打卡后换状态二：「今日已打卡 · <b>+1 积分已到账</b>」+ 按钮「复听今日内容」+ 一行「今日日签已生成」；<b>同一天不重复发积分</b>。</li>
         <li><b>6</b> 日签行：已打卡后出现，「今日日签已生成」+ 右侧「查看日签」；点进<b>打卡成功页</b>看当天日签，可<b>保存到相册</b>，<b>不发新积分</b>。</li>
-        <li><b>7</b> <b>本月回顾</b>只列<b>当月</b>已打卡内容，按日期倒序；点「复听」进收听页（不给积分、不进打卡成功页）。每行右侧<b>只放「复听」</b>，<b>不再放发朋友圈入口</b>。</li>
-        <li><b>8</b> 三种异常都只换「今天的内容」这张卡，日历与本月回顾照常显示。<br>· 当天后台没配内容 → 「今日暂无打卡内容，明天再来」，按钮置灰；<br>· 进页加载失败 → 「加载失败，点击重试」；<br>· 断网 → 「网络不给力，请检查网络后重试」。</li>
+        <li><b>7</b> <b>本月回顾</b>入口放在<b>标题栏最右侧</b>（页面里不再单独占一块）：点它<b>跳转到「本月回顾」页</b>（03 页，整页列表：当月已打卡内容、按日期倒序、每行只放「复听」）；复听不给积分、不进打卡成功页；左上 ‹ 回本页。</li>
+        <li><b>8</b> 三种异常都只换「今天的内容」这张卡，日历照常、标题栏「本月回顾」照常能进。<br>· 当天后台没配内容 → 「今日暂无打卡内容，明天再来」，按钮置灰；<br>· 进页加载失败 → 「加载失败，点击重试」；<br>· 断网 → 「网络不给力，请检查网络后重试」。</li>
         <li><b>9</b> <b>打卡前不预告分值</b>；打完卡显示<b>本次实际到账的分值</b>（示例 +1，取后台该条配置），<b>前端不写死</b>。</li>
         <li><b>10</b> <b>音频悬浮窗</b>：播放中离开收听页 → 浮出<b>小兔子悬浮窗</b>（约 <b>58×75</b>，<b>整只就是一只兔子</b>），<b>不显示进度条 / 时间</b>：<b>圆圆的脸外圈就是进度</b>，随播放<b>实时推进</b>（已播那段加深、缺口处是剩余）。<b>左耳 = 暂停 / 继续</b>（暂停时耳内图标变▶、兔子闭眼、脸外圈停走），<b>右耳 = 关闭</b>，<b>点脸蛋</b>（兔子身上除两只耳朵外都算）= 进<b>今日打卡 · 播放页（收听页，状态一 / 状态二）</b>。<b>3 秒</b>无操作自动收起：兔子整体<b>侧躺</b>（逆时针转 90°）贴到屏幕上，<b>只露两只耳朵和眼睛</b>、<b>耳内的暂停 / 关闭图标隐藏</b>（不遮内容、不挡操作）；兔子眼睛<b>一直会眨</b>（展开、收起都在眨，只暂停时闭眼），<b>点一下</b>回到完整形态。<b>可自由拖动</b>，松手贴到左右边缘，位置记住。<b>右耳关闭</b> = 停止并<b>放弃本次</b>（不结算、不记进度，下次从 00:00）。</li>
       </ol>

@@ -3,14 +3,14 @@
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
 <div class="page">
-  <div class="pghead"><span class="idx">03 / App · 每日打卡</span><h1>每日打卡 · 收听内容（打卡动作 / 复听 / 听完弹窗）</h1><span class="size">画布 375 × 812 × 3</span></div>
+  <div class="pghead"><span class="idx">04 / App · 每日打卡</span><h1>每日打卡 · 收听内容（打卡动作 / 复听 / 听完弹窗）</h1><span class="size">画布 375 × 812 × 3</span></div>
   <div class="stage" style="flex-wrap:wrap">
     <div style="display:flex;gap:26px 22px;flex-wrap:wrap">
 
       <div>
         <div class="phone">
           <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
-          <div class="navbar"><span class="back" data-back="clockin/clockin.html">‹</span>今日打卡<span class="actl shareico"><span class="bdg">21</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span></div>
+          <div class="navbar"><span class="back" data-back="clockin/clockin.html"><span class="bdg">28</span>‹</span>今日打卡<span class="actl shareico"><span class="bdg">21</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span></div>
           <div class="screen" style="top:88px;padding-bottom:52px">
 
             <div class="player">
@@ -80,7 +80,7 @@
             </div>
           </div>
         </div>
-        <div class="wtip" style="width:375px;margin-top:8px;text-align:center"><span class="bdg">9</span>状态二 · 复听（从打卡页日历 / 本月回顾点已打卡日期进来，仅当月开放）</div>
+        <div class="wtip" style="width:375px;margin-top:8px;text-align:center"><span class="bdg">9</span>状态二 · 复听（从打卡页日历上已打卡日期、或标题栏「本月回顾」页进来，仅当月开放）</div>
       </div>
 
       <div>
@@ -172,7 +172,7 @@
         <li><b>12</b> <b>积分</b>按当天内容配的分值发（后台），成功即到账；本行显示<b>本次实际到账分值（示例 +1）</b>与本月累计，取后端返回值，<b>前端不写死</b>；打卡前不预告分值。</li>
         <li><b>13</b> <b>邀请码为小程序码，由后端生成</b>（带当前用户推荐标识），<b>扫码直接进小程序，不引导下载 App</b>；<b>新用户注册成功后你得相应积分</b>（分值后台配）。</li>
         <li><b>14</b> <b>保存到相册</b>：保存的是<b>日签海报</b>（不是弹窗截图，见 17–19）；成功提示「日签已保存到相册」，无相册权限提示去设置，<b>不影响</b>打卡与积分。</li>
-        <li><b>15</b> <b>发送到朋友圈</b>→ 06 编辑页：主标题 + 内容（<b>默认空着</b>，≤50 / ≤1000 字，不会写可点现成文案一键填）→ 07 预览（卡片 + 日期 / 金句 / 当天语音）→ 发布；<b>不额外发积分</b>。</li>
+        <li><b>15</b> <b>发送到朋友圈</b>→ 07 编辑页：主标题 + 内容（<b>默认空着</b>，≤50 / ≤1000 字，不会写可点现成文案一键填）→ 08 预览（卡片 + 日期 / 金句 / 当天语音）→ 发布；<b>不额外发积分</b>。编辑页左上 ‹ <b>返回到今日打卡页面</b>，<b>默认关闭打卡页面的所有弹窗</b>。</li>
         <li><b>16</b> 关闭：右上 ✕ / 点遮罩收起，<b>停留本页</b>；回打卡页可见「今日已打卡 · 今日日签已生成」。</li>
         <li><b>17</b> 右侧为<b>日签海报</b>（保存 / 分享导出的成品图），<b>不放日期、不放积分</b>。</li>
         <li><b>18</b> 海报二维码为<b>小程序码</b>，微信扫码直接进小程序，由后端生成。</li>
@@ -185,6 +185,7 @@
         <li><b>25</b> <b>微信好友</b>→ 分享给<b>好友 / 微信群</b>：<b>标题 = 当天打卡标题</b>，<b>图片 = 后台「分享配置 · 微信聊天分享 · 宣传图」</b>，卡片点开进小程序；<b>不额外发积分</b>。</li>
         <li><b>26</b> <b>朋友圈</b>→ 直接进 <b>06 发朋友圈编辑页</b>（封面 + 当天金句 / 主标题 ≤50 / 内容 ≤1000 / 不会写直接用一段 → 保存并预览 07）；<b>不额外发积分</b>。<br><b>小程序</b>的发送朋友圈走<b>胶囊流程</b>；发出去的<b>标题与内容</b>：之前<b>没配置 → 后台模板随机取一条</b>，配置过 → <b>用之前保存的那份</b>。</li>
         <li><b>27</b> <b>音频悬浮窗</b>：播放中离开本页 → 浮出<b>小兔子悬浮窗</b>，<b>整只就是一只兔子</b>，<b>圆圆的脸外圈就是播放进度</b>、<b>随播放实时推进</b>（不显示进度条与时间）；<b>左耳 = 暂停 / 继续</b>（暂停时变▶、闭眼、脸外圈停走），<b>右耳 = 关闭</b>，<b>点脸蛋</b> = 进<b>今日打卡 · 播放页（本页，状态一 / 状态二）</b>；<b>3 秒无操作自动收起</b>：兔子<b>侧躺</b>贴边、<b>只露两只耳朵和眼睛</b>（耳内图标隐藏；眼睛一直会眨），<b>点一下</b>回到完整形态；<b>可自由拖动</b>，松手贴左右边缘、位置记住（全局：打卡页 / 我的 / 首页等，见打卡页 10）。<b>切后台 / 锁屏自动暂停</b>，回 App 不自动续播；<b>进入直播页、听课页等会出声的页面自动暂停</b>（变暂停态），离开不自动续播；窗里听完<b>同样算打卡</b>，听完自动消失并提示「今日打卡成功 · +1 积分已到账」。</li>
+        <li><b>28</b> 左上 ‹ = <b>返回上一页</b>：本页有<b>两个入口</b>——① <b>每日打卡页</b>（点「听音频并打卡」/「复听今日内容」，或点日历上已打卡日期）② <b>本月回顾页</b>（点某行「复听」）。<b>从哪页进来就回哪页</b>，不写死回打卡页；状态一 / 状态二 / 状态三<b>同一规则</b>。</li>
       </ol>
     </div>
   </div>
@@ -203,6 +204,11 @@
   }
   function closeAll() {
     Array.prototype.forEach.call(document.querySelectorAll('.share-mask,.share-sheet'), function (n) { n.style.display = 'none'; });
+  }
+  // 从「发朋友圈编辑页」返回（?close=1）时：本页弹窗（打卡成功卡片 / 分享至面板 / 遮罩）全部关闭
+  if (/[?&]close=1/.test(location.search)) {
+    closeAll();
+    Array.prototype.forEach.call(document.querySelectorAll('.mask,.dcard'), function (n) { n.style.display = 'none'; });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.shareico'), function (ico) {
     ico.addEventListener('click', function (e) {

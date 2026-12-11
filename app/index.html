@@ -42,7 +42,7 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
       按 <b>2026-12-08 需求纪要</b>做打卡：<b>只做打卡本身</b>——当月日历看打卡状态、当天听完内容即打卡、
       成功后出一张<b>带金句与小程序码的日签</b>；奖励是<b>积分</b>。<br>
       打卡周期按<b>自然月</b>，<b>只有当月</b>内容可复听，跨月关闭。<br>
-      App 打卡线共 <b>7 页</b>（含听完弹窗、发朋友圈编辑与预览）。
+      App 打卡线共 <b>8 页</b>（含本月回顾、听完弹窗、发朋友圈编辑与预览）。
     </div>
     <div class="chips">
       <span class="chip">灰阶线框</span>
@@ -53,7 +53,7 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
   </header>
 
   <section>
-    <h2>主流程<span>7 页 · 我的 → 打卡 → 收听 → 日签 → 发朋友圈</span></h2>
+    <h2>主流程<span>8 页 · 我的 → 打卡 → 本月回顾 → 收听 → 日签 → 发朋友圈</span></h2>
     <div class="grid">
       <a class="card" href="mine/mine.html">
         <div class="top"><span class="no">01</span><b>我的 · 打卡入口</b><span class="kind">入口</span></div>
@@ -63,24 +63,28 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
         <div class="top"><span class="no">02</span><b>打卡页 · 当月日历 / 今日内容 / 本月复听</b><span class="kind">主页</span></div>
         <em>首屏即<b>当月日历</b>，已打卡带 ✓，<b>只展示本月</b>；今日内容两态（未打卡 / 已打卡）；本月回顾<b>只列本月</b></em>
       </a>
+      <a class="card" href="clockin/clockin-review.html">
+        <div class="top"><span class="no">03</span><b>本月回顾 · 当月已打卡内容</b><span class="kind">列表</span></div>
+        <em>从打卡页标题栏最右「本月回顾」<b>跳转本页</b>；只列<b>当月</b>已打卡内容、按日期倒序，每行只放一个「<b>复听</b>」→ 收听页复听态（不给积分、不出日签）；跨月已关闭，空态一句话</em>
+      </a>
       <a class="card" href="clockin/clockin-audio.html">
-        <div class="top"><span class="no">03</span><b>收听今日内容</b><span class="kind">动作</span></div>
+        <div class="top"><span class="no">04</span><b>收听今日内容</b><span class="kind">动作</span></div>
         <em>封面 + 可拖动进度 + 控制；听完<b>自动暂停、本页弹打卡成功卡片</b>（金句 / 积分 / 小程序码 / 保存 / 朋友圈）；复听不发积分</em>
       </a>
       <a class="card" href="clockin/clockin-done.html">
-        <div class="top"><span class="no">04</span><b>打卡成功 · 日签</b><span class="kind">结果</span></div>
+        <div class="top"><span class="no">05</span><b>打卡成功 · 日签</b><span class="kind">结果</span></div>
         <em>金句 + 小程序码；<b>本次 +1 积分到账</b>（后台配）· 本月累计；<b>保存到相册</b>，左上返回打卡页</em>
       </a>
       <a class="card" href="clockin/clockin-rule.html">
-        <div class="top"><span class="no">05</span><b>打卡规则</b><span class="kind">弹层</span></div>
+        <div class="top"><span class="no">06</span><b>打卡规则</b><span class="kind">弹层</span></div>
         <em>底部弹层 6 节：怎么打卡 / 打卡奖励 / 打卡日历 / 复听 / 日签 / 温馨提示；数字读后台配置</em>
       </a>
       <a class="card" href="clockin/clockin-share.html">
-        <div class="top"><span class="no">06</span><b>发朋友圈 · 编辑</b><span class="kind">编辑</span></div>
+        <div class="top"><span class="no">07</span><b>发朋友圈 · 编辑</b><span class="kind">编辑</span></div>
         <em>顶部预览朋友圈卡片（<b>当天封面图 + 金句</b>），下面填主标题（≤50 字）+ 内容（≤1000 字），<b>两者默认空着</b>；不会写就点现成文案一键填；底部「保存并预览」</em>
       </a>
       <a class="card" href="clockin/clockin-share-preview.html">
-        <div class="top"><span class="no">07</span><b>发朋友圈 · 预览</b><span class="kind">预览</span></div>
+        <div class="top"><span class="no">08</span><b>发朋友圈 · 预览</b><span class="kind">预览</span></div>
         <em>朋友圈卡片效果：标题 + 正文 + <b>海报（打卡日期 · 金句 · 当天语音）</b>；确认后「发布到朋友圈」</em>
       </a>
     </div>
@@ -94,10 +98,10 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
     <br><b>发朋友圈：</b>
     打卡成功弹窗「<b>发送到朋友圈</b>」→ <code>发朋友圈 · 编辑页</code>（主标题、内容默认空着，≤50 / ≤1000 字，不会写可一键用现成文案）→「保存并预览」→ <code>发朋友圈 · 预览页</code>（朋友圈卡片 + 海报：打卡日期 / 金句 / 当天语音）→「发布到朋友圈」→ 回 <code>打卡页</code>。
     <br><b>复听：</b>
-    <code>打卡页 · 本月回顾</code>（或点已打卡日期）→ <code>收听页 · 复听态</code> → 听完同样只暂停、停留本页 → 返回打卡页；不给积分、不出日签，仅当月内容。
+    <code>打卡页 · 标题栏最右「本月回顾」→ 本月回顾页</code>（或点日历上已打卡日期）→ <code>收听页 · 复听态</code> → 听完同样只暂停、停留本页 → 返回打卡页；不给积分、不出日签，仅当月内容。
     <br><b>规则：</b>
     <code>打卡页页底「查看打卡规则 ›」</code> → <code>打卡规则弹层</code> → 遮罩 / ✕ 回打卡页（顶部不再放规则入口）。<br><b>分享：</b>
-    <code>收听页右上「分享」</code>（<b>仅 App 有，小程序内没有</b>）→ 底部<b>「分享至」面板</b>：<code>微信好友</code>（好友 / 群，标题 = 打卡标题，图片 = 后台宣传图）或 <code>朋友圈</code> → <code>06 编辑页</code> → <code>07 预览</code>。
+    <code>收听页右上「分享」</code>（<b>仅 App 有，小程序内没有</b>）→ 底部<b>「分享至」面板</b>：<code>微信好友</code>（好友 / 群，标题 = 打卡标题，图片 = 后台宣传图）或 <code>朋友圈</code> → <code>07 编辑页</code>（左上 ‹ 返回到今日打卡页面，默认关闭打卡页面的所有弹窗）→ <code>08 预览</code>（左上 ‹ 返回到今日打卡页面，分享进来的进每日打卡页面）。
     <br><b>悬浮窗：</b>
     播放中离开收听页 → 浮出<b>小兔子悬浮窗</b>（打卡页 / 我的 / 首页全局），<b>整只就是一只兔子</b>：<b>圆圆的脸外圈</b>就是播放进度（无进度条无时间）；<b>左耳 = 暂停 / 继续</b>、<b>右耳 = 关闭</b>、点<b>脸蛋</b>进<b>今日打卡 · 播放页（收听页）</b>；<b>3 秒无操作自动收起</b>：兔子<b>侧躺</b>贴边、<b>只露两只耳朵和眼睛</b>（耳内图标隐藏；眼睛一直会眨），<b>点一下</b>再展开成完整形态；<b>可自由拖动</b>、松手贴左右边缘、位置记住；<b>切后台 / 锁屏暂停</b>；<b>进直播页 / 听课页自动暂停</b>（变暂停态），离开不自动续播；窗里听完<b>同样算打卡</b>。
     <br><b>后台对应：</b>
