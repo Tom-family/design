@@ -14,6 +14,7 @@
     '打卡模板': 'clockin/share-tpl.html',
     '打卡分享记录': 'clockin/share-audit.html',
     '打卡记录': 'clockin/record.html',
+    '积分活动配置': 'clockin/point-act.html',
     '新增打卡内容': 'clockin/audio-form.html',
     '新增默认文案': 'clockin/share-tpl-form.html',
     '分享配置': 'clockin/share.html',

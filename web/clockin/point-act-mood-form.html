@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>添加心情 · 日中小憩 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">14 / 每日打卡 · 积分活动配置 · 心情表单</span><h1>添加 / 编辑心情（标题 + 图片 + 是否弹「找咨询师 1v1 解析」）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame"><div class="shell" style="position:relative">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+      <div class="nav">每日打卡</div>
+      <div class="nav sub">音频配置</div>
+      <div class="nav sub">打卡模板</div>
+      <div class="nav sub">打卡分享记录</div>
+      <div class="nav sub">打卡记录</div>
+      <div class="nav sub on">积分活动配置</div>
+    </div>
+
+    <!-- 背景层一：抽屉 -->
+    <div class="drawer" style="opacity:.3">
+      <div class="dh">情绪定时追踪<span class="x">✕</span></div>
+      <div class="dbody">
+        <div class="infogrid" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="ir"><span class="ik">活动名称</span><span class="iv">情绪定时追踪</span></div>
+        </div>
+        <table class="wf mini">
+          <thead><tr><th style="width:50px">序号</th><th style="width:190px">心情名称</th><th style="width:100px">开始</th><th style="width:100px">结束</th><th style="width:160px">心情选项</th><th style="width:260px">操作</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">01</td><td><b>苏醒时分</b></td><td class="mono">07:00</td><td class="mono">09:00</td><td class="mono">4 个心情</td><td></td></tr>
+            <tr><td class="mono">02</td><td><b>日中小憩</b></td><td class="mono">12:00</td><td class="mono">13:00</td><td class="mono">4 个心情</td><td></td></tr>
+            <tr><td class="mono">03</td><td><b>午后微光</b></td><td class="mono">15:00</td><td class="mono">16:00</td><td class="mono">4 个心情</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 背景层二：心情列表弹窗（13 页） -->
+    <div class="mask" style="background:rgba(43,47,54,.22);z-index:2"></div>
+    <div class="modal" style="width:760px;top:34px;z-index:3;opacity:.55">
+      <div class="mh">心情配置 · 日中小憩（12:00–13:00）<span class="x">✕</span></div>
+      <div class="mb">
+        <div class="toolbar" style="margin:0 0 8px">
+          <div class="btn sm pri">+ 添加心情</div>
+          <div class="right"><span class="wtip">已配 4 个 · 至少 2 个、最多 8 个</span></div>
+        </div>
+        <table class="wf mini">
+          <thead><tr><th style="width:46px">序号</th><th style="width:120px">标题</th><th style="width:150px">图片</th><th style="width:250px">打卡成功弹「找咨询师 1v1 解析」</th><th style="width:62px">排序</th><th style="width:100px">操作</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">01</td><td><b>元气满满</b></td><td class="mono">mood-happy.svg</td><td><span class="tag">不弹</span></td><td class="mono">1</td><td></td></tr>
+            <tr><td class="mono">02</td><td><b>心平气和</b></td><td class="mono">mood-calm.svg</td><td><span class="tag">不弹</span></td><td class="mono">2</td><td></td></tr>
+            <tr><td class="mono">03</td><td><b>有点emo</b></td><td class="mono">mood-emo.svg</td><td><span class="tag dark">弹</span></td><td class="mono">3</td><td></td></tr>
+            <tr><td class="mono">04</td><td><b>疲惫不堪</b></td><td class="mono">mood-tired.svg</td><td><span class="tag dark">弹</span></td><td class="mono">4</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 前台：心情表单 -->
+    <div class="mask" style="background:rgba(43,47,54,.3);z-index:4"></div>
+    <div class="modal" style="width:620px;top:92px;z-index:5">
+      <div class="mh"><span class="bdg">1</span><span id="mhAct">添加心情</span> · <span id="mhSlot">日中小憩（12:00–13:00）</span><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl req"><span class="bdg">2</span>标题</span>
+          <div class="inp" style="color:#2b2f36">有点emo</div>
+          <span class="wtip mono" style="flex:none">6 / 6</span>
+        </div>
+
+        <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:12px">
+          <div class="colrow" style="flex:none">
+            <span class="lbl req"><span class="bdg">3</span>图片</span>
+            <div class="upbox" style="width:120px;height:120px">
+              <div style="font-size:18px;color:#9aa1a9">+</div>
+              <div>上传 1:1 图片</div>
+              <div style="font-size:10px;color:#b3b9c0">PNG / SVG</div>
+            </div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="wtip" style="line-height:1.9">
+              · <b>1:1、120×120、≤200KB</b>，必填<br>
+              · App 内按 <b>44×44</b> 显示，换图即时生效
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+              <span class="wtip">App 上的样子</span>
+              <div class="cover" style="width:44px;height:44px;border-radius:8px">44×44</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1px solid #e3e6ea;background:#fcfcfd;padding:10px 12px;margin-bottom:12px">
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <span class="cb on js-cb" style="margin-top:2px"></span>
+            <div style="min-width:0">
+              <div style="font-size:12.5px;color:#3d444c;font-weight:700"><span class="bdg">4</span>点选该心情后，打卡成功弹窗显示「走，立刻找咨询师 1v1 解析」</div>
+              <div class="wtip" style="margin-top:4px">勾上 = 打卡成功后多一条「走，立刻找咨询师 1v1 解析」；建议只给负面心情勾。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frow">
+          <span class="lbl"><span class="bdg">5</span>排序</span>
+          <div class="inp mono" style="width:76px;flex:none;color:#2b2f36">3</div>
+          <span class="wtip">越小越靠前</span>
+        </div>
+
+        <div class="hintbar" style="margin-top:12px"><span class="bdg">6</span>标题 <b>≤6 个字</b>，同一时段内不可重复；新增后回 13 页列表末位。</div>
+      </div>
+      <div class="mf">
+        <div class="btn ghost">取消</div>
+        <div class="btn pri">保存</div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 13 页「+ 添加心情」/ 行内「编辑」→ 本表单，标题带时段名与时间。</li>
+    <li><b>2</b> 标题 = App 心情卡下面那行字，<b>≤6 字、必填、同段不重复</b>。</li>
+    <li><b>3</b> 图片 = 心情卡上的表情，<b>必填</b>：1:1、120×120、≤200KB，App 内按 44×44 显示。</li>
+    <li><b>4</b> 勾上 → 打卡成功后多一条「走，立刻找咨询师 1v1 解析」；不勾只有「我知道了」。</li>
+    <li><b>5</b> 排序决定 13 页列表与 App 心情弹窗的排布顺序，越小越靠前。</li>
+    <li><b>6</b> 保存 → 回 13 页列表末位；取消 / ✕ 不落库。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>
+.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
+.modal { animation: mup .24s ease both; }
+@keyframes mup { from { opacity: 0; transform: translateX(-50%) translateY(8px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+.cb.on { cursor: pointer; }
+.frow .lbl, .colrow .lbl { white-space: nowrap; }
+.frow .lbl { width: 88px; }
+</style>
+<script>
+document.addEventListener('click', function (e) {
+  var cb = e.target.closest && e.target.closest('.js-cb');
+  if (!cb) { return; }
+  e.preventDefault(); e.stopPropagation();
+  cb.classList.toggle('on');
+}, true);
+/* 按传入的时段回填标题；编辑态把「添加」换成「编辑」 */
+(function () {
+  var m = location.search.match(/[?&]slot=([^&]*)/);
+  if (m && m[1]) { document.getElementById('mhSlot').textContent = decodeURIComponent(m[1]); }
+  if (/[?&]mode=edit/.test(location.search)) { document.getElementById('mhAct').textContent = '编辑心情'; }
+})();
+</script>
+<script>window.WF_PAGE = { '✕': 'clockin/point-act-mood.html', '取消': 'clockin/point-act-mood.html', '保存': 'clockin/point-act-mood.html?added=1' };</script>
+<script src="../wf.js"></script>
+</body></html>

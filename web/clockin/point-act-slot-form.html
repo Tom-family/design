@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑时间段 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">15 / 每日打卡 · 积分活动配置 · 时间段表单</span><h1>新增 / 编辑时间段（弹窗，不在表格里直接改）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame"><div class="shell" style="position:relative">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+      <div class="nav">每日打卡</div>
+      <div class="nav sub">音频配置</div>
+      <div class="nav sub">打卡模板</div>
+      <div class="nav sub">打卡分享记录</div>
+      <div class="nav sub">打卡记录</div>
+      <div class="nav sub on">积分活动配置</div>
+    </div>
+
+    <!-- 背景：抽屉（12 页） -->
+    <div class="drawer" style="opacity:.85">
+      <div class="dh">情绪定时追踪<span class="wtip" style="margin-left:10px">定时情绪打卡</span><span class="x">✕</span></div>
+      <div class="dbody">
+        <div class="infogrid" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="ir"><span class="ik">活动名称</span><span class="iv">情绪定时追踪</span></div>
+          <div class="ir"><span class="ik">活动类型</span><span class="iv">定时情绪打卡</span></div>
+          <div class="ir"><span class="ik">最后更新</span><span class="iv mono">2026-12-11 10:20 · 张若彤</span></div>
+        </div>
+        <div class="toolbar" style="margin:0 0 10px">
+          <div style="font-size:12.5px;font-weight:700">每天打卡时间段</div>
+          <div class="right"><div class="btn sm">+ 新增时间段</div></div>
+        </div>
+        <table class="wf mini">
+          <thead><tr><th style="width:50px">序号</th><th style="width:160px">心情名称</th><th style="width:100px">开始</th><th style="width:100px">结束</th><th style="width:120px">打卡积分</th><th style="width:140px">心情选项</th><th style="width:190px">操作</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">01</td><td><b>苏醒时分</b></td><td class="mono">07:00</td><td class="mono">09:00</td><td class="mono">+3 积分</td><td class="mono">4 个心情</td><td><span class="op">编辑</span><span class="op danger">删除</span><span class="op"><b>添加心情</b></span></td></tr>
+            <tr><td class="mono">02</td><td><b>日中小憩</b></td><td class="mono">12:00</td><td class="mono">13:00</td><td class="mono">+2 积分</td><td class="mono">4 个心情</td><td><span class="op">编辑</span><span class="op danger">删除</span><span class="op"><b>添加心情</b></span></td></tr>
+            <tr><td class="mono">03</td><td><b>午后微光</b></td><td class="mono">15:00</td><td class="mono">16:00</td><td class="mono">+2 积分</td><td class="mono">4 个心情</td><td><span class="op">编辑</span><span class="op danger">删除</span><span class="op"><b>添加心情</b></span></td></tr>
+            <tr><td class="mono">04</td><td><b>暮色降临</b></td><td class="mono">18:00</td><td class="mono">19:00</td><td class="mono">+3 积分</td><td class="mono">4 个心情</td><td><span class="op">编辑</span><span class="op danger">删除</span><span class="op"><b>添加心情</b></span></td></tr>
+            <tr><td class="mono">05</td><td><b>夜阑心语</b></td><td class="mono">21:00</td><td class="mono">22:00</td><td class="mono">+5 积分</td><td class="mono">4 个心情</td><td><span class="op">编辑</span><span class="op danger">删除</span><span class="op"><b>添加心情</b></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 前台：时间段表单弹窗 -->
+    <div class="mask" style="background:rgba(43,47,54,.10);z-index:2"></div>
+    <div class="modal" style="width:560px;top:120px;z-index:3">
+      <div class="mh"><span class="bdg">1</span><span id="mhAct">新增时间段</span><span class="wtip" style="margin-left:8px">情绪定时追踪</span><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl req"><span class="bdg">2</span>心情名称</span>
+          <div class="inp js-name" contenteditable="true" style="color:#2b2f36">苏醒时分</div>
+          <span class="wtip mono" style="flex:none">4 / 6</span>
+        </div>
+
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl req"><span class="bdg">3</span>时间段</span>
+          <div class="inp mono js-start" contenteditable="true" style="width:96px;flex:none;color:#2b2f36">07:00</div>
+          <span class="wtip" style="flex:none">—</span>
+          <div class="inp mono js-end" contenteditable="true" style="width:96px;flex:none;color:#2b2f36">09:00</div>
+          <span class="wtip">24 小时制，开始 &lt; 结束</span>
+        </div>
+
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl req"><span class="bdg">4</span>打卡积分</span>
+          <div class="inp mono js-point" contenteditable="true" style="width:76px;flex:none;color:#2b2f36">3</div>
+          <span class="wtip">每个时刻可不同，App 打卡前不预告</span>
+        </div>
+
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl"><span class="bdg">5</span>排序</span>
+          <div class="inp mono" style="width:76px;flex:none;color:#2b2f36">1</div>
+          <span class="wtip">越小越靠前</span>
+        </div>
+
+        <div class="hintbar" style="margin-top:0"><span class="bdg">6</span>保存后 App 09 页立即多一行「<b id="tipSlot">苏醒时分 07:00–09:00</b>」<b id="tipPoint">+3 积分</b>；删掉该段，这一行随即消失。</div>
+      </div>
+      <div class="mf">
+        <div class="btn ghost">取消</div>
+        <div class="btn pri js-save">保存</div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 新增 / 编辑都走本弹窗，表格里不直接改。</li>
+    <li><b>2</b> 心情名称 = App 09 页每行左边那几个字，<b>≤6 字、不重复</b>。</li>
+    <li><b>3</b> 时间段 24 小时制，<b>开始早于结束</b>，与其它时段不可重叠。</li>
+    <li><b>4</b> 打卡积分 = 该时刻打卡成功入账的分值，App 打卡前不预告。</li>
+    <li><b>5</b> 排序决定 App 09 页从上到下的顺序。</li>
+    <li><b>6</b> 保存 → 回 12 页抽屉，新增行在末位；取消 / ✕ 不落库。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>
+.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
+.modal { animation: mup .24s ease both; }
+@keyframes mup { from { opacity: 0; transform: translateX(-50%) translateY(8px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+.frow .lbl { width: 76px; white-space: nowrap; }
+.inp[contenteditable] { cursor: text; }
+.inp[contenteditable]:focus { outline: 1px solid #2b2f36; outline-offset: -1px; }
+</style>
+<script>
+(function () {
+  function g(k) {
+    var r = location.search.match(new RegExp('[?&]' + k + '=([^&]*)'));
+    return r ? decodeURIComponent(r[1]) : '';
+  }
+  var mode = g('mode') || 'add';
+  var oldName = g('name');
+  if (mode === 'edit') { document.getElementById('mhAct').textContent = '编辑时间段'; }
+  if (oldName) { document.querySelector('.js-name').textContent = oldName; }
+  if (g('start')) { document.querySelector('.js-start').textContent = g('start'); }
+  if (g('end')) { document.querySelector('.js-end').textContent = g('end'); }
+  if (g('p')) { document.querySelector('.js-point').textContent = g('p'); }
+  var tip = document.getElementById('tipSlot');
+  if (tip) {
+    tip.textContent = document.querySelector('.js-name').textContent.trim() + ' ' +
+      document.querySelector('.js-start').textContent.trim() + '–' +
+      document.querySelector('.js-end').textContent.trim();
+  }
+  var tipP = document.getElementById('tipPoint');
+  if (tipP) { tipP.textContent = '+' + document.querySelector('.js-point').textContent.trim() + ' 积分'; }
+
+  document.addEventListener('click', function (e) {
+    var sv = e.target.closest && e.target.closest('.js-save');
+    if (!sv) { return; }
+    e.preventDefault(); e.stopPropagation();
+    var n = document.querySelector('.js-name').textContent.replace(/\s+/g, '');
+    var s = document.querySelector('.js-start').textContent.replace(/\s+/g, '');
+    var en = document.querySelector('.js-end').textContent.replace(/\s+/g, '');
+    var p = document.querySelector('.js-point').textContent.replace(/[^0-9]/g, '') || '1';
+    var url = 'point-act-view.html?saved=' + (mode === 'edit' ? 'edit' : 'add') +
+      '&n=' + encodeURIComponent(n) + '&s=' + encodeURIComponent(s) + '&e=' + encodeURIComponent(en) +
+      '&p=' + encodeURIComponent(p);
+    if (mode === 'edit' && oldName) { url += '&old=' + encodeURIComponent(oldName); }
+    location.href = url;
+  }, true);
+})();
+</script>
+<script>window.WF_PAGE = { '✕': 'clockin/point-act-view.html', '取消': 'clockin/point-act-view.html' };</script>
+<script src="../wf.js"></script>
+</body></html>
