@@ -37,6 +37,39 @@ body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #e
                   display: flex; align-items: center; justify-content: center; font-size: 15px; }
 .share-item .lb { display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: #4a5158; }
 .rulelink { margin: 14px 16px 0; text-align: center; font-size: 12px; color: #8a9099; }
+/* 音频悬浮窗 v5（App 独有）：小兔子 = 暂停 / 继续，外面一圈环 = 实时播放进度 */
+.fpet { position: absolute; left: 307px; top: 300px; z-index: 22; display: flex; align-items: center;
+        justify-content: center; padding: 5px; background: #fff; border: 1px solid #dfe3e8;
+        border-radius: 50%; box-shadow: 0 6px 20px rgba(28,32,38,.16); cursor: pointer;
+        touch-action: none; user-select: none; -webkit-user-select: none;
+        transition: left .2s cubic-bezier(.34,1.2,.64,1), top .2s ease, opacity .18s ease; }
+.fpet.drag { transition: none; opacity: .95; box-shadow: 0 12px 28px rgba(28,32,38,.24); }
+.fpet .fcir { position: relative; width: 52px; height: 52px; flex: none;
+              display: flex; align-items: center; justify-content: center; }
+.fpet .ring { position: absolute; inset: 0; pointer-events: none; transition: opacity .18s ease; }
+.fpet .ring .trk { fill: none; stroke: #eceef1; stroke-width: 3; }
+.fpet .ring .bar { fill: none; stroke: #2b2f36; stroke-width: 3; stroke-linecap: round;
+                   transition: stroke-dashoffset .9s linear; }
+.fpet .bun { position: relative; display: block; }
+.fpet .bun .eye-c { display: none; }
+.fpet.paused .bun .eye-o { display: none; }
+.fpet.paused .bun .eye-c { display: block; }
+.fpet .fx { position: absolute; right: -5px; top: -5px; width: 18px; height: 18px; border-radius: 50%;
+            background: #2b2f36; color: #fff; font-size: 9px; line-height: 1; z-index: 2;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 1px 5px rgba(28,32,38,.24), 0 0 0 2px #fff; }
+.fpet .fpz { position: absolute; left: -5px; top: -5px; width: 18px; height: 18px; border-radius: 50%;
+            background: #fff; color: #2b2f36; z-index: 2;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 1px 5px rgba(28,32,38,.24), 0 0 0 1.5px #2b2f36; }
+.fpet .fpz svg { display: block; }
+.fpet .fpz .ic-play { display: none; }
+.fpet.paused .fpz .ic-pause { display: none; }
+.fpet.paused .fpz .ic-play { display: block; }
+/* 收起态：只留半颗小脑袋挂在屏幕边上 */
+.fpet.peek { background: transparent; border-color: transparent; box-shadow: none; }
+.fpet.peek .ring, .fpet.peek .fx, .fpet.peek .fpz, .fpet.peek .bdg { display: none; }
+.fpet.peek .fcir { width: 44px; height: 44px; }
 .screen { position: absolute; top: 44px; left: 0; right: 0; bottom: 0; overflow: hidden; }
 .screen.flow { overflow-y: auto; scrollbar-width: none; }
 .screen.flow::-webkit-scrollbar { width: 0; height: 0; }
