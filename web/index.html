@@ -111,11 +111,11 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
     <div class="grid">
       <a class="card" href="clockin/share-audit.html">
         <div class="top"><span class="no">09</span><b>打卡分享记录 · 列表</b><span class="kind">列表</span></div>
-        <em>App 提交的主标题 + 内容（带用户 / 打卡日期）；行内只有「查看」「删除」，不设状态</em>
+        <em>App 提交的主标题 + 内容（带用户 / 打卡日期）；行内只有「查看」「删除」，不设状态；删除 = 下架 + App 侧隐藏，<b>并给作者发 IM 消息提示违规</b></em>
       </a>
       <a class="card" href="clockin/share-audit-detail.html">
         <div class="top"><span class="no">10</span><b>打卡分享记录 · 详情</b><span class="kind">弹窗</span></div>
-        <em>对照 App 预览页的封面图 + 金句看标题 / 内容；只读，<b>不提供删除</b>，删除在 09 行内操作（原因必填，数据库随机替换合规文案）</em>
+        <em>对照 App 预览页的封面图 + 金句看标题 / 内容；只读，<b>不提供删除</b>，删除在 09 行内操作（原因必填，数据库随机替换合规文案，并给作者发 IM 提示违规）</em>
       </a>
     </div>
   </section>
@@ -175,7 +175,7 @@ footer { max-width: 1080px; margin: 44px auto 0; font-size: 11.5px; color: #9aa1
       <li><b>复听仅当月</b>：跨月内容只留记录、不留音频地址。</li>
       <li>打卡内容<b>逻辑删除</b>；打卡记录<b>不删除</b>。</li>
       <li><b>默认文案库</b>（07 / 08）：标题 + 内容成对维护，App「不会写？直接用一段」默认取 5 条，「换一批」请求下一页；删除立即不再下发。</li>
-      <li><b>打卡分享记录</b>（09 / 10）：App 点「保存并预览」先把标题与内容<b>存草稿并过机审</b>（与文章评论同一套），机审不过拦在 App；进列表后<b>没有审核、只有查看与删除</b>，删除后 App 侧隐藏并由<b>数据库随机取一条合规文案替换</b>。</li>
+      <li><b>打卡分享记录</b>（09 / 10）：App 点「保存并预览」先把标题与内容<b>存草稿并过机审</b>（与文章评论同一套），机审不过拦在 App；进列表后<b>没有审核、只有查看与删除</b>，删除后 App 侧隐藏并由<b>数据库随机取一条合规文案替换</b>，同时<b>自动给该用户发一条 IM 消息提示内容违规</b>。</li>
       <li>单页地址（如 <code>clockin/audio.html</code>）可直接打开。</li>
     </ol>
   </div>

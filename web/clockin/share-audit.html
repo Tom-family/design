@@ -31,7 +31,7 @@
         </div>
         <div class="toolbar">
           <div class="wtip"><span class="bdg">4</span>只列 App「保存并预览」提交过的主标题与内容；封面图与金句由当天内容带出，不可改</div>
-          <div class="right"><div class="wtip"><span class="bdg">5</span>删除 = 下架，App 侧该条隐藏</div></div>
+          <div class="right"><div class="wtip"><span class="bdg">5</span>删除 = 下架，App 侧该条隐藏，并给该用户发 <b>IM 消息</b>提示违规</div></div>
         </div>
         <table class="wf">
           <thead><tr>
@@ -72,7 +72,7 @@
     </div>
     <div class="statebar">
       <span><span class="bdg">9</span>空态：暂无分享记录 / 筛无结果</span>
-      <span><span class="bdg">10</span>删除 = 下架，二次确认 + 原因必填</span>
+      <span><span class="bdg">10</span>删除 = 下架，二次确认 + 原因必填；删后自动发 IM 通知用户</span>
       <span><span class="bdg">11</span>提交时已过机审，不合规不进列表</span>
       <span><span class="bdg">12</span>加载失败：保留表格骨架 + 「重新加载」</span>
     </div>
@@ -83,10 +83,10 @@
     <li><b>3</b> 数据来源：App 06 点「<b>保存并预览</b>」时提交的<b>主标题 + 内容</b>，连带用户、打卡日期、当天封面图与金句；这些素材运营<b>不能改</b>。</li>
     <li><b>4</b> 本页<b>没有审核、没有状态</b>：一条提交就是一条记录，只看和删。</li>
   </ol><ol>
-    <li><b>5</b> 后台的「删除」<b>就是下架</b>：不物理删除，保留原文与操作人留证；删除后 App 侧该条隐藏，<b>数据库随机取一条合规文案替换</b>。</li>
+    <li><b>5</b> 后台的「删除」<b>就是下架</b>：不物理删除，保留原文与操作人留证；删除后 App 侧该条隐藏，<b>数据库随机取一条合规文案替换</b>。<br><b>删除确认后系统自动给该用户发一条 IM 消息</b>（发到用户站内「消息」tab，只发给作者本人），提示「<b>你发布的打卡分享因内容违规已被删除</b>」。</li>
     <li><b>6</b> 内容列截断展示，完整内容在 10 详情里看。</li>
     <li><b>7</b> 提交时已先过<b>机审</b>（与文章评论同一套），不合规直接拦在 App，<b>不进本列表</b>。</li>
-    <li><b>8</b> 行内「<b>查看</b>」→ 10 详情；「<b>删除</b>」二次确认 + <b>原因必填</b>。</li>
+    <li><b>8</b> 行内「<b>查看</b>」→ 10 详情；「<b>删除</b>」二次确认 + <b>原因必填</b>，确认后自动发 IM 通知用户。</li>
   </ol><ol start="9">
     <li><b>9</b> 默认 10 条/页，可选 10 / 20 / 50 / 100；按提交时间倒序。</li>
     <li><b>10</b> 空态：无记录显示「暂无分享记录」，筛选无结果显示「没有符合条件的结果」。</li>
