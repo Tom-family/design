@@ -40,9 +40,19 @@
           <div class="ir"><span class="ik">最后更新</span><span class="iv mono">2026-12-09 18:40 · 张若彤</span></div>
         </div>
 
+        <div style="display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap">
+          <span class="bdg">5</span>
+          <span class="dchip on js-dtab" data-d="all">整期 <b class="mono">12-10 ~ 12-20</b></span>
+          <span class="dchip js-dtab" data-d="2026-12-15~2026-12-16">12-15 ~ 12-16 <span class="tag line" style="margin-left:4px">例外</span></span>
+          <span class="op js-dadd" style="margin-left:4px">＋ 加例外日期</span>
+        </div>
+
         <div class="toolbar" style="margin:0 0 10px">
-          <div style="font-size:12.5px;font-weight:700"><span class="bdg">2</span>每天打卡时间段（仅本期生效）</div>
-          <div class="right"><div class="btn sm js-addslot">+ 新增时间段</div></div>
+          <div style="font-size:12.5px;font-weight:700"><span class="bdg">2</span><span id="slotTitle">每天打卡时间段（整期默认 · 12-10 ~ 12-20）</span></div>
+          <div class="right">
+            <div class="btn sm ghost" id="restore" style="display:none">恢复为跟随整期</div>
+            <div class="btn sm js-addslot">+ 新增时间段</div>
+          </div>
         </div>
 
         <table class="wf mini">
@@ -67,11 +77,25 @@
             <tr><td class="mono">05</td><td><b>夜阑心语</b></td><td class="mono">21:00</td><td class="mono">22:00</td><td class="mono">+5 积分</td><td class="mono">4 个心情</td>
               <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
           </tbody>
+          <tbody id="slotBodyEx" style="display:none">
+            <tr><td class="mono">01</td><td><b>苏醒时分</b></td><td class="mono">07:00</td><td class="mono">09:00</td><td class="mono">+3 积分</td><td class="mono">4 个心情</td>
+              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
+            <tr><td class="mono">02</td><td><b>日中小憩</b></td><td class="mono">12:00</td><td class="mono">13:00</td><td class="mono">+2 积分</td><td class="mono">4 个心情</td>
+              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
+            <tr><td class="mono">03</td><td><b>午后微光</b></td><td class="mono">15:00</td><td class="mono">16:00</td><td class="mono">+2 积分</td><td class="mono">4 个心情</td>
+              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
+            <tr><td class="mono">04</td><td><b>暮色降临</b></td><td class="mono">18:00</td><td class="mono">19:00</td><td class="mono">+3 积分</td><td class="mono">4 个心情</td>
+              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
+            <tr><td class="mono">05</td><td><b>夜阑心语</b></td><td class="mono">21:00</td><td class="mono">22:00</td><td class="mono">+5 积分</td><td class="mono">4 个心情</td>
+              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
+            <tr style="background:#fbfaf5"><td class="mono">06</td><td><b>深夜碎碎念</b><span class="tag dash" style="margin-left:6px">这天加</span></td><td class="mono">23:00</td><td class="mono">23:30</td><td class="mono">+2 积分</td><td class="mono">4 个心情</td>
+              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
+          </tbody>
         </table>
 
         <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
-          <span class="wtip slot-count">共 <b>5</b> 个时间段</span>
-          <span class="wtip">· 改完只影响本期，其它期不受影响</span>
+          <span class="wtip slot-count">共 <b id="slotCount">5</b> 个时间段</span>
+          <span class="wtip slot-note">· 改完只影响整期（12-10~12-20 每天都按这套）</span>
           <span style="margin-left:auto;display:flex;gap:10px">
             <div class="btn ghost">关闭</div>
             <div class="btn pri">保存</div>
@@ -85,7 +109,8 @@
     <li><b>2</b> 时间段 = App 09 页的 5 行，<b>顺序即显示顺序</b>；「+ 新增」→ 16 页表单，保存后追加本期末行。</li>
     <li><b>3</b> 打卡积分每个时刻可不同；心情选项 0 个的时段，App 上按钮置灰点不动。</li>
     <li><b>4</b> 行内：编辑（16 页）/ 删除（连带删该段心情）/ 添加心情（14 页）。改的都是<b>本期</b>的数据，刷新到下一期就换另一套。</li>
-    <li><b>5</b> 已结束的期进入本页为<b>只读</b>：右上「+ 新增时间段」与行内操作置灰，仅供回看历史配置。</li>
+    <li><b>5</b> 顶部日期标签：默认「整期」那套（12-10~12-20 天天生效）；其中<b>某几天</b>要不一样（一天、两天都行），点「<b>＋ 加例外日期</b>」→ 18 页填起止 → 回本页多一个日期标签，切过去配的只影响这几天。<b>例外可随时「恢复为跟随整期」删掉，本期不会碎成多行。</b></li>
+    <li><b>6</b> 已结束的期进入本页为<b>只读</b>：右上按钮与行内操作置灰，仅供回看历史配置。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -98,10 +123,53 @@
 .mask { animation: fadein .32s ease both; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 .js-back { cursor: pointer; }
+.dchip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+  border: 1px solid #cfd4da; border-radius: 14px; background: #fff; font-size: 12px;
+  color: #3d444c; cursor: pointer; white-space: nowrap; }
+.dchip.on { background: #2b2f36; border-color: #2b2f36; color: #fff; }
+.dchip.on b { color: #fff; }
+.dchip:not(.on):hover { border-color: #8b929b; }
+.js-dadd { cursor: pointer; }
 </style>
 <script>
+var CUR = 'all';                                  /* all = 整期默认，否则为某一天 */
+function bodyOf(d) { return document.getElementById(d === 'all' ? 'slotBody' : 'slotBodyEx'); }
+function renum() {
+  var rows = bodyOf(CUR).rows;
+  for (var i = 0; i < rows.length; i++) { rows[i].cells[0].textContent = ('0' + (i + 1)).slice(-2); }
+  var sc = document.getElementById('slotCount');
+  if (sc) { sc.textContent = rows.length; }
+}
+function rangeLabel(d) {
+  var a = d.split('~');
+  return (a.length > 1 && a[1] && a[1] !== a[0]) ? a[0] + ' ~ ' + a[1] : a[0];
+}
+function applyDay(d) {
+  CUR = d || 'all';
+  var isAll = CUR === 'all';
+  var lb = isAll ? '' : rangeLabel(CUR);
+  var span = (!isAll && lb.indexOf('~') < 0) ? ' 这一天' : ' 这几天';
+  document.getElementById('slotBody').style.display = isAll ? '' : 'none';
+  document.getElementById('slotBodyEx').style.display = isAll ? 'none' : '';
+  document.getElementById('slotTitle').textContent = isAll
+    ? '每天打卡时间段（整期默认 · 12-10 ~ 12-20）'
+    : '每天打卡时间段（仅 ' + lb + span + '）';
+  document.getElementById('restore').style.display = isAll ? 'none' : '';
+  var note = document.querySelector('.slot-note');
+  if (note) {
+    note.textContent = isAll
+      ? '· 改完只影响整期（12-10~12-20 每天都按这套），例外日期不受影响'
+      : '· 只改 ' + lb + span + '，整期默认那套不动';
+  }
+  var tabs = document.querySelectorAll('.js-dtab');
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle('on', tabs[i].getAttribute('data-d') === CUR);
+  }
+  renum();
+}
+
 document.addEventListener('click', function (e) {
-  var t = e.target.closest && e.target.closest('.js-back, .js-addslot, .js-del, .js-edit, .js-mood');
+  var t = e.target.closest && e.target.closest('.js-back, .js-dtab, .js-dadd, #restore, .js-addslot, .js-del, .js-edit, .js-mood');
   if (!t) { return; }
   e.preventDefault(); e.stopPropagation();
   var row = t.closest('tr');
@@ -109,8 +177,23 @@ document.addEventListener('click', function (e) {
     location.href = 'point-act-view.html';
     return;
   }
+  if (t.classList.contains('js-dtab')) {
+    applyDay(t.getAttribute('data-d'));
+    return;
+  }
+  if (t.classList.contains('js-dadd')) {
+    location.href = 'point-act-exception-form.html?from=2026-12-10~2026-12-20';
+    return;
+  }
+  if (t.id === 'restore') {
+    applyDay('all');
+    var tb0 = document.querySelector('.dbody .toolbar');
+    tb0.insertAdjacentHTML('beforebegin',
+      '<div class="hintbar" style="border-color:#a9c48f;background:#f5f9f0;margin-bottom:10px">已删掉这段例外，它重新按<b>整期配置</b>跑；其它日子一直没动过。</div>');
+    return;
+  }
   if (t.classList.contains('js-addslot')) {
-    location.href = 'point-act-slot-form.html?mode=add';
+    location.href = 'point-act-slot-form.html?mode=add&d=' + encodeURIComponent(CUR);
     return;
   }
   if (t.classList.contains('js-del')) {
@@ -120,6 +203,7 @@ document.addEventListener('click', function (e) {
   }
   if (t.classList.contains('js-edit')) {
     location.href = 'point-act-slot-form.html?mode=edit' +
+      '&d=' + encodeURIComponent(CUR) +
       '&name=' + encodeURIComponent(row.children[1].textContent.trim()) +
       '&start=' + encodeURIComponent(row.children[2].textContent.trim()) +
       '&end=' + encodeURIComponent(row.children[3].textContent.trim()) +
@@ -133,23 +217,24 @@ document.addEventListener('click', function (e) {
     location.href = 'point-act-mood.html?slot=' + encodeURIComponent(nm) + '&tm=' + encodeURIComponent(t1 + '–' + t2);
   }
 }, true);
-function renum() {
-  var rows = document.getElementById('slotBody').rows;
-  for (var i = 0; i < rows.length; i++) { rows[i].cells[0].textContent = ('0' + (i + 1)).slice(-2); }
-  var sc = document.querySelector('.slot-count b');
-  if (sc) { sc.textContent = rows.length; }
-}
 
-/* 从 16 页弹窗保存回来：新增→追加末行，编辑→原地更新 */
+/* 从 16 页弹窗保存回来：新增→追加末行，编辑→原地更新（按 ?d= 写回对应那一天） */
 (function () {
   var q = location.search;
-  if (!/[?&]saved=/.test(q)) { return; }
   function g(k) {
     var r = q.match(new RegExp('[?&]' + k + '=([^&]*)'));
     return r ? decodeURIComponent(r[1]) : '';
   }
+  applyDay(g('d') || 'all');
+  if (/[?&]added=/.test(q)) {
+    var tbA = document.querySelector('.dbody .toolbar');
+    tbA.insertAdjacentHTML('beforebegin',
+      '<div class="hintbar" style="border-color:#a9c48f;background:#f5f9f0;margin-bottom:10px">已把「' +
+      rangeLabel(CUR) + '」设为一段例外：下面加/删只影响这几天，整期那套没动。</div>');
+  }
+  if (!/[?&]saved=/.test(q)) { return; }
   var n = g('n'), s = g('s'), e = g('e'), old = g('old'), pt = g('p') || '1';
-  var body = document.getElementById('slotBody');
+  var body = bodyOf(CUR);
   var rows = body.rows, target = null;
   if (old) {
     for (var i = 0; i < rows.length; i++) {
@@ -174,8 +259,9 @@ function renum() {
   if (tb) {
     tb.insertAdjacentHTML('beforebegin',
       '<div class="hintbar" style="border-color:#a9c48f;background:#f5f9f0;margin-bottom:10px">已保存「' +
-      n + ' ' + s + '–' + e + ' · +' + pt + ' 积分」，仅本期生效' + (target ? '，该行已更新' : '，已加到表格末行') +
-      '。</div>');
+      n + ' ' + s + '–' + e + ' · +' + pt + ' 积分」，' +
+      (CUR === 'all' ? '整期生效' : '只影响 ' + rangeLabel(CUR)) +
+      (target ? '，该行已更新' : '，已加到表格末行') + '。</div>');
   }
 })();
 </script>

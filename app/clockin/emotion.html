@@ -92,7 +92,7 @@
 </style></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
 <div class="page">
-  <div class="pghead"><span class="idx">09 / App · 每日打卡</span><h1>积分活动 · 情绪定时追踪（每天 5 个时刻 / 心情选择 / 打卡成功）</h1><span class="size">画布 375 × 812 × 3</span></div>
+  <div class="pghead"><span class="idx">09 / App · 每日打卡</span><h1>积分活动 · 情绪定时追踪（多时段 / 心情选择 / 打卡成功）</h1><span class="size">画布 375 × 812 × 3</span></div>
   <div class="stage" style="flex-wrap:wrap">
     <div style="display:flex;gap:26px 22px;flex-wrap:wrap">
 
@@ -105,7 +105,7 @@
             <div class="emohero">
               <div class="emoeyebrow">EMOTION TRACKING<span class="bdg" style="margin-left:6px;letter-spacing:0">2</span></div>
               <div class="emotitle">情绪<span class="g">定时追踪</span></div>
-              <div class="emosub">每天 5 个时刻，停下来，听听此刻的自己</div>
+              <div class="emosub">每天多个时刻，停下来，听听此刻的自己</div>
               <div class="emoprog"><div class="pbar"><i style="width:20%"></i></div><div class="ptxt">今日已记录 <b>1</b>/5 个时刻</div></div>
             </div>
 
@@ -209,7 +209,7 @@
             <div class="emohero">
               <div class="emoeyebrow">EMOTION TRACKING</div>
               <div class="emotitle">情绪<span class="g">定时追踪</span></div>
-              <div class="emosub">每天 5 个时刻，停下来，听听此刻的自己</div>
+              <div class="emosub">每天多个时刻，停下来，听听此刻的自己</div>
               <div class="emoprog"><div class="pbar"><i style="width:20%"></i></div><div class="ptxt">今日已记录 <b>1</b>/5 个时刻</div></div>
             </div>
             <div class="emocard">
@@ -261,7 +261,7 @@
             <div class="emohero">
               <div class="emoeyebrow">EMOTION TRACKING</div>
               <div class="emotitle">情绪<span class="g">定时追踪</span></div>
-              <div class="emosub">每天 5 个时刻，停下来，听听此刻的自己</div>
+              <div class="emosub">每天多个时刻，停下来，听听此刻的自己</div>
               <div class="emoprog"><div class="pbar"><i style="width:40%"></i></div><div class="ptxt">今日已记录 <b>2</b>/5 个时刻</div></div>
             </div>
             <div class="emocard">
@@ -309,9 +309,9 @@
       <h2>标注</h2>
       <ol>
         <li><b>1</b> 左上 ‹ 回<b>打卡页</b>（本活动从打卡页页底「积分活动 → 情绪定时追踪」进入，<b>只有这一个入口</b>）。</li>
-        <li><b>2</b> 每天 <b>5 个时刻</b>（当前配置）：<b>苏醒时分 07:00–09:00</b>、<b>日中小憩 12:00–13:00</b>、<b>午后微光 15:00–16:00</b>、<b>暮色降临 18:00–19:00</b>、<b>夜阑心语 21:00–22:00</b>。<b>名称与时间段由后台「积分活动配置」下发</b>（web 后台 → 积分活动配置 → 查看 → 抽屉里增删改），<b>前端不写死</b>；运营改完 App 下次进入即生效。</li>
+        <li><b>2</b> 一天<b>几个时段不写死</b>（当前演示 5 档）：<b>苏醒时分 07:00–09:00</b>、<b>日中小憩 12:00–13:00</b>、<b>午后微光 15:00–16:00</b>、<b>暮色降临 18:00–19:00</b>、<b>夜阑心语 21:00–22:00</b>。<b>时段个数、名称、时间段都由后台「积分活动配置」下发</b>（可增可减，某几天还能单独配一套），<b>前端不写死</b>；运营改完 App 下次进入即生效。</li>
         <li><b>3</b> 「已连续记录 X 天」= 当天至少记录 1 个时刻记 1 天，断一天归零；只做展示，不影响积分。</li>
-        <li><b>4</b> <b>积分按当天活动配置下发，每次可能不一样</b>（示例 +5，取后端返回值），<b>前端不写死</b>；<b>每个时刻的分值可以不同</b>（在 web「积分活动配置 → 该时段 → 打卡积分」里配）；<b>打卡前不预告分值</b>，成功后显示本次实际到账；一天最多 5 次，每档 1 次。</li>
+        <li><b>4</b> <b>积分按当天活动配置下发，每次可能不一样</b>（示例 +5，取后端返回值），<b>前端不写死</b>；<b>每个时刻的分值可以不同</b>（在 web「积分活动配置 → 该时段 → 打卡积分」里配）；<b>打卡前不预告分值</b>，成功后显示本次实际到账；<b>一天每个时段最多记 1 次</b>（一共几次看后台配了几个时段，演示 5 档）。</li>
         <li><b>5</b> <b>只有到点的那一档可点</b>（按<b>服务器时间</b>判定），其余全部<b>置灰不可点</b>：未到点显示「未到时间」，已记录显示「已记录 · 心情」，时段过了没记显示「已错过」，<b>不补记</b>。</li>
         <li><b>6</b> 底部提示与页面上各时刻状态一致，评审看这一屏即可确认「只有一个档能点」。</li>
         <li><b>7</b> 点「打卡」弹<b>心情选择</b>，顶部标题是<b>固定文案「此刻，你的心情是？」</b>（前端写死，后台不配），上面一行显示<b>当前时刻与时间段</b>；✕ 或点遮罩关闭，不加积分。</li>
@@ -321,7 +321,7 @@
         <li><b>11</b> 心情结果<b>只服务本活动</b>：不写入打卡记录、不影响日签与朋友圈，也不进「我的」页面展示。</li>
       </ol>
       <div class="block">
-        <h3>为什么分 5 个时刻</h3>
+        <h3>为什么分多个时刻</h3>
         <div class="wtip">
           不是催打卡，是给一天几个<b>停下来听自己</b>的落点：早上醒来、午间歇一会、下午最闷的时候、下班天黑、睡前。
           每个落点只问一句心情，<b>不追问、不打分</b>；情绪重的时候（有点emo / 疲惫不堪）顺手给一条找咨询师的近路。

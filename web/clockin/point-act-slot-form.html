@@ -23,7 +23,7 @@
           <span class="tag solid" style="margin-left:auto">进行中</span>
         </div>
         <div class="toolbar" style="margin:0 0 10px">
-          <div style="font-size:12.5px;font-weight:700">每天打卡时间段（仅本期生效）</div>
+          <div style="font-size:12.5px;font-weight:700">每天打卡时间段（整期默认 · 12-10 ~ 12-20）</div>
           <div class="right"><div class="btn sm">+ 新增时间段</div></div>
         </div>
         <table class="wf mini">
@@ -42,7 +42,7 @@
     <!-- 前台：时间段表单弹窗 -->
     <div class="mask" style="background:rgba(43,47,54,.10);z-index:2"></div>
     <div class="modal" style="width:560px;top:120px;z-index:3">
-      <div class="mh"><span class="bdg">1</span><span id="mhAct">新增时间段</span><span class="wtip" style="margin-left:8px">情绪定时追踪 · 第 1 期</span><span class="x">✕</span></div>
+      <div class="mh"><span class="bdg">1</span><span id="mhAct">新增时间段</span><span class="wtip" style="margin-left:8px" id="mhScope">情绪定时追踪 · 第 1 期</span><span class="x">✕</span></div>
       <div class="mb">
         <div class="frow" style="margin-bottom:12px">
           <span class="lbl req"><span class="bdg">2</span>心情名称</span>
@@ -106,6 +106,11 @@
     return r ? decodeURIComponent(r[1]) : '';
   }
   var mode = g('mode') || 'add';
+  var dayScope = g('d') || 'all';
+  if (dayScope !== 'all') {
+    var sc0 = document.getElementById('mhScope');
+    if (sc0) { sc0.innerHTML = '情绪定时追踪 · 第 1 期 · <b>' + dayScope + ' 例外</b>'; }
+  }
   var oldName = g('name');
   if (mode === 'edit') { document.getElementById('mhAct').textContent = '编辑时间段'; }
   if (oldName) { document.querySelector('.js-name').textContent = oldName; }
@@ -130,6 +135,7 @@
     var en = document.querySelector('.js-end').textContent.replace(/\s+/g, '');
     var p = document.querySelector('.js-point').textContent.replace(/[^0-9]/g, '') || '1';
     var url = 'point-act-period.html?saved=' + (mode === 'edit' ? 'edit' : 'add') +
+      '&d=' + encodeURIComponent(g('d') || 'all') +
       '&n=' + encodeURIComponent(n) + '&s=' + encodeURIComponent(s) + '&e=' + encodeURIComponent(en) +
       '&p=' + encodeURIComponent(p);
     if (mode === 'edit' && oldName) { url += '&old=' + encodeURIComponent(oldName); }
