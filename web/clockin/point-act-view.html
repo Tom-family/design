@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>积分活动配置 · 查看配置（抽屉） · 每日打卡</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">12 / 每日打卡 · 积分活动配置</span><h1>积分活动配置 · 查看「情绪定时追踪」（右侧抽屉）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">12 / 每日打卡 · 积分活动配置</span><h1>积分活动配置 · 查看「情绪定时追踪」（右侧抽屉 · 一级：配置期列表）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
@@ -15,9 +15,11 @@
     <div class="main" style="margin-left:220px;opacity:.45">
       <div class="crumb">每日打卡 / 积分活动配置</div>
       <table class="wf">
-        <thead><tr><th style="width:56px">序号</th><th style="width:320px">活动名称</th><th style="width:240px">活动类型</th><th style="width:200px">最后更新</th><th style="width:120px">操作</th></tr></thead>
+        <thead><tr><th style="width:56px">序号</th><th style="width:260px">活动名称</th><th style="width:160px">活动类型</th><th style="width:280px">当前生效配置期</th><th style="width:100px">配置期</th><th style="width:180px">最后更新</th><th style="width:120px">操作</th></tr></thead>
         <tbody>
-          <tr><td class="mono">01</td><td><b>情绪定时追踪</b></td><td>定时情绪打卡</td><td class="mono">2026-12-11 10:20</td><td><span class="op">查看</span></td></tr>
+          <tr><td class="mono">01</td><td><b>情绪定时追踪</b></td><td>定时情绪打卡</td>
+            <td class="mono">2026-12-10 ~ 2026-12-20</td><td class="mono">4 期</td>
+            <td class="mono">2026-12-11 10:20</td><td><span class="op">查看</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -33,49 +35,68 @@
         </div>
 
         <div class="toolbar" style="margin:0 0 10px">
-          <div style="font-size:12.5px;font-weight:700"><span class="bdg">2</span>每天打卡时间段</div>
-          <div class="right"><div class="btn sm js-addslot">+ 新增时间段</div></div>
+          <div style="font-size:12.5px;font-weight:700"><span class="bdg">2</span>配置期（按生效日期分批）</div>
+          <div class="right"><div class="btn sm js-addperiod">+ 新增配置期</div></div>
         </div>
 
         <table class="wf mini">
           <thead><tr>
-            <th style="width:50px">序号</th>
-            <th style="width:160px">心情名称</th>
-            <th style="width:100px">开始</th>
-            <th style="width:100px">结束</th>
-            <th style="width:120px"><span class="bdg">3</span>打卡积分</th>
-            <th style="width:140px">心情选项</th>
-            <th style="width:190px"><span class="bdg">4</span>操作</th>
+            <th style="width:44px">序号</th>
+            <th style="width:300px"><span class="bdg">3</span>生效区间</th>
+            <th style="width:80px">时间段</th>
+            <th style="width:80px">心情数</th>
+            <th style="width:164px">最后更新</th>
+            <th style="width:198px"><span class="bdg">4</span>操作</th>
           </tr></thead>
-          <tbody id="slotBody">
-            <tr><td class="mono">01</td><td><b>苏醒时分</b></td><td class="mono">07:00</td><td class="mono">09:00</td><td class="mono">+3 积分</td><td class="mono">4 个心情</td>
-              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
-            <tr><td class="mono">02</td><td><b>日中小憩</b></td><td class="mono">12:00</td><td class="mono">13:00</td><td class="mono">+2 积分</td><td class="mono">4 个心情</td>
-              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
-            <tr><td class="mono">03</td><td><b>午后微光</b></td><td class="mono">15:00</td><td class="mono">16:00</td><td class="mono">+2 积分</td><td class="mono">4 个心情</td>
-              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
-            <tr><td class="mono">04</td><td><b>暮色降临</b></td><td class="mono">18:00</td><td class="mono">19:00</td><td class="mono">+3 积分</td><td class="mono">4 个心情</td>
-              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
-            <tr><td class="mono">05</td><td><b>夜阑心语</b></td><td class="mono">21:00</td><td class="mono">22:00</td><td class="mono">+5 积分</td><td class="mono">4 个心情</td>
-              <td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td></tr>
+          <tbody id="periodBody">
+            <tr>
+              <td class="mono">01</td>
+              <td class="mono"><b>2026-12-10</b> ~ <b>2026-12-20</b><span class="tag solid" style="margin-left:8px">进行中</span></td>
+              <td class="mono">5 个</td><td class="mono">20 个</td>
+              <td class="mono">2026-12-09 18:40</td>
+              <td><span class="op js-open"><b>配置</b></span><span class="op js-copy">复制</span><span class="op js-edit">改日期</span><span class="op danger js-del">删除</span></td>
+            </tr>
+            <tr>
+              <td class="mono">02</td>
+              <td class="mono"><b>2026-12-21</b> ~ <b>2026-12-25</b><span class="tag line" style="margin-left:8px">未开始</span></td>
+              <td class="mono">5 个</td><td class="mono">20 个</td>
+              <td class="mono">2026-12-11 10:20</td>
+              <td><span class="op js-open"><b>配置</b></span><span class="op js-copy">复制</span><span class="op js-edit">改日期</span><span class="op danger js-del">删除</span></td>
+            </tr>
+            <tr>
+              <td class="mono">03</td>
+              <td class="mono"><b>2026-12-26</b> ~ <b>2027-01-05</b><span class="tag line" style="margin-left:8px">未开始</span></td>
+              <td class="mono">3 个</td><td class="mono">12 个</td>
+              <td class="mono">2026-12-11 10:32</td>
+              <td><span class="op js-open"><b>配置</b></span><span class="op js-copy">复制</span><span class="op js-edit">改日期</span><span class="op danger js-del">删除</span></td>
+            </tr>
+            <tr style="opacity:.62">
+              <td class="mono">04</td>
+              <td class="mono"><b>2026-11-25</b> ~ <b>2026-12-09</b><span class="tag" style="margin-left:8px">已结束</span></td>
+              <td class="mono">5 个</td><td class="mono">20 个</td>
+              <td class="mono">2026-11-24 16:05</td>
+              <td><span class="op js-open">查看</span><span class="op js-copy">复制为新期</span></td>
+            </tr>
           </tbody>
         </table>
 
+        <div class="hintbar"><span class="bdg">5</span>一个配置期 = <b>一段生效日期 + 该期独立的一整套时间段与心情</b>，期内每天按这一套跑；两期之间可以留空档，但<b>日期区间不可重叠</b>。</div>
+
         <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
-          <span class="wtip slot-count">共 <b>5</b> 个时间段</span>
+          <span class="wtip period-count">共 <b>4</b> 个配置期 · 进行中 <b class="now">1</b> 个</span>
           <span style="margin-left:auto;display:flex;gap:10px">
             <div class="btn ghost">关闭</div>
-            <div class="btn pri">保存</div>
           </span>
         </div>
       </div>
     </div>
   </div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 11 页点「查看」→ 抽屉从右滑出，背后列表压暗；✕ / 关闭回 11。</li>
-    <li><b>2</b> 时间段 = App 09 页的 5 行，<b>顺序即显示顺序</b>；「+ 新增」→ 15 页，保存后追加末行。</li>
-    <li><b>3</b> 打卡积分每个时刻可不同；心情选项 0 个的时段，App 上按钮置灰点不动。</li>
-    <li><b>4</b> 行内：编辑（15 页）/ 删除（连带删该段心情）/ 添加心情（13 页）；<b>列表里出现即生效</b>，没有上下线状态。</li>
+    <li><b>1</b> 11 页点「查看」→ 抽屉从右滑出，背后列表压暗；本页是抽屉<b>第一级</b>：原来的「每天打卡时间段」已下移到 13 页，只属于<b>某一期</b>。</li>
+    <li><b>2</b> 「+ 新增配置期」→ 17 页表单：填生效起止日期，可选<b>复制上一期</b>的时间段与心情，避免每期重配。</li>
+    <li><b>3</b> 一个日期区间 = 一期。<b>到开始日自动「进行中」、过结束日自动「已结束」</b>，没有手动上下线开关；区间之间不可重叠，可留空档。</li>
+    <li><b>4</b> 行内：<b>配置</b>（→13 配该期每天时间段）/ <b>复制</b>（以该期为模板另开新期，日期重填）/ <b>改日期</b>（→17）/ <b>删除</b>（该期时间段与心情一并删，历史打卡记录不受影响）。</li>
+    <li><b>5</b> 已结束的期<b>只读</b>，只留「查看」「复制为新期」；时间段数 / 心情数是 13、14 页的汇总结果，本页不直接改。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -88,81 +109,82 @@
 @keyframes dslide { from { transform: translateX(100%); } to { transform: translateX(0); } }
 .mask { animation: fadein .32s ease both; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+#periodBody .op { margin-right: 8px; }
+#periodBody .op:last-child { margin-right: 0; }
 </style>
 <script>
+function renum() {
+  var rows = document.getElementById('periodBody').rows;
+  var live = 0;
+  for (var i = 0; i < rows.length; i++) {
+    rows[i].cells[0].textContent = ('0' + (i + 1)).slice(-2);
+    if (rows[i].cells[1].textContent.indexOf('进行中') >= 0) { live++; }
+  }
+  var c = document.querySelector('.period-count b');
+  if (c) { c.textContent = rows.length; }
+  var n = document.querySelector('.period-count .now');
+  if (n) { n.textContent = live; }
+}
 document.addEventListener('click', function (e) {
-  var t = e.target.closest && e.target.closest('.js-addslot, .js-del, .js-edit, .js-mood');
+  var t = e.target.closest && e.target.closest('.js-addperiod, .js-open, .js-copy, .js-edit, .js-del');
   if (!t) { return; }
   e.preventDefault(); e.stopPropagation();
-  var body = document.getElementById('slotBody');
   var row = t.closest('tr');
-  if (t.classList.contains('js-addslot')) {
-    location.href = 'point-act-slot-form.html?mode=add';
+  var from = row ? row.cells[1].textContent.replace(/\s+/g, ' ').trim() : '';
+  if (t.classList.contains('js-addperiod')) {
+    location.href = 'point-act-period-form.html?mode=add';
     return;
   }
-  if (t.classList.contains('js-del')) {
-    row.parentNode.removeChild(row);
-    renum();
+  if (t.classList.contains('js-open')) {
+    location.href = 'point-act-period.html?from=' + encodeURIComponent(from);
+    return;
+  }
+  if (t.classList.contains('js-copy')) {
+    location.href = 'point-act-period-form.html?mode=copy&from=' + encodeURIComponent(from);
     return;
   }
   if (t.classList.contains('js-edit')) {
-    location.href = 'point-act-slot-form.html?mode=edit' +
-      '&name=' + encodeURIComponent(row.children[1].textContent.trim()) +
-      '&start=' + encodeURIComponent(row.children[2].textContent.trim()) +
-      '&end=' + encodeURIComponent(row.children[3].textContent.trim()) +
-      '&p=' + encodeURIComponent(row.children[4].textContent.replace(/[^0-9]/g, ''));
+    location.href = 'point-act-period-form.html?mode=edit&from=' + encodeURIComponent(from);
     return;
   }
-  if (t.classList.contains('js-mood')) {
-    var nm = row.children[1] ? row.children[1].textContent.trim() : '';
-    var t1 = row.children[2] ? row.children[2].textContent.trim() : '';
-    var t2 = row.children[3] ? row.children[3].textContent.trim() : '';
-    location.href = 'point-act-mood.html?slot=' + encodeURIComponent(nm) + '&tm=' + encodeURIComponent(t1 + '–' + t2);
-  }
+  row.parentNode.removeChild(row);
+  renum();
 }, true);
-function renum() {
-  var rows = document.getElementById('slotBody').rows;
-  for (var i = 0; i < rows.length; i++) { rows[i].cells[0].textContent = ('0' + (i + 1)).slice(-2); }
-  var sc = document.querySelector('.slot-count b');
-  if (sc) { sc.textContent = rows.length; }
-}
 
-/* 从 15 页弹窗保存回来：新增→追加末行，编辑→原地更新 */
+/* 从 17 页表单保存回来：新期追加末行 / 改期原地更新 */
 (function () {
   var q = location.search;
-  if (!/[?&]saved=/.test(q)) { return; }
+  if (!/[?&]savedperiod=/.test(q)) { return; }
   function g(k) {
     var r = q.match(new RegExp('[?&]' + k + '=([^&]*)'));
     return r ? decodeURIComponent(r[1]) : '';
   }
-  var n = g('n'), s = g('s'), e = g('e'), old = g('old'), pt = g('p') || '1';
-  var body = document.getElementById('slotBody');
+  var s = g('s'), e = g('e'), old = g('from'), nw = g('slots') || '0';
+  var body = document.getElementById('periodBody');
   var rows = body.rows, target = null;
   if (old) {
     for (var i = 0; i < rows.length; i++) {
-      if (rows[i].children[1].textContent.trim() === old) { target = rows[i]; break; }
+      if (rows[i].cells[1].textContent.replace(/\s+/g, ' ').trim() === old) { target = rows[i]; break; }
     }
   }
   if (target) {
-    target.children[1].innerHTML = '<b>' + n + '</b>';
-    target.children[2].textContent = s;
-    target.children[3].textContent = e;
-    target.children[4].textContent = '+' + pt + ' 积分';
-  } else if (n) {
+    target.cells[1].innerHTML = '<b>' + s + '</b> ~ <b>' + e + '</b>' +
+      '<span class="tag line" style="margin-left:8px">未开始</span>';
+    target.cells[4].textContent = '2026-12-14 09:05';
+  } else if (s && e) {
     var tr = document.createElement('tr');
-    tr.innerHTML = '<td class="mono"></td><td><b>' + n + '</b></td>' +
-      '<td class="mono">' + s + '</td><td class="mono">' + e + '</td>' +
-      '<td class="mono">+' + pt + ' 积分</td><td class="mono">0 个心情</td>' +
-      '<td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span><span class="op js-mood"><b>添加心情</b></span></td>';
-    body.appendChild(tr);
+    tr.innerHTML = '<td class="mono"></td>' +
+      '<td class="mono"><b>' + s + '</b> ~ <b>' + e + '</b><span class="tag line" style="margin-left:8px">未开始</span></td>' +
+      '<td class="mono">' + nw + ' 个</td><td class="mono">0 个</td><td class="mono">2026-12-14 09:05</td>' +
+      '<td><span class="op js-open"><b>配置</b></span><span class="op js-copy">复制</span><span class="op js-edit">改日期</span><span class="op danger js-del">删除</span></td>';
+    rows[3].parentNode.insertBefore(tr, rows[3]);
   }
   renum();
   var tb = document.querySelector('.dbody .toolbar');
   if (tb) {
     tb.insertAdjacentHTML('beforebegin',
-      '<div class="hintbar" style="border-color:#a9c48f;background:#f5f9f0;margin-bottom:10px">已保存「' +
-      n + ' ' + s + '–' + e + ' · +' + pt + ' 积分」' + (target ? '，该行已更新' : '，已加到表格末行') +
-      '。</div>');
+      '<div class="hintbar" style="border-color:#a9c48f;background:#f5f9f0;margin-bottom:10px">已保存配置期「' +
+      s + ' ~ ' + e + '」' + (target ? '，该期日期已更新' : '，已插到未开始的期里（按开始日期排序）') + '。</div>');
   }
 })();
 </script>
