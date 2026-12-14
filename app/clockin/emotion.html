@@ -41,6 +41,10 @@
 .emodone { margin-left: auto; display: inline-block; padding: 4px 9px; border-radius: 11px;
   background: #EAF7F0; color: #2E8B62; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
 .emonum { margin-left: auto; font-size: 10.5px; color: #BECDC5; white-space: nowrap; }
+.emomiss { margin-left: auto; display: inline-block; padding: 4px 9px; border-radius: 11px;
+  background: #FBEAE5; color: #C96448; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.emorow.miss .emodot { background: #E7B9AD; box-shadow: 0 0 0 4px rgba(208,101,76,.10); }
+.emorow.miss:not(.on):not(.done) .emonm { color: #7F6259; font-weight: 700; }
 .emofoot { margin: auto 20px 0; padding: 14px 0 18px; text-align: center; font-size: 10px; line-height: 1.7; color: #9AAA9F; }
 
 .emoweek { margin: 12px 14px 0; background: rgba(255,255,255,.74); border: 1px solid rgba(46,139,98,.10);
@@ -96,10 +100,10 @@
   <div class="stage" style="flex-wrap:wrap">
     <div style="display:flex;gap:26px 22px;flex-wrap:wrap">
 
-      <!-- 状态一：日中小憩可打卡（可点，其余置灰） -->
+      <!-- 状态一：午后微光可打卡（可点）；日中小憩已过未记 → 已错过 -->
       <div>
         <div class="phone">
-          <div class="status">12:05<span class="r">●●● ⌁ ▮</span></div>
+          <div class="status">15:30<span class="r">●●● ⌁ ▮</span></div>
           <div class="navbar" style="border-bottom:0;background:transparent"><span class="back" data-back="clockin/clockin.html"><span class="bdg">1</span>‹</span>情绪定时追踪</div>
           <div class="emoscr" id="emoA">
             <div class="emohero">
@@ -119,15 +123,15 @@
                 <div class="emoinfo"><div class="emonm">苏醒时分</div><div class="emotm">07:00–09:00</div></div>
                 <span class="emodone">已记录 · 元气满满</span>
               </div>
-              <div class="emorow on">
+              <div class="emorow miss">
                 <i class="emodot"></i>
                 <div class="emoinfo"><div class="emonm">日中小憩</div><div class="emotm">12:00–13:00</div></div>
-                <span class="emobtn"><span class="bdg">5</span>打卡</span>
+                <span class="emomiss">已错过</span>
               </div>
-              <div class="emorow">
+              <div class="emorow on">
                 <i class="emodot"></i>
                 <div class="emoinfo"><div class="emonm">午后微光</div><div class="emotm">15:00–16:00</div></div>
-                <span class="emonum">未到时间</span>
+                <span class="emobtn"><span class="bdg">5</span>打卡</span>
               </div>
               <div class="emorow">
                 <i class="emodot"></i>
@@ -154,13 +158,13 @@
               </div>
             </div>
 
-            <div class="emofoot"><span class="bdg">6</span>每个时刻记 1 次 · 只有到点的那一档能点</div>
+            <div class="emofoot"><span class="bdg">6</span>每个时刻记 1 次 · 只有到点的那一档能点 · 过点没记算「已错过」</div>
 
             <!-- 心情弹窗 -->
             <div class="emomask" style="display:none"></div>
             <div class="emomood" style="display:none">
               <div class="emoclose">✕</div>
-              <div class="k"><span class="bdg">7</span>12:00–13:00 · 日中小憩</div>
+              <div class="k"><span class="bdg">7</span>15:00–16:00 · 午后微光</div>
               <div class="t">此刻，你的心情是？</div>
               <div class="moodgrid">
                 <div class="mood warm" data-name="元气满满" data-low="0">
@@ -188,7 +192,7 @@
               <div class="emotick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.6l5 5L20 6.4"/></svg></div>
               <h3><span class="bdg">9</span>打卡成功</h3>
               <div class="amt">+5 积分已到账</div>
-              <div class="sub">12:00–13:00 · 日中小憩 · <span class="okmood">有点emo</span></div>
+              <div class="sub">15:00–16:00 · 午后微光 · <span class="okmood">有点emo</span></div>
               <div class="emolow">
                 <div class="say">今天的情绪有点重，别自己扛着</div>
                 <div class="cbtn"><span class="bdg">10</span>走，立刻找咨询师 1v1 解析</div>
@@ -197,13 +201,13 @@
             </div>
           </div>
         </div>
-        <div class="wtip" style="width:375px;margin-top:8px;text-align:center">状态一 · 到点的「日中小憩」可点，其余时刻置灰</div>
+        <div class="wtip" style="width:375px;margin-top:8px;text-align:center">状态一 · 到点的「午后微光」可点，过点没记的显示「已错过」</div>
       </div>
 
       <!-- 状态二：心情选择弹窗 -->
       <div>
         <div class="phone">
-          <div class="status">12:05<span class="r">●●● ⌁ ▮</span></div>
+          <div class="status">15:30<span class="r">●●● ⌁ ▮</span></div>
           <div class="navbar" style="border-bottom:0;background:transparent"><span class="back" data-back="clockin/clockin.html">‹</span>情绪定时追踪</div>
           <div class="emoscr" id="emoB">
             <div class="emohero">
@@ -215,8 +219,8 @@
             <div class="emocard">
               <div class="emotop"><b>已连续记录 <i>3</i> 天</b></div>
               <div class="emorow done"><i class="emodot"></i><div class="emoinfo"><div class="emonm">苏醒时分</div><div class="emotm">07:00–09:00</div></div><span class="emodone">已记录 · 元气满满</span></div>
-              <div class="emorow on"><i class="emodot"></i><div class="emoinfo"><div class="emonm">日中小憩</div><div class="emotm">12:00–13:00</div></div><span class="emobtn">打卡</span></div>
-              <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">午后微光</div><div class="emotm">15:00–16:00</div></div><span class="emonum">未到时间</span></div>
+              <div class="emorow miss"><i class="emodot"></i><div class="emoinfo"><div class="emonm">日中小憩</div><div class="emotm">12:00–13:00</div></div><span class="emomiss">已错过</span></div>
+              <div class="emorow on"><i class="emodot"></i><div class="emoinfo"><div class="emonm">午后微光</div><div class="emotm">15:00–16:00</div></div><span class="emobtn">打卡</span></div>
               <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">暮色降临</div><div class="emotm">18:00–19:00</div></div><span class="emonum">未到时间</span></div>
               <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">夜阑心语</div><div class="emotm">21:00–22:00</div></div><span class="emonum">未到时间</span></div>
             </div>
@@ -232,12 +236,12 @@
                 <div class="ew-d"><i></i><span>日</span></div>
               </div>
             </div>
-            <div class="emofoot">每个时刻记 1 次 · 只有到点的那一档能点</div>
+            <div class="emofoot">每个时刻记 1 次 · 只有到点的那一档能点 · 过点没记算「已错过」</div>
 
             <div class="emomask"></div>
             <div class="emomood">
               <div class="emoclose">✕</div>
-              <div class="k">12:00–13:00 · 日中小憩</div>
+              <div class="k">15:00–16:00 · 午后微光</div>
               <div class="t">此刻，你的心情是？</div>
               <div class="moodgrid">
                 <div class="mood warm"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12.4"/><circle cx="11.6" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="20.4" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><path d="M10.6 18.4q5.4 6 10.8 0"/></svg><span>元气满满</span></div>
@@ -255,7 +259,7 @@
       <!-- 状态三：打卡成功（有点emo / 疲惫不堪 多一条咨询入口） -->
       <div>
         <div class="phone">
-          <div class="status">12:05<span class="r">●●● ⌁ ▮</span></div>
+          <div class="status">15:30<span class="r">●●● ⌁ ▮</span></div>
           <div class="navbar" style="border-bottom:0;background:transparent"><span class="back" data-back="clockin/clockin.html">‹</span>情绪定时追踪</div>
           <div class="emoscr" id="emoC">
             <div class="emohero">
@@ -267,8 +271,8 @@
             <div class="emocard">
               <div class="emotop"><b>已连续记录 <i>3</i> 天</b></div>
               <div class="emorow done"><i class="emodot"></i><div class="emoinfo"><div class="emonm">苏醒时分</div><div class="emotm">07:00–09:00</div></div><span class="emodone">已记录 · 元气满满</span></div>
-              <div class="emorow done"><i class="emodot"></i><div class="emoinfo"><div class="emonm">日中小憩</div><div class="emotm">12:00–13:00</div></div><span class="emodone">已记录 · 有点emo</span></div>
-              <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">午后微光</div><div class="emotm">15:00–16:00</div></div><span class="emonum">未到时间</span></div>
+              <div class="emorow miss"><i class="emodot"></i><div class="emoinfo"><div class="emonm">日中小憩</div><div class="emotm">12:00–13:00</div></div><span class="emomiss">已错过</span></div>
+              <div class="emorow done"><i class="emodot"></i><div class="emoinfo"><div class="emonm">午后微光</div><div class="emotm">15:00–16:00</div></div><span class="emodone">已记录 · 有点emo</span></div>
               <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">暮色降临</div><div class="emotm">18:00–19:00</div></div><span class="emonum">未到时间</span></div>
               <div class="emorow"><i class="emodot"></i><div class="emoinfo"><div class="emonm">夜阑心语</div><div class="emotm">21:00–22:00</div></div><span class="emonum">未到时间</span></div>
             </div>
@@ -284,14 +288,14 @@
                 <div class="ew-d"><i></i><span>日</span></div>
               </div>
             </div>
-            <div class="emofoot">每个时刻记 1 次 · 只有到点的那一档能点</div>
+            <div class="emofoot">每个时刻记 1 次 · 只有到点的那一档能点 · 过点没记算「已错过」</div>
 
             <div class="emomask"></div>
             <div class="emook">
               <div class="emotick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.6l5 5L20 6.4"/></svg></div>
               <h3>打卡成功</h3>
               <div class="amt"><span class="bdg">4</span>+5 积分已到账</div>
-              <div class="sub">12:00–13:00 · 日中小憩 · <span class="okmood">有点emo</span></div>
+              <div class="sub">15:00–16:00 · 午后微光 · <span class="okmood">有点emo</span></div>
               <div class="emolow">
                 <div class="say">今天的情绪有点重，别自己扛着</div>
                 <div class="cbtn">走，立刻找咨询师 1v1 解析</div>
@@ -312,8 +316,8 @@
         <li><b>2</b> 一天<b>几个时段不写死</b>（当前演示 5 档）：<b>苏醒时分 07:00–09:00</b>、<b>日中小憩 12:00–13:00</b>、<b>午后微光 15:00–16:00</b>、<b>暮色降临 18:00–19:00</b>、<b>夜阑心语 21:00–22:00</b>。<b>时段个数、名称、时间段都由后台「积分活动配置」下发</b>（可增可减，某几天还能单独配一套），<b>前端不写死</b>；运营改完 App 下次进入即生效。<b>一天一条都没有时不进这一页</b>（02 页入口已置灰「今日未开放，明天再来」），不做空页面。</li>
         <li><b>3</b> 「已连续记录 X 天」= 当天至少记录 1 个时刻记 1 天，断一天归零；只做展示，不影响积分。</li>
         <li><b>4</b> <b>积分按当天活动配置下发，每次可能不一样</b>（示例 +5，取后端返回值），<b>前端不写死</b>；<b>每个时刻的分值可以不同</b>（在 web「积分活动配置 → 该时段 → 打卡积分」里配）；<b>打卡前不预告分值</b>，成功后显示本次实际到账；<b>一天每个时段最多记 1 次</b>（一共几次看后台配了几个时段，演示 5 档）。</li>
-        <li><b>5</b> <b>只有到点的那一档可点</b>（按<b>服务器时间</b>判定），其余全部<b>置灰不可点</b>：未到点显示「未到时间」，已记录显示「已记录 · 心情」，时段过了没记显示「已错过」，<b>不补记</b>。</li>
-        <li><b>6</b> 底部提示与页面上各时刻状态一致，评审看这一屏即可确认「只有一个档能点」。</li>
+        <li><b>5</b> <b>只有到点的那一档可点</b>（按<b>服务器时间</b>判定），其余全部<b>置灰不可点</b>：未到点显示「未到时间」，已记录显示「已记录 · 心情」，时段过了没记显示「<b>已错过</b>」（红字标签，<b>不补记</b>）；三屏各自的列表里<b>四种状态都能看到</b>。</li>
+        <li><b>6</b> 底部提示与页面上各时刻状态一致，评审看这一屏即可确认「<b>只有一个档能点</b>」；<b>未到时间 / 打卡 / 已记录 / 已错过</b> 四种状态在左边第一屏里齐了。</li>
         <li><b>7</b> 点「打卡」弹<b>心情选择</b>，顶部标题是<b>固定文案「此刻，你的心情是？」</b>（前端写死，后台不配），上面一行显示<b>当前时刻与时间段</b>；✕ 或点遮罩关闭，不加积分。</li>
         <li><b>8</b> 心情<b>单选、必选</b>（当前 4 个）：<b>元气满满 / 心平气和 / 有点emo / 疲惫不堪</b>，<b>名称、图片与显示顺序都来自后台「积分活动配置 → 该时段 → 心情」</b>；<b>不选不能继续</b>，选完立即记录并弹结果，不再二次确认。</li>
         <li><b>9</b> 「打卡成功」弹窗：对勾 + 标题 + <b>本次到账积分</b> + 时刻与所选心情；关闭后<b>停留本页</b>，该档变「已记录」。</li>
