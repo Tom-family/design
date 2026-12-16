@@ -2,14 +2,11 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>心情配置 · 日中小憩 · 每日打卡</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">14 / 每日打卡 · 积分活动配置 · 心情</span><h1>某一期某个时间段「添加心情」→ 心情配置弹窗（增删改查 / 图片 / 是否弹 1v1）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">06 / 每日打卡 · 积分活动配置 · 心情</span><h1>某一期某个时间段「添加心情」→ 心情配置弹窗（增删改查 / 图片 / 排序）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
       <div class="nav sub">音频配置</div>
-      <div class="nav sub">打卡模板</div>
-      <div class="nav sub">打卡分享记录</div>
-      <div class="nav sub">打卡记录</div>
       <div class="nav sub on">积分活动配置</div>
       <div class="nav">关系维修站</div>
       <div class="nav sub">方向配置</div>
@@ -61,28 +58,23 @@
         <table class="wf mini">
           <thead><tr>
             <th style="width:46px">序号</th>
-            <th style="width:120px">标题</th>
-            <th style="width:90px">图片</th>
-            <th style="width:280px"><span class="bdg">3</span>打卡成功弹「找咨询师 1v1 解析」</th>
-            <th style="width:62px">排序</th>
-            <th style="width:100px">操作</th>
+            <th style="width:230px">标题</th>
+            <th style="width:120px">图片</th>
+            <th style="width:80px">排序</th>
+            <th style="width:140px">操作</th>
           </tr></thead>
           <tbody id="moodBody">
             <tr><td class="mono">01</td><td><b>元气满满</b></td>
               <td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>
-              <td><span class="tag">不弹</span></td>
               <td class="mono">1</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
             <tr><td class="mono">02</td><td><b>心平气和</b></td>
               <td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>
-              <td><span class="tag">不弹</span></td>
               <td class="mono">2</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
             <tr><td class="mono">03</td><td><b>有点emo</b></td>
               <td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>
-              <td><span class="tag dark">弹</span></td>
               <td class="mono">3</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
             <tr><td class="mono">04</td><td><b>疲惫不堪</b></td>
               <td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>
-              <td><span class="tag dark">弹</span></td>
               <td class="mono">4</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
           </tbody>
         </table>
@@ -95,9 +87,8 @@
   </div>
   </div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 13 页行内「添加心情」→ 本层，标题带期次、时段名与时间；这 4 个就是 App 09 页打卡后弹窗里的 4 张卡，<b>顺序即显示顺序</b>。</li>
-    <li><b>2</b> 「+ 添加心情 / 编辑」→ 15 页表单；<b>至少 2 个、最多 8 个</b>；行内删除二次确认，历史打卡记录不受影响。</li>
-    <li><b>3</b> 「弹 / 不弹」直接决定 App 成功弹窗底部有没有「走，立刻找咨询师 1v1 解析」，建议只给负面心情开。</li>
+    <li><b>1</b> 05 页行内「添加心情」→ 本层，标题带期次、时段名与时间；这组心情即 App 07 页心情弹窗的卡片，顺序即显示顺序。</li>
+    <li><b>2</b> 「+ 添加心情 / 编辑」→ 07 表单；至少 2 个、最多 8 个；行内删除二次确认，历史记录不受影响。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -114,7 +105,7 @@ function renum() {
   var rows = document.getElementById('moodBody').rows;
   for (var i = 0; i < rows.length; i++) {
     rows[i].cells[0].textContent = ('0' + (i + 1)).slice(-2);
-    rows[i].cells[4].textContent = i + 1;
+    rows[i].cells[3].textContent = i + 1;
   }
   var cnt = document.querySelector('.toolbar .wtip b');
   if (cnt) { cnt.textContent = rows.length; }
@@ -132,13 +123,12 @@ document.addEventListener('click', function (e) {
   row.parentNode.removeChild(row);
   renum();
 }, true);
-/* 从 15 页保存回来：演示「新增一个心情」真实落到列表最末位 */
+/* 从 07 页保存回来：演示「新增一个心情」真实落到列表最末位 */
 if (/[?&]added=1/.test(location.search)) {
   var tb = document.getElementById('moodBody');
   var tr = document.createElement('tr');
   tr.innerHTML = '<td class="mono"></td><td><b>新心情（演示）</b></td>' +
     '<td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>' +
-    '<td><span class="tag dark">弹</span></td>' +
     '<td class="mono"></td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td>';
   tb.appendChild(tr);
   renum();

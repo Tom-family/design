@@ -2,14 +2,11 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑波次 · 关系维修站</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">24 / 关系维修站 · 方案包配置</span><h1>关系维修站 · 新增 / 编辑波次（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">16 / 关系维修站 · 方案包配置</span><h1>关系维修站 · 新增 / 编辑波次（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
       <div class="nav sub">音频配置</div>
-      <div class="nav sub">打卡模板</div>
-      <div class="nav sub">打卡分享记录</div>
-      <div class="nav sub">打卡记录</div>
       <div class="nav sub">积分活动配置</div>
       <div class="nav">关系维修站</div>
       <div class="nav sub">方向配置</div>
@@ -38,7 +35,7 @@
         </div>
 
         <div class="blk">
-          <div class="blk-h" style="height:30px"><span class="bdg">2</span>主卡 · 12 页顶部大卡</div>
+          <div class="blk-h" style="height:30px"><span class="bdg">2</span>主卡 · 10 页顶部大卡</div>
           <div class="blk-b" style="padding:6px 12px 2px">
             <div class="frow" style="margin-bottom:5px">
               <span class="lbl req" style="font-size:12px">主卡小标签</span>
@@ -58,7 +55,7 @@
         </div>
 
         <div class="blk">
-          <div class="blk-h" style="height:30px"><span class="bdg">3</span>沟通话术 · 3 句（12 页 3 个 tab）</div>
+          <div class="blk-h" style="height:30px"><span class="bdg">3</span>沟通话术 · 3 句（10 页 3 个 tab）</div>
           <div class="blk-b" style="padding:6px 12px 2px">
             <div style="display:grid;grid-template-columns:96px 1fr;gap:5px 8px;padding-bottom:4px">
               <div class="inp" style="height:28px;font-size:12px;color:#5a6169">表达感受</div><div class="inp" style="height:28px;font-size:12px;color:#5a6169">刚才那件事，我其实有点难过。我不是想怪你，只是希望你能知道我的感受。</div>
@@ -69,7 +66,7 @@
         </div>
 
         <div class="blk" style="margin-bottom:8px">
-          <div class="blk-h" style="height:30px"><span class="bdg">4</span>行动建议 · 3 条（12 页「今天就能做的小事」）</div>
+          <div class="blk-h" style="height:30px"><span class="bdg">4</span>行动建议 · 3 条（10 页「今天就能做的小事」）</div>
           <div class="blk-b" style="padding:6px 12px 2px">
             <div style="display:grid;grid-template-columns:150px 1fr;gap:5px 8px;padding-bottom:4px">
               <div class="inp" style="height:28px;font-size:12px;color:#5a6169">写下最想说的一句话</div><div class="inp" style="height:28px;font-size:12px;color:#5a6169">如果不怕说错，你最想告诉对方的那句话是什么？</div>
@@ -79,7 +76,7 @@
           </div>
         </div>
 
-        <div class="hintbar" style="margin:0 0 6px"><span class="bdg">5</span>保存即生效：第 1 波用于<b>没选话题（直开结果页 / 都不太符合）时的兜底</b>；第 2 波起给 12 页<b>「换个问题」</b>轮换。选了话题时，第 1 波的主卡与话术改用该话题配置，后续波仍取这里。</div>
+        <div class="hintbar" style="margin:0 0 6px"><span class="bdg">5</span>保存即生效：第 1 波用于<b>没选话题（直开结果页 / 都不太符合）时的兜底</b>；第 2 波起给 10 页<b>「换个问题」</b>轮换。选了话题时，第 1 波的主卡与话术改用该话题配置，后续波仍取这里。</div>
       </div>
       <div class="mf" style="height:48px"><span class="wtip" style="margin-right:auto">新增波次追加到末位；第 1 波不可删除</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>保存</div></div>
     </div>
@@ -87,19 +84,19 @@
   <div class="statebar">
     <span><span class="bdg">7</span>校验失败：红字提示 + 首个错误聚焦</span>
     <span><span class="bdg">8</span>编辑无改动：「未修改无法提交」</span>
-    <span><span class="bdg">9</span>保存后回 23 列表 toast「已保存」</span>
+    <span><span class="bdg">9</span>保存后回 15 列表 toast「已保存」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 入口：23 工具条「<b>+ 新增一波</b>」与行内「<b>编辑</b>」；<b>一个弹窗承载新增 / 编辑</b>，标题随态变化（新增一波 / 编辑第 N 波），点遮罩不关闭。</li>
-    <li><b>2</b> 主卡：小标签 ≤10 字、标题 ≤18 字（可换行，最多 2 行）、说明 ≤40 字；分别对应 12 页主卡顶部小标、大字标题与下面一句话。</li>
+    <li><b>1</b> 入口：15 工具条「<b>+ 新增一波</b>」与行内「<b>编辑</b>」；<b>一个弹窗承载新增 / 编辑</b>，标题随态变化（新增一波 / 编辑第 N 波），点遮罩不关闭。</li>
+    <li><b>2</b> 主卡：小标签 ≤10 字、标题 ≤18 字（可换行，最多 2 行）、说明 ≤40 字；分别对应 10 页主卡顶部小标、大字标题与下面一句话。</li>
     <li><b>3</b> 沟通话术：固定 3 句，左列 tab 名可改（默认 表达感受 / 确认意思 / 说清边界），右列是话术内容。</li>
-    <li><b>4</b> 行动建议：固定 3 条（标题 + 说明），12 页按顺序展示在「今天就能做的小事」。</li>
+    <li><b>4</b> 行动建议：固定 3 条（标题 + 说明），10 页按顺序展示在「今天就能做的小事」。</li>
     <li><b>5</b> 波次用途：<b>第 1 波</b>是没选话题时的兜底方案；<b>第 2 波起</b>用于「换个问题」轮换，且不受选了话题影响。</li>
   </ol><ol start="6">
-    <li><b>6</b> 保存 → 校验通过后关闭弹窗、刷新 23 列表并 toast「已保存」；新增追加到末位，编辑原地更新。</li>
+    <li><b>6</b> 保存 → 校验通过后关闭弹窗、刷新 15 列表并 toast「已保存」；新增追加到末位，编辑原地更新。</li>
     <li><b>7</b> 校验逐条红字：小标签空 / 标题空 / 说明空 / 话术空 / 行动建议空 / 超字数。</li>
     <li><b>8</b> 编辑没改动时点保存提示「未修改无法提交」。</li>
-    <li><b>9</b> 保存成功后回到 23（带当前方向筛选）并 toast「已保存」。</li>
+    <li><b>9</b> 保存成功后回到 15（带当前方向筛选）并 toast「已保存」。</li>
     <li><b>10</b> 不在此配置：导师锦囊 / 关系心法 / 课程卡 / 更多帮助，这些来自话题配置或固定内容；换波只换本页的三块内容。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>

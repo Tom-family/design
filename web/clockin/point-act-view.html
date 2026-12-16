@@ -2,14 +2,11 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>积分活动配置 · 查看配置（抽屉） · 每日打卡</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">12 / 每日打卡 · 积分活动配置</span><h1>积分活动配置 · 查看「情绪定时追踪」（右侧抽屉 · 一级：配置期列表）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">04 / 每日打卡 · 积分活动配置</span><h1>积分活动配置 · 查看「情绪定时追踪」（右侧抽屉 · 一级：配置期列表）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
       <div class="nav sub">音频配置</div>
-      <div class="nav sub">打卡模板</div>
-      <div class="nav sub">打卡分享记录</div>
-      <div class="nav sub">打卡记录</div>
       <div class="nav sub on">积分活动配置</div>
       <div class="nav">关系维修站</div>
       <div class="nav sub">方向配置</div>
@@ -86,6 +83,8 @@
 
         <div class="hintbar"><span class="bdg">5</span>一个配置期 = <b>一段生效日期 + 该期独立的一整套时间段与心情</b>，期内每天按这一套跑；两期之间可以留空档，但<b>日期区间不可重叠</b>。</div>
 
+        <div class="pager"><span id="periodTotal">共 4 条</span><span class="sel" style="height:26px;width:92px">10 条/页</span><span class="pg">‹</span><span class="pg on">1</span><span class="pg">›</span></div>
+
         <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
           <span class="wtip period-count">共 <b>4</b> 个配置期 · 进行中 <b class="now">1</b> 个</span>
           <span style="margin-left:auto;display:flex;gap:10px">
@@ -96,12 +95,13 @@
     </div>
   </div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 11 页点「查看」→ 抽屉从右滑出，背后列表压暗；本页是抽屉<b>第一级</b>：原来的「每天打卡时间段」已下移到 13 页，只属于<b>某一期</b>。</li>
-    <li><b>2</b> 「+ 新增配置期」→ 17 页表单：填生效起止日期，可选<b>复制上一期</b>的时间段与心情，避免每期重配。</li>
-    <li><b>3</b> 一个日期区间 = 一期。<b>到开始日自动「进行中」、过结束日自动「已结束」</b>，配置期本身没有上下线开关（<b>活动级</b>上下架在 11 页，只管 App 入口开不开）；区间之间不可重叠，可留空档。</li>
-    <li><b>4</b> 行内：<b>配置</b>（→13 配该期每天时间段）/ <b>复制</b>（以该期为模板另开新期，日期重填）/ <b>改日期</b>（→17）/ <b>删除</b>（该期时间段与心情一并删，历史打卡记录不受影响）。</li>
-    <li><b>5</b> 已结束的期<b>只读</b>，只留「查看」「复制为新期」；时间段数 / 心情数是 13、14 页的汇总结果，本页不直接改。</li>
-    <li><b>6</b> 期中<b>某几天</b>要不一样（如 12-15~12-16 加减一个时间段）：13 页点「＋ 加例外日期」→ 18 页填起止，<b>期不会拆成多行</b>，只在生效区间下面多一句「含 1 段例外」。</li>
+    <li><b>1</b> 03 页点「查看」→ 抽屉从右滑出、背后列表压暗；本页是抽屉第一级，只列配置期（每天时间段在 05 页）。</li>
+    <li><b>2</b> 「+ 新增配置期」→ 09 页：填起止日期，可复制某期的时段与心情。</li>
+    <li><b>3</b> 一个日期区间 = 一期；到开始日自动「进行中」、过结束日自动「已结束」，配置期本身没有上下线开关（活动级上下架在 03 页）；区间不可重叠，可留空档。</li>
+    <li><b>4</b> 行内：配置（→05）/ 复制（另开新期，日期重填）/ 改日期（→09）/ 删除（该期时段与心情一并删，历史记录不受影响）。</li>
+    <li><b>5</b> 已结束的期只读，只留「查看」「复制为新期」；时间段数 / 心情数由 05、06 页汇总，本页不直接改。</li>
+    <li><b>6</b> 期中某几天要不一样：05 页「＋ 加例外日期」→ 10 页，期不拆行，只在生效区间下多一句「含 N 段例外」。</li>
+    <li><b>7</b> 分页默认 10 条/页，可选 10 / 20 / 50 / 100。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -129,6 +129,8 @@ function renum() {
   if (c) { c.textContent = rows.length; }
   var n = document.querySelector('.period-count .now');
   if (n) { n.textContent = live; }
+  var pt = document.getElementById('periodTotal');
+  if (pt) { pt.textContent = '共 ' + rows.length + ' 条'; }
 }
 document.addEventListener('click', function (e) {
   var t = e.target.closest && e.target.closest('.js-addperiod, .js-open, .js-copy, .js-edit, .js-del');
@@ -156,7 +158,7 @@ document.addEventListener('click', function (e) {
   renum();
 }, true);
 
-/* 从 17 页表单保存回来：新期追加末行 / 改期原地更新 */
+/* 从 09 页表单保存回来：新期追加末行 / 改期原地更新 */
 (function () {
   var q = location.search;
   if (!/[?&]savedperiod=/.test(q)) { return; }

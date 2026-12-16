@@ -66,7 +66,7 @@
     toastTimer = setTimeout(function () { d.className = ''; }, 1900);
   }
 
-  /* ---------- 10 · 01/02 选择方向 ---------- */
+  /* ---------- 09 · 01/02 选择方向 ---------- */
   function initStep1() {
     var st = loadState();
     var chosen = qs('rel') || st.rel || '';
@@ -141,7 +141,7 @@
     }
   }
 
-  /* ---------- 11 · 02/02 选择话题 ---------- */
+  /* ---------- 10 · 02/02 选择话题 ---------- */
   /* 从后台话题池随机取 6 个；少于 6 个取全部；已选话题保留在结果里 */
   function sampleTopics(d, keep) {
     var pool = (d.topics || []).slice();
@@ -273,7 +273,7 @@
     }
   }
 
-  /* ---------- 12 · 定制方案（结果页） ---------- */
+  /* ---------- 11 · 定制方案（结果页） ---------- */
   function thumbSvg(tone) {
     if (tone === 'violet') {
       return '<svg viewBox="0 0 160 96" preserveAspectRatio="xMidYMid slice">' +
@@ -299,7 +299,7 @@
     var d = findDir(qs('rel') || st.rel || 'social');
     var plan = d.plan;
 
-    /* 11 页选中的话题：主卡 + 沟通话术取该话题的后台配置；未选（直开 / 都不太符合）回退方向配置 */
+    /* 09 页选中的话题：主卡 + 沟通话术取该话题的后台配置；未选（直开 / 都不太符合）回退方向配置 */
     var topic = st.rel === d.id
       ? findTopic(d, (st.picked && st.picked[0]) || st.main || '')
       : null;
@@ -310,7 +310,7 @@
     $('#rScriptSub').textContent = plan.scriptSub || '先挑一句最接近此刻心情的话';
     $('#rLadderSub').textContent = plan.ladderSub || '换一个角度，看看心里的结';
 
-    /* 前三个区块（主卡 / 沟通话术 / 行动建议）：第一波随 11 页所选话题（未选回退方向第一波）+ 后台可配的更多波，供「换个问题」刷新 */
+    /* 前三个区块（主卡 / 沟通话术 / 行动建议）：第一波随 09 页所选话题（未选回退方向第一波）+ 后台可配的更多波，供「换个问题」刷新 */
     var first = topic && topic.scripts && topic.scripts.length
       ? { tag: topic.tag, hero: topic.hero, sub: topic.sub, scripts: topic.scripts, hint: plan.hint, acts: plan.acts }
       : { tag: plan.tag, hero: plan.hero, sub: plan.sub, scripts: plan.scripts, hint: plan.hint, acts: plan.acts };
@@ -465,7 +465,7 @@
       }, 420);
     });
 
-    /* 换个方向 → 回 10 选择方向（保留当前方向；与 11 页「换个方向」同一跳转） */
+    /* 换个方向 → 回 08 选择方向（保留当前方向；与 09 页「换个方向」同一跳转） */
     var backBtn = $('#rBack');
     if (backBtn) {
       backBtn.addEventListener('click', function () {

@@ -2,14 +2,11 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>积分活动配置 · 某一期的每天时间段（抽屉二级） · 每日打卡</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">13 / 每日打卡 · 积分活动配置 · 期内时间段</span><h1>某一期的「每天打卡时间段」（抽屉二级，从 12 页某期点「配置」进入）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">05 / 每日打卡 · 积分活动配置 · 期内时间段</span><h1>某一期的「每天打卡时间段」（抽屉二级，从 04 页某期点「配置」进入）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
       <div class="nav sub">音频配置</div>
-      <div class="nav sub">打卡模板</div>
-      <div class="nav sub">打卡分享记录</div>
-      <div class="nav sub">打卡记录</div>
       <div class="nav sub on">积分活动配置</div>
       <div class="nav">关系维修站</div>
       <div class="nav sub">方向配置</div>
@@ -109,12 +106,12 @@
     </div>
   </div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 12 页某期点「配置」→ 本页：抽屉<b>第二级</b>，只配<b>这一期</b>的每天时间段；左上「‹ 配置期列表」回 12，✕ / 关闭也回 12。</li>
-    <li><b>2</b> 时间段 = App 09 页的 5 行，<b>顺序即显示顺序</b>；「+ 新增」→ 16 页表单，保存后追加本期末行。</li>
-    <li><b>3</b> 打卡积分每个时刻可不同；心情选项 0 个的时段，App 上按钮置灰点不动。</li>
-    <li><b>4</b> 行内：编辑（16 页）/ 删除（连带删该段心情）/ 添加心情（14 页）。改的都是<b>本期</b>的数据，刷新到下一期就换另一套。</li>
-    <li><b>5</b> 顶部日期标签：默认「整期」那套（12-10~12-20 天天生效）；其中<b>某几天</b>要不一样（一天、两天都行），点「<b>＋ 加例外日期</b>」→ 18 页填起止 → 回本页多一个日期标签，切过去配的只影响这几天。<b>例外可随时「恢复为跟随整期」删掉，本期不会碎成多行。</b></li>
-    <li><b>6</b> 已结束的期进入本页为<b>只读</b>：右上按钮与行内操作置灰，仅供回看历史配置。</li>
+    <li><b>1</b> 04 页某期点「配置」→ 本页（抽屉第二级），只配这一期的每天时间段；左上「‹ 配置期列表」或 ✕ 回 04。</li>
+    <li><b>2</b> 时间段 = App 07 页每一行，顺序即显示顺序；「+ 新增时间段」→ 08 表单，保存后追加末行。</li>
+    <li><b>3</b> 打卡积分每个时刻可不同；心情选项 0 个的时段，App 按钮置灰点不动。</li>
+    <li><b>4</b> 行内：编辑（08）/ 删除（连带删该段心情）/ 添加心情（06）；改的都是本期数据。</li>
+    <li><b>5</b> 顶部日期标签默认「整期」；某几天要不一样点「＋ 加例外日期」→ 10 页，回本页多一个日期标签，切过去配的只影响这几天；例外可「恢复为跟随整期」删掉，期不拆行。</li>
+    <li><b>6</b> 已结束的期只读：右上按钮与行内操作置灰，仅供回看历史配置。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -222,7 +219,7 @@ document.addEventListener('click', function (e) {
   }
 }, true);
 
-/* 从 16 页弹窗保存回来：新增→追加末行，编辑→原地更新（按 ?d= 写回对应那一天） */
+/* 从 08 页弹窗保存回来：新增→追加末行，编辑→原地更新（按 ?d= 写回对应那一天） */
 (function () {
   var q = location.search;
   function g(k) {
