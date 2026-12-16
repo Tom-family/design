@@ -1,4 +1,4 @@
-/* 心通通后台管理系统 · 线框图 · 共享跳转脚本（每日打卡模块） */
+/* 心通通后台管理系统 · 线框图 · 共享跳转脚本（每日打卡 / 关系维修站模块） */
 (function () {
   var tag = document.currentScript || (function () {
     var a = document.getElementsByTagName('script');
@@ -20,6 +20,10 @@
     '分享配置': 'clockin/share.html',
     '补发': 'clockin/record-send.html',
     '补发积分': 'clockin/record-send.html',
+    '关系维修站': 'repair/dir.html',
+    '方向配置': 'repair/dir.html',
+    '话题配置': 'repair/topic.html',
+    '方案包配置': 'repair/plan.html',
     '返回索引': 'index.html'
   };
 
