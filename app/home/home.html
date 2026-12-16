@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>首页 · 关系维修站入口</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">13 / App · 首页</span><h1>首页 · 关系维修站入口</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div class="phone">
+      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+      <div class="screen flow" style="padding-bottom:74px">
+
+        <div class="hph">
+          <span>首页其它内容 · 占位</span>
+          <span class="wtip">仅占位，不在本次绘制范围</span>
+          <b class="bdg">4</b>
+        </div>
+
+        <div class="hsec"><b class="bdg">1</b>为你准备的入口</div>
+        <a class="hentry" href="../repair/step1.html">
+          <span class="hic">修</span>
+          <span class="htx">
+            <span class="n">关系维修站</span>
+            <span class="sub">为此刻的你定制 · 选方向 / 选话题 / 看方案</span>
+          </span>
+          <span class="har">›</span>
+        </a>
+
+        <div class="pointline" style="text-align:left;margin-top:14px">
+          <span class="bdg">2</span>关系维修站入口已从「我的」移到本页；我的页只保留「每日打卡」，不再放关系维修站入口。
+        </div>
+
+        <div class="pointline" style="text-align:left;margin-top:10px">
+          <span class="bdg">3</span>新用户首访不经过本页：由 App 强制拉起 10 选择方向（<span class="mono">?first=1</span>），12 页点「完成定制，进入首页」后回到本页；之后都从本卡进入（编辑模式）。
+        </div>
+
+        <div class="pointline" style="text-align:left;margin-top:10px">
+          <span class="bdg">5</span>底部 tab：「首页 / 我的」可互相切换；课程 / 咨询 / 消息点开为提示。
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="t on"><span class="ic"></span>首页</div>
+        <div class="t"><span class="ic"></span>课程</div>
+        <div class="t"><span class="ic"></span>咨询</div>
+        <div class="t"><span class="ic"></span>消息</div>
+        <div class="t"><span class="ic"></span>我的</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> <b>关系维修站入口</b>：整卡进 <b>10 选择方向</b>（<span class="mono">../repair/step1.html</span>，编辑模式，回显上次方向）；10 页右上 ✕ 回本页。</li>
+        <li><b>2</b> 入口只放首页；<b>我的页不再放关系维修站入口</b>（我的只保留每日打卡）。</li>
+        <li><b>3</b> 新用户首访不经过本页：App 强制拉起 <span class="mono">step1.html?first=1</span>，12 页完成后写 <span class="mono">done=true</span> 回本页。</li>
+        <li><b>4</b> 首页其它模块仅占位，不在本次范围；打卡入口仍在「我的」。</li>
+        <li><b>5</b> 底部 tab 仅「首页 / 我的」可用（可互相切换），课程 / 咨询 / 消息点开为提示。</li>
+      </ol>
+      <div class="block">
+        <h3>跳转口径</h3>
+        <div class="wtip">
+          「关系维修站」卡 = <span class="mono">../repair/step1.html</span>（10 选择方向）；10 页 ✕ 回本页；12 页「完成定制，进入首页」也回本页。<br>
+          底部 tab「我的」→ <span class="mono">../mine/mine.html</span>（01 我的，仅「每日打卡」入口）。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 首页（关系维修站入口）</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>
+.hentry { display: flex; align-items: center; gap: 12px; margin: 0 16px; padding: 14px; background: #fff;
+  border: 1px solid #2b2f36; border-radius: 12px; color: inherit; text-decoration: none; cursor: pointer; }
+.hentry:hover { box-shadow: 0 4px 12px rgba(28,32,38,.08); }
+.hentry .hic { width: 34px; height: 34px; border: 1px solid #cfd4da; border-radius: 9px; background: #f7f8fa;
+  display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4a5158; flex: none; }
+.hentry .htx { flex: 1; min-width: 0; }
+.hentry .n { display: flex; align-items: center; font-size: 14px; font-weight: 700; color: #2b2f36; }
+.hentry .sub { display: block; margin-top: 4px; font-size: 10.5px; color: #9aa1a9; }
+.hentry .har { margin-left: auto; color: #b3b9c0; font-size: 16px; flex: none; }
+.hph { margin: 14px 16px 0; height: 168px; border: 1px dashed #c3c9d0; border-radius: 10px; background: #fafbfc;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: 12px; color: #9aa1a9; position: relative; }
+.hph .wtip { font-size: 10.5px; }
+.hsec { margin: 18px 16px 10px; font-size: 14px; font-weight: 700; color: #2b2f36; display: flex; align-items: center; }
+.pointline .bdg { margin-right: 4px; }
+</style>
+<script>window.WF_PAGE = {};</script>
+<script src="../wf.js"></script>
+</body></html>

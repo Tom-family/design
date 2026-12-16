@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>10 关系维修站 · 选择方向</title>
+<link rel="stylesheet" href="../wf.css">
+<link rel="stylesheet" href="repair.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">10 / App · 关系维修站</span><h1>关系维修站 · 01/02 选择方向</h1><span class="size">画布 375 × 812 · 彩绘高保真</span></div>
+  <div class="stage">
+    <div class="phone rphone" data-page="step1">
+      <div class="rscreen">
+        <div class="rtop">
+          <span class="rlogo" data-ic="heart"></span>
+          <h1>定制你的关系维修站<b class="bdg">1</b></h1>
+          <span class="rside"><button type="button" class="rclose" id="rClose" data-ic="close" aria-label="关闭"></button></span>
+        </div>
+
+        <div class="rprog"><i class="on"></i><i></i></div>
+        <div class="rmeta">
+          <span>01 / 02 · 选择方向<b class="bdg">2</b></span>
+          <span>为此刻的你定制</span>
+        </div>
+
+        <div class="rart" id="rArt"></div>
+
+        <div class="rdirs" id="rDirs"></div>
+
+        <div class="rnote">不用一次说清楚，之后也可以随时更换。<b class="bdg">5</b></div>
+
+        <div class="rfoot">
+          <button type="button" class="rbtn off" id="rNext" aria-disabled="true">下一步<span class="ar" data-ic="arrow"></span><b class="bdg">4</b></button>
+        </div>
+        <div class="rhomebar"><i></i></div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> <b>顶栏</b>：心形 + 标题；右上 ✕ 回首页（<span class="mono">../home/home.html</span>）；首访强推（<span class="mono">?first=1</span>）隐藏 ✕。</li>
+        <li><b>2</b> <b>进度与步骤</b>：两段进度（本页点亮第 1 段）；步骤行右侧「为此刻的你定制」。</li>
+        <li><b>3</b> <b>方向列表（单选）</b>：数量与内容后台配置（演示 7 个：6 个两列 +「成长与方向」通栏）；点选 / 再点取消，<b>默认不选</b>（主按钮置灰）。</li>
+        <li><b>4</b> <b>下一步</b>：未选置灰；选中 → <span class="mono">step2.html?rel=方向id</span>。</li>
+        <li><b>5</b> <b>底部说明</b>：不用一次说清楚，之后也可以随时更换。</li>
+      </ol>
+      <div class="block">
+        <h3>数据与状态</h3>
+        <div class="wtip">
+          方向数量由后台配置（演示 7 个），各配话题池（演示 9 个，11 页每次随机取 6 个，每个话题带专属配置：3 句沟通话术 + 2 个锦囊视频 + 关系心法 + 课程卡）+ 1 套方案包（含 2 波：主卡 / 话术 / 行动，供 12「换个问题」刷新），数据在 <span class="mono">repair-data.js</span>；状态存 <span class="mono">localStorage.xtt_repair</span>，回本页自动回显；主色 <span class="mono">#8b78b6</span>。<br><br>
+          <b>首访强推（<span class="mono">?first=1</span>）</b>：仅未完成定制的新用户拉起；隐藏 ✕、拦截系统返回；链内透传 <span class="mono">first=1</span>；12 点完成写 <span class="mono">done=true</span> 后解除。编辑模式（从首页进入）不传 first，可 ✕ 回首页。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 关系维修站（彩绘高保真）</span><span>按参考稿 1:1 还原 · 画布 375 × 812</span></div>
+</div>
+<script>window.RP_PAGE = 'step1';</script>
+<script src="repair-data.js"></script>
+<script src="repair.js"></script>
+</body></html>

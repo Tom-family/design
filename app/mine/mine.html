@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>我的 · 每日打卡入口 · 每日打卡</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>我的 · 功能入口 · 每日打卡</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
 <div class="page">
-  <div class="pghead"><span class="idx">01 / App · 每日打卡</span><h1>我的 · 每日打卡</h1><span class="size">画布 375 × 812</span></div>
+  <div class="pghead"><span class="idx">01 / App · 我的</span><h1>我的 · 功能入口</h1><span class="size">画布 375 × 812</span></div>
   <div class="stage">
     <div class="phone">
       <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
@@ -33,12 +33,12 @@
         </div>
 
         <div class="pointline" style="text-align:left;margin-top:14px">
-          <span class="bdg">2</span>打卡入口：我的 → 每日打卡 → 打卡页（当月日历 / 今日内容 / 本月复听）。
-          首页不承载打卡；打卡页也可从其他入口直接打开。
+          <span class="bdg">3</span>功能入口：我的 → 每日打卡 → 打卡页（当月日历 / 今日内容 / 本月复听）。
+          本页不放关系维修站入口（已移至 13 首页）；首页不承载打卡；打卡页也可从其他入口直接打开。
         </div>
 
         <div class="pointline" style="text-align:left;margin-top:10px">
-          <span class="bdg">3</span>副文案两句：<b>本月已打卡 X 天</b> + <b>今天打没打卡</b>；已打卡时第二句为「<b>今天已打卡</b>」，不显示积分。
+          <span class="bdg">4</span>副文案两句：<b>本月已打卡 X 天</b> + <b>今天打没打卡</b>；已打卡时第二句为「<b>今天已打卡</b>」，不显示积分。
         </div>
 
       </div>
@@ -55,20 +55,22 @@
       <h2>标注</h2>
       <ol>
         <li><b>1</b> <b>每日打卡</b>：整行进<b>打卡页</b>。副文案两句：本月已打卡天数 + 今天打没打。</li>
-        <li><b>2</b> 打卡入口：我的 → 每日打卡 → 打卡页；首页不承载打卡，打卡页也可从其他入口直接打开。线内返回一律回打卡页或本页。</li>
-        <li><b>3</b> 文案：<span class="mono">本月已打卡%d天</span> · <span class="mono">今天还没打卡</span> · <span class="mono">今天已打卡</span>；天数取打卡记录，不出现积分。</li>
-        <li><b>4</b> 底部 tab 仅「我的」可用，其余点开为提示。</li>
+        <li><b>2</b> <b>仅保留「每日打卡」入口</b>：关系维修站入口已移至<b>首页</b>（见 13 首页），本页不再放。</li>
+        <li><b>3</b> 入口口径：我的 → 每日打卡 → 打卡页；关系维修站：首页 → 10 选择方向 → 11 选择话题 → 12 定制方案。首页不承载打卡，打卡页也可从其他入口直接打开。</li>
+        <li><b>4</b> 文案：<span class="mono">本月已打卡%d天</span> · <span class="mono">今天还没打卡</span> · <span class="mono">今天已打卡</span>；天数取打卡记录，不出现积分。</li>
+        <li><b>5</b> 底部 tab「首页 / 我的」可用（可互相切换），课程 / 咨询 / 消息点开为提示。</li>
       </ol>
       <div class="block">
         <h3>跳转口径</h3>
         <div class="wtip">
           「每日打卡」行 = 原生链接 <span class="mono">../clockin/clockin.html</span>（打卡页）；
-          打卡页左上角 ‹ 回到本页。
+          打卡页左上角 ‹ 回到本页。<br>
+          底部 tab「首页」= <span class="mono">../home/home.html</span>（13 首页，关系维修站入口在首页）。本页不放关系维修站入口。
         </div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>心通通用户端 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+  <div class="foot"><span>心通通用户端 · 我的（每日打卡入口）</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
 <style>.mrow { display: flex; align-items: center; gap: 11px; padding: 13px 14px;
   border-bottom: 1px solid #f0f2f4; cursor: pointer; color: inherit; text-decoration: none; }
