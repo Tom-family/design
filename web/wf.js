@@ -13,6 +13,7 @@
     '音频配置': 'clockin/audio.html',
     '积分活动配置': 'clockin/point-act.html',
     '新增打卡内容': 'clockin/audio-form.html',
+    '分享配置': 'clockin/share-config-form.html',
     '关系维修站': 'repair/dir.html',
     '方向配置': 'repair/dir.html',
     '话题配置': 'repair/topic.html',

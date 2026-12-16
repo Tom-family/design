@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>分享配置 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">17 / 每日打卡 · 分享配置</span><h1>每日打卡 · 分享配置（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame"><div class="shell" style="position:relative">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+      <div class="nav">每日打卡</div>
+      <div class="nav sub on">音频配置</div>
+      <div class="nav sub">积分活动配置</div>
+      <div class="nav">关系维修站</div>
+      <div class="nav sub">方向配置</div>
+      <div class="nav sub">话题配置</div>
+      <div class="nav sub">方案包配置</div>
+    </div>
+    <div class="main" style="margin-left:220px;opacity:.45">
+      <div class="crumb">每日打卡 / 音频配置</div>
+      <div class="toolbar">
+        <div class="btn pri">+ 新增打卡内容</div>
+        <div class="btn ghost">分享配置</div>
+      </div>
+      <table class="wf">
+        <thead><tr><th style="width:112px">打卡日期</th><th style="width:226px">内容标题</th><th style="width:92px">打卡积分</th><th style="width:280px">日签金句</th><th style="width:104px">状态</th></tr></thead>
+        <tbody><tr><td class="mono">2026-12-08</td><td>正念呼吸 · 把注意力放回身体</td><td>+1</td><td>把注意力放回身体，就是回到自己身边。</td><td>生效中</td></tr>
+        <tr><td class="mono">2026-12-09</td><td>睡前放松 · 渐进式肌肉</td><td>+1</td><td>手先松开，睡意才进得来。</td><td>未生效</td></tr>
+        <tr><td class="mono">2026-12-10</td><td>感恩三件小事</td><td>+1</td><td>三件小事写下来，今天就不算白过。</td><td>未生效</td></tr></tbody>
+      </table>
+    </div>
+    <div class="mask"></div>
+    <div class="modal" style="width:720px;top:90px">
+      <div class="mh"><span class="bdg">1</span>分享配置<span class="x">✕</span></div>
+      <div class="mb">
+        <div class="colrow" style="margin-bottom:16px">
+          <span class="lbl req">宣传图</span>
+          <div class="filebar">
+            <span style="flex:1"><span class="bdg">2</span>share_poster_1212.png</span>
+            <span class="op">预览</span><span class="op">修改</span><span class="op danger">删除</span>
+          </div>
+          <span class="wtip">PNG / JPG，建议 1:1，≤2MB；用于「分享至 → 微信好友 / 群」转发的卡片图</span>
+        </div>
+        <div class="frow" style="margin-bottom:16px">
+          <span class="lbl req" style="width:110px;white-space:nowrap">分享好友签到积分</span>
+          <div class="inp mono" style="flex:none;width:120px;color:#3d444c"><span class="bdg">3</span>10</div>
+          <span class="unit">积分</span>
+          <span class="wtip">好友通过你的分享卡片 / 小程序码进入小程序并完成首次签到后，分享者到账的分值</span>
+        </div>
+        <div class="frow" style="margin-bottom:6px;align-items:flex-start">
+          <span class="lbl" style="padding-top:6px"></span>
+          <div class="hintbar" style="margin:0;flex:1"><span class="bdg">4</span>默认 10，整数 0~1000；填 <b>0</b> 表示不奖励。全局只有这一份，保存即生效，App 不用发版。</div>
+        </div>
+      </div>
+      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">5</span>确定</div></div>
+    </div>
+  </div>
+  <div class="statebar">
+    <span><span class="bdg">6</span>未保存：点 ✕ / 取消 / 遮罩不关闭，不落库</span>
+    <span><span class="bdg">7</span>校验失败：红字 + 首个错误聚焦</span>
+  </div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 入口：01 工具条「分享配置」→ 本弹窗；全局一份，查看 / 修改共用。</li>
+    <li><b>2</b> 宣传图必填（png / jpg / jpeg，建议 1:1，≤2MB）；App「分享至 → 微信好友 / 群」的转发卡片用这张图。</li>
+    <li><b>3</b> 分享好友签到积分必填，默认 10，整数 0~1000；好友通过分享卡片 / 小程序码进入并完成首次签到后，分享者到账该分值；每人仅一次，0 = 不奖励。</li>
+  </ol><ol>
+    <li><b>4</b> 保存即生效，App 下次进入按新配置展示，不用发版；分享者自己分享不加积分、不重出日签。</li>
+    <li><b>5</b> 点确定：校验通过后关弹窗回 01 并 toast「分享配置已保存」。</li>
+    <li><b>6</b> 点 ✕ / 取消不落库；点遮罩不关闭。</li>
+    <li><b>7</b> 校验：宣传图格式 / 大小不符、积分非整数或超出 0~1000，逐条红字拦截。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }</style>
+<script>window.WF_PAGE = { '✕': 'clockin/audio.html', '取消': 'clockin/audio.html', '确定': 'clockin/audio.html' };</script>
+<script src="../wf.js"></script>
+</body></html>
