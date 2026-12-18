@@ -86,6 +86,11 @@
   color: #7d6aa9; opacity: 1; }
 .rfnote { margin-top: 8px; font-size: 11.5px; color: #9a91ad; letter-spacing: .2px; }
 .rfoot { flex: none; margin-top: auto; padding: 8px 24px 0; text-align: center; }
+.rskip-wrap { margin-top: 7px; }
+.rphone .rskip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 10px;
+  font-size: 12px; color: #8f86a5; letter-spacing: .2px; }
+.rphone .rskip:active { background: #f1ecf9; color: #6b5d8c; }
+.rphone .rskip .bdg { width: 13px; height: 13px; margin-left: 3px; vertical-align: 0; font-size: 8.5px; }
 .rhomebar { flex: none; height: 24px; display: flex; align-items: center; justify-content: center; }
 .rhomebar i { width: 116px; height: 4px; border-radius: 2px; background: #2f2a3a; opacity: .85; }
 
@@ -201,6 +206,13 @@
   border-radius: 12px; background: #efebf6; color: #8f86a5; font-size: 11.5px; font-weight: 600;
   transition: background .2s, color .2s; }
 .rcount.full { background: #e6f0e7; color: #5b8c67; }
+.rdone { display: inline-flex; align-items: center; height: 19px; margin-left: 6px; padding: 0 7px; border-radius: 10px;
+  background: #efebf6; color: #8f86a5; font-size: 10px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
+  transition: background .2s, color .2s; }
+.rdone[data-stage="1"] { background: #ebe4f7; color: #7765a4; }
+.rdone[data-stage="2"] { background: #f8efe0; color: #b08a4e; }
+.rdone[data-stage="3"] { background: #e6f0e7; color: #5b8c67; }
+.rdone.bump { animation: rPop .24s both; }
 
 /* 沟通话术 */
 .rscript { margin-top: 11px; padding: 9px 11px 11px; border-radius: 16px; background: #f5f1fb; }

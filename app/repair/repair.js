@@ -73,10 +73,8 @@
     var valid = DIRS.some(function (d) { return d.id === chosen; });
     if (!valid) { chosen = ''; }
 
-    /* 首访强推：无 ✕、拦截系统返回，只能线内走完或上一步 */
+    /* 首访强推：隐藏跳过、拦截系统返回，只能线内走完或上一步 */
     if (FIRST) {
-      var clsBtn = $('#rClose');
-      if (clsBtn) { clsBtn.style.display = 'none'; }
       try {
         history.pushState({ rpFirst: 1 }, '', location.href);
         window.addEventListener('popstate', function () {
@@ -135,9 +133,14 @@
       location.href = withFirst('step2.html?rel=' + encodeURIComponent(chosen));
     });
 
-    var cls = $('#rClose');
-    if (cls) {
-      cls.addEventListener('click', function () { location.href = HOME_URL; });
+    /* 底部「跳过」：点击回首页；首访强推隐藏 */
+    var skip = $('#rSkip');
+    if (skip) {
+      if (FIRST) {
+        skip.style.display = 'none';
+      } else {
+        skip.addEventListener('click', function () { location.href = HOME_URL; });
+      }
     }
   }
 
@@ -292,6 +295,7 @@
   }
 
   function initResult() {
+    var ACT_LABELS = ['先开瓶盖', '倒出一小杯', '快倒完啦', '轻装往前走'];
     var st = loadState();
     var d = findDir(qs('rel') || st.rel || 'social');
     var plan = d.plan || {};
@@ -361,8 +365,21 @@
         li.classList.toggle('done', on);
         if (on) { n++; }
       });
+      var allDone = acts.length > 0 && n === acts.length;
       cnt.textContent = n + ' / ' + acts.length;
-      cnt.classList.toggle('full', acts.length > 0 && n === acts.length);
+      cnt.classList.toggle('full', allDone);
+      var doneEl = $('#rActDone');
+      if (doneEl) {
+        var stage = n === 0 ? 0 : (allDone ? 3 : (n === 1 || acts.length < 3 ? 1 : 2));
+        var prevStage = doneEl.getAttribute('data-stage');
+        doneEl.setAttribute('data-stage', stage);
+        doneEl.textContent = ACT_LABELS[stage];
+        if (prevStage !== null && prevStage !== String(stage)) {
+          doneEl.classList.remove('bump');
+          void doneEl.offsetWidth;
+          doneEl.classList.add('bump');
+        }
+      }
     }
     function renderBatch() {
       var b = curBatch();
@@ -423,9 +440,6 @@
       var i = li.getAttribute('data-i');
       if (doneSet[i]) { delete doneSet[i]; } else { doneSet[i] = 1; }
       syncActs();
-      if (Object.keys(doneSet).length === curBatch().acts.length) {
-        toast('今天的小练习都完成了 · 辛苦你为自己花这几分钟');
-      }
     });
 
     /* 导师给的锦囊：视频卡 0~N + 关系心法：标题句 + 3 条手风琴（随当前这套所属话题 / 方案） */

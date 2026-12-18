@@ -11,7 +11,6 @@
         <div class="rtop">
           <span class="rlogo" data-ic="heart"></span>
           <h1>定制你的关系维修站<b class="bdg">1</b></h1>
-          <span class="rside"><button type="button" class="rclose" id="rClose" data-ic="close" aria-label="关闭"></button></span>
         </div>
 
         <div class="rprog"><i class="on"></i><i></i></div>
@@ -28,6 +27,7 @@
 
         <div class="rfoot">
           <button type="button" class="rbtn off" id="rNext" aria-disabled="true">下一步<span class="ar" data-ic="arrow"></span><b class="bdg">4</b></button>
+          <div class="rskip-wrap"><button type="button" class="rskip" id="rSkip">跳过<b class="bdg">6</b></button></div>
         </div>
         <div class="rhomebar"><i></i></div>
       </div>
@@ -36,18 +36,19 @@
     <div class="notes">
       <h2>标注</h2>
       <ol>
-        <li><b>1</b> <b>顶栏</b>：心形 + 标题；右上 ✕ 回首页（<span class="mono">../home/home.html</span>）；首访强推（<span class="mono">?first=1</span>）隐藏 ✕。</li>
+        <li><b>1</b> <b>顶栏</b>：心形 + 标题（原右上 ✕ 关闭已移除，退出改到底部「跳过」见 6）。</li>
         <li><b>2</b> <b>进度与步骤</b>：两段进度点亮第 1 段；文案「01 / 02 · 选择方向」，右侧「为此刻的你定制」。</li>
         <li><b>3</b> <b>方向卡（单选）</b>：取后台已上架方向（演示 7 个，末项「成长与方向」通栏）；图标 + 名称 + 两行描述；点选 / 再点取消，默认不选（主按钮置灰）。</li>
         <li><b>4</b> <b>下一步</b>：未选置灰；选中 → <span class="mono">step2.html?rel=方向id</span>。</li>
         <li><b>5</b> <b>底部说明</b>：不用一次说清楚，之后也可以随时更换。</li>
+        <li><b>6</b> <b>「跳过」</b>：点击去首页。</li>
       </ol>
       <div class="block">
         <h3>数据与状态</h3>
         <div class="wtip">
           方向与话题由后台配置（演示 7 方向 × 9 话题，话题可配多套方案：主卡 + 3 句沟通话术 + 3 条行动建议 + 锦囊 0~N + 3 条心法），数据在 <span class="mono">repair-data.js</span>；09 从该方向话题池随机取 6 个；10 从所选话题上架方案池随机取 1 套（轮换规则见 10 页标注 12）。状态存 <span class="mono">localStorage.xtt_repair</span>，回本页自动回显。原型数据现状：63 话题中仅 talk / betray 配了多套 plans，其余 61 话题由话题字段回退为单套（acts 3 条已按后台方案补齐）。<br><br>
           <b>与后台下发口径待对齐</b>：仅上架方向下发，新增方向默认已下架；话题同时满足「上架中」且有 ≥ 1 套「上架中」方案才下发到 09 页话题池（方案级也有上下架，新增方案默认上架；下架或无上架方案不在 App 展示），10 页随机取 / 换个思路只取上架方案；新增话题默认「已下架」、0 套；方向无上架话题 / 全部未配方案时 09 显示空态。原型现状：7 方向 × 9 话题全量演示，未读上下架与方案数，未做空态。<br><br>
-          <b>首访强推（<span class="mono">?first=1</span>）</b>：仅未完成定制的新用户拉起；隐藏 ✕、拦截系统返回；链内透传 <span class="mono">first=1</span>；10 页完成定制写 <span class="mono">done=true</span> 后解除。编辑模式（从首页进入）不传 first，可 ✕ 回首页。
+          <b>首访强推（<span class="mono">?first=1</span>）</b>：仅未完成定制的新用户拉起；隐藏底部「跳过」、拦截系统返回；链内透传 <span class="mono">first=1</span>；10 页完成定制写 <span class="mono">done=true</span> 后解除。编辑模式（从首页进入）不传 first，可点「跳过」回首页。
         </div>
       </div>
     </div>
