@@ -51,6 +51,16 @@
           <b>首访弹出（<span class="mono">?first=1</span>）</b>：每个用户仅首次进入 App 时自动拉起本页（未完成首访：<span class="mono">done !== true</span>）；首访态点击底部「跳过」（或系统返回），或走完 08→09→10 点「完成定制，进入首页」，都会写 <span class="mono">done=true</span> 标记首访完成并回首页；之后再次进入 App 不再自动弹出关系维修站，直接进首页，仍可从首页入口主动进入编辑模式；链内透传 <span class="mono">first=1</span>。
         </div>
       </div>
+      <div class="block">
+        <h3>tabbar进入</h3>
+        <div class="wtip">
+          仅首次进入 App 的推送走首访（<span class="mono">?first=1</span>）；之后所有入口都从底部 tab「关系维修站」进入，不再触发首访。<br>
+          ① 进入范围：无方向记录 → 进入 08；已有方向和话题 → 进入 10。<br>
+          ② 隐藏：底部「跳过」仅首访态显示，从 tab 进入隐藏；退出改用底部 tab（首页 / 我的）。<br>
+          ③ 静默保存：点选方向即写入 <span class="mono">xtt_repair.rel</span>（清空旧话题选择），不 toast、不写后端；切 tab 再进自动回显已选方向。<br>
+          ④ 回退与重载：已走到第三步（已选方向 + 话题）后，即使回到第一步或第二步，再遇到页面刷新（小程序刷新、退出 App/小程序后重进），仍自动回到之前的第三步 10 页，不回退进度；反之一直未走到第三步，重新加载回到第一步 08。
+        </div>
+      </div>
     </div>
   </div>
   <div class="foot"><span>心通通用户端 · 关系维修站（彩绘高保真）</span><span>按参考稿 1:1 还原 · 画布 375 × 812</span></div>
