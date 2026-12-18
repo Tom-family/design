@@ -16,7 +16,7 @@
       <div class="crumb">关系维修站 / 话题配置</div>
       <div class="toolbar">
         <div class="btn pri">+ 新增话题</div>
-        <div class="right"><div class="wtip">09 页从话题池随机取 6 个话题；10 页从话题方案池随机取 1 套</div></div>
+        <div class="right"><div class="wtip">09 页从话题池随机取 6 个话题；10 页从话题上架方案池随机取 1 套</div></div>
       </div>
       <table class="wf mini">
         <thead><tr><th style="width:56px">序号</th><th style="width:140px">所属方向</th><th style="width:200px">话题标题</th><th style="width:360px">话题描述</th><th style="width:90px">方案</th><th style="width:220px">操作</th></tr></thead>
@@ -49,7 +49,7 @@
           <div class="inp" id="fDescInp" style="flex:1;height:32px;font-size:12.5px;color:#5a6169"><span class="bdg">4</span>明明想靠近，却总说成指责</div>
           <span class="wtip mono" style="width:48px;flex:none">11 / 24</span>
         </div>
-        <div class="hintbar" style="margin:2px 0 8px"><span class="bdg">5</span>只配话题本身（09 页卡片：标题 + 描述）；10 页内容保存后去 16 抽屉配。新话题默认 0 套，至少 1 套才下发。</div>
+        <div class="hintbar" style="margin:2px 0 8px"><span class="bdg">5</span>只配话题本身（09 页卡片：标题 + 描述）；10 页内容保存后去 16 抽屉配。新话题默认 0 套且「已下架」，配好至少 1 套上架方案并上架话题才下发到 App。</div>
       </div>
       <div class="mf" style="height:50px"><span class="wtip" style="margin-right:auto">保存后回 13 列表（带当前方向）</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>保存</div></div>
     </div>
@@ -64,9 +64,9 @@
     <li><b>2</b> 所属方向：必填；新增默认带 13 页当前方向，编辑改方向 = 移到新方向话题池末位。</li>
     <li><b>3</b> 话题标题：必填，≤14 字，09 页话题卡标题。</li>
     <li><b>4</b> 话题描述：必填，≤24 字，09 页话题卡描述。</li>
-    <li><b>5</b> 只配话题本身；10 页方案内容保存后去 16 抽屉配；新话题默认 0 套，至少 1 套才下发。</li>
+    <li><b>5</b> 只配话题本身；10 页方案内容保存后去 16 抽屉配（新增方案默认「上架中」）；新话题默认 0 套方案、「已下架」，至少 1 套上架方案并上架话题才下发到 App。</li>
   </ol><ol start="6">
-    <li><b>6</b> 保存 → 关弹窗、回 13 列表 toast「已保存」，即生效；新话题追加到该方向话题池末位。</li>
+    <li><b>6</b> 保存 → 关弹窗、回 13 列表 toast「已保存」，即生效；新话题追加到该方向话题池末位并默认「已下架」；编辑保持原上下架状态。</li>
     <li><b>7</b> 校验：逐条红字提示 + 首个错误聚焦（所属方向 / 标题 / 描述）。</li>
     <li><b>8</b> 必填为空或超字数不保存；编辑无改动提示「未修改无法提交」。</li>
     <li><b>9</b> 保存后回 13 列表（带当前方向）。</li>

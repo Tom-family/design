@@ -30,62 +30,64 @@
         </div>
         <div class="toolbar">
           <div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">3</span>+ 新增话题</div>
-          <div class="right"><div class="wtip"><span class="bdg">4</span>09 页从话题池随机取 6 个；10 页从所选话题方案池随机取 1 套（轮换见 10 页标注 12）</div></div>
+          <div class="right"><div class="wtip"><span class="bdg">4</span>仅「上架中」且有 ≥ 1 套「上架中」方案的话题下发到 App 09 页话题池（随机取 6 个）；10 页从所选话题上架方案池随机取 1 套（轮换见 10 页标注 12）</div></div>
         </div>
         <table class="wf">
           <thead><tr>
             <th style="width:56px">序号</th>
-            <th style="width:140px"><span class="bdg">5</span>所属方向</th>
-            <th style="width:200px">话题标题</th>
-            <th style="width:360px"><span class="bdg">6</span>话题描述（09 页话题卡）</th>
-            <th style="width:90px"><span class="bdg">7</span>方案</th>
-            <th style="width:220px"><span class="bdg">8</span>操作</th>
+            <th style="width:130px"><span class="bdg">5</span>所属方向</th>
+            <th style="width:190px">话题标题</th>
+            <th style="width:320px"><span class="bdg">6</span>话题描述（09 页话题卡）</th>
+            <th style="width:84px"><span class="bdg">7</span>方案</th>
+            <th style="width:84px"><span class="bdg">8</span>状态</th>
+            <th style="width:230px"><span class="bdg">9</span>操作</th>
           </tr></thead>
           <tbody id="topicBody">
-            <tr><td class="mono">01</td><td>恋爱与伴侣</td><td><b>一开口就变争执</b></td><td>明明想靠近，却总说成指责</td><td><b>3 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=talk">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=talk">编辑</span><span class="op danger">删除</span></td></tr>
-            <tr><td class="mono">02</td><td>恋爱与伴侣</td><td><b>觉得不被在意</b></td><td>消息回得慢，心里就开始胡思乱想</td><td><b>1 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=close">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=close">编辑</span><span class="op danger">删除</span></td></tr>
-            <tr><td class="mono">03</td><td>恋爱与伴侣</td><td><b>太粘又太远</b></td><td>想靠近，又怕失去自己</td><td><b>1 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=space">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=space">编辑</span><span class="op danger">删除</span></td></tr>
-            <tr><td class="mono">04</td><td>恋爱与伴侣</td><td><b>信任一次次落空</b></td><td>说过的话总做不到，不知还能不能信</td><td><b>1 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=trust">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=trust">编辑</span><span class="op danger">删除</span></td></tr>
-            <tr><td class="mono">05</td><td>恋爱与伴侣</td><td><b>看不到未来</b></td><td>一聊到以后就沉默，不确定走向哪里</td><td><b>1 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=future">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=future">编辑</span><span class="op danger">删除</span></td></tr>
-            <tr><td class="mono">06</td><td>恋爱与伴侣</td><td><b>日子越过越淡</b></td><td>没了心动，也懒得经营</td><td><b>1 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=passion">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=passion">编辑</span><span class="op danger">删除</span></td></tr>
-            <tr><td class="mono">07</td><td>恋爱与伴侣</td><td><b>家务与付出不均</b></td><td>同样是忙一天，回家却只有一个人在转</td><td><b>1 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=chores">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=chores">编辑</span><span class="op danger">删除</span></td></tr>
-            <tr><td class="mono">08</td><td>恋爱与伴侣</td><td><b>为钱吵个不停</b></td><td>花钱的观念不一样，一谈钱就伤感情</td><td><b>1 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=money">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=money">编辑</span><span class="op danger">删除</span></td></tr>
-            <tr><td class="mono">09</td><td>恋爱与伴侣</td><td><b>手机比我还重要</b></td><td>一有空就刷手机，说什么都只回「嗯」</td><td><b>1 套</b></td>
-              <td><span class="op" data-goto="plan-list.html?dir=love&topic=phone">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=phone">编辑</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">01</td><td>恋爱与伴侣</td><td><b>一开口就变争执</b></td><td>明明想靠近，却总说成指责</td><td><b>3 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=talk">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=talk">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">02</td><td>恋爱与伴侣</td><td><b>觉得不被在意</b></td><td>消息回得慢，心里就开始胡思乱想</td><td><b>1 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=close">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=close">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">03</td><td>恋爱与伴侣</td><td><b>太粘又太远</b></td><td>想靠近，又怕失去自己</td><td><b>1 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=space">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=space">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">04</td><td>恋爱与伴侣</td><td><b>信任一次次落空</b></td><td>说过的话总做不到，不知还能不能信</td><td><b>1 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=trust">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=trust">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">05</td><td>恋爱与伴侣</td><td><b>看不到未来</b></td><td>一聊到以后就沉默，不确定走向哪里</td><td><b>1 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=future">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=future">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">06</td><td>恋爱与伴侣</td><td><b>日子越过越淡</b></td><td>没了心动，也懒得经营</td><td><b>1 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=passion">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=passion">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">07</td><td>恋爱与伴侣</td><td><b>家务与付出不均</b></td><td>同样是忙一天，回家却只有一个人在转</td><td><b>1 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=chores">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=chores">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">08</td><td>恋爱与伴侣</td><td><b>为钱吵个不停</b></td><td>花钱的观念不一样，一谈钱就伤感情</td><td><b>1 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=money">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=money">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
+            <tr><td class="mono">09</td><td>恋爱与伴侣</td><td><b>手机比我还重要</b></td><td>一有空就刷手机，说什么都只回「嗯」</td><td><b>1 套</b></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="op" data-goto="plan-list.html?dir=love&topic=phone">方案列表</span><span class="op" data-goto="topic-form.html?dir=love&topic=phone">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td></tr>
           </tbody>
         </table>
-        <div class="pager"><span class="bdg">9</span><span>共 <span id="topicCount">9</span> 条</span><span class="sel" style="height:26px;width:92px">10 条/页</span>
+        <div class="pager"><span class="bdg">10</span><span>共 <span id="topicCount">9</span> 条</span><span class="sel" style="height:26px;width:92px">10 条/页</span>
           <span class="pg">‹</span><span class="pg on">1</span><span class="pg">›</span></div>
       </div>
     </div>
     <div class="statebar">
-      <span><span class="bdg">10</span>空态：该方向暂无话题 / 筛无结果</span>
-      <span><span class="bdg">11</span>删除：二次确认，逻辑删除</span>
-      <span><span class="bdg">12</span>保存后回列表 toast「已保存」</span>
+      <span><span class="bdg">11</span>空态：该方向暂无话题 / 筛无结果</span>
+      <span><span class="bdg">12</span>删除：二次确认，逻辑删除</span>
+      <span><span class="bdg">13</span>保存后回列表 toast「已保存」</span>
     </div>
   </div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
     <li><b>1</b> 所属方向：切换查看该方向的话题池；从 11 页行内「话题」进入默认带该方向。</li>
     <li><b>2</b> 按话题标题模糊查询。</li>
-    <li><b>3</b> 「+ 新增话题」→ 14 弹窗（带当前方向），只配话题本身；10 页方案内容去 16 抽屉配。</li>
-    <li><b>4</b> 下发：09 页从该方向话题池随机取 6 个（不足取全部）；10 页从所选话题的方案池随机取 1 套。</li>
+    <li><b>3</b> 「+ 新增话题」→ 14 弹窗（带当前方向），只配话题本身；10 页方案内容去 16 抽屉配；新增默认「已下架」、0 套。</li>
+    <li><b>4</b> 下发：App 只展示同时满足「上架中」且「上架中」方案 ≥ 1 套的话题（方案级上下架在 16 抽屉）；上架显示到 App 09 页话题池（随机取 6 个，不足取全部），下架不显示；10 页从所选话题上架方案池随机取 1 套。</li>
     <li><b>5</b> 所属方向列：该话题的归属方向。</li>
     <li><b>6</b> 话题标题 + 描述显示在 09 页话题卡。</li>
   </ol><ol start="7">
-    <li><b>7</b> 方案：该话题的方案套数（一套 = 10 页整页内容）；新话题默认 0 套，至少 1 套才下发。</li>
-    <li><b>8</b> 操作：方案列表 → 16 抽屉 / 编辑 → 14 弹窗 / 删除 → 二次确认，逻辑删除。</li>
-    <li><b>9</b> 条数：当前方向话题总数。</li>
-    <li><b>10</b> 空态：该方向暂无话题 / 筛选无结果。</li>
-    <li><b>11</b> 删除：二次确认、逻辑删除；历史结果页不受影响。</li>
-    <li><b>12</b> 保存后回 13 页 toast「已保存」；15 保存回 16 抽屉，17 保存回 15 弹窗。</li>
+    <li><b>7</b> 方案：该话题的方案套数（含已下架，一套 = 10 页整页内容）；新话题默认 0 套；没有「上架中」方案时即使话题「上架中」也不下发。</li>
+    <li><b>8</b> 状态：上架中 / 已下架；新增默认「已下架」；上架即显示到 App，下架即不显示，保存 / 上下架即生效。</li>
+    <li><b>9</b> 操作：方案列表 → 16 抽屉 / 编辑 → 14 弹窗 / 上架 · 下架 / 删除 → 二次确认，逻辑删除。</li>
+    <li><b>10</b> 条数：当前方向话题总数。</li>
+    <li><b>11</b> 空态：该方向暂无话题 / 筛选无结果。</li>
+    <li><b>12</b> 删除：二次确认、逻辑删除；历史结果页不受影响。</li>
+    <li><b>13</b> 保存后回 13 页 toast「已保存」；15 保存回 16 抽屉，17 保存回 15 弹窗。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -116,14 +118,22 @@
   }
 
   var tb = document.getElementById('topicBody');
-  tb.innerHTML = cur.topics.map(function (t, idx) {
-    var n = (t.plans || []).length;
-    return '<tr><td class="mono">' + no2(idx) + '</td><td>' + esc(cur.name) + '</td><td><b>' + esc(t.title) + '</b></td><td>' + esc(t.desc) +
-      '</td><td><b>' + n + ' 套</b></td>' +
-      '<td><span class="op" data-goto="plan-list.html?dir=' + cur.id + '&topic=' + t.id + '">方案列表</span>' +
-      '<span class="op" data-goto="topic-form.html?dir=' + cur.id + '&topic=' + t.id + '">编辑</span><span class="op danger">删除</span></td></tr>';
-  }).join('');
-  document.getElementById('topicCount').textContent = cur.topics.length;
+  var off = {};
+  function render() {
+    tb.innerHTML = cur.topics.map(function (t, idx) {
+      var n = (t.plans || []).length;
+      var isOff = !!off[t.id];
+      return '<tr><td class="mono">' + no2(idx) + '</td><td>' + esc(cur.name) + '</td><td><b>' + esc(t.title) + '</b></td><td>' + esc(t.desc) +
+        '</td><td><b>' + n + ' 套</b></td>' +
+        '<td>' + (isOff ? '<span class="tag">已下架</span>' : '<span class="tag dark">上架中</span>') + '</td>' +
+        '<td><span class="op" data-goto="plan-list.html?dir=' + cur.id + '&topic=' + t.id + '">方案列表</span>' +
+        '<span class="op" data-goto="topic-form.html?dir=' + cur.id + '&topic=' + t.id + '">编辑</span>' +
+        '<span class="op" data-toggle="' + esc(t.id) + '">' + (isOff ? '上架' : '下架') + '</span>' +
+        '<span class="op danger">删除</span></td></tr>';
+    }).join('');
+    document.getElementById('topicCount').textContent = cur.topics.length;
+  }
+  render();
   window.__curDir = cur.id;
 
   document.addEventListener('click', function (e) {
@@ -131,6 +141,14 @@
     if (g) {
       e.preventDefault(); e.stopPropagation();
       location.href = g.getAttribute('data-goto');
+      return;
+    }
+    var tg = e.target.closest && e.target.closest('[data-toggle]');
+    if (tg) {
+      e.preventDefault(); e.stopPropagation();
+      var tid = tg.getAttribute('data-toggle');
+      off[tid] = !off[tid];
+      render();
       return;
     }
     var opt = e.target.closest && e.target.closest('#dirSel .opts i');

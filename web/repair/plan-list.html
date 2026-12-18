@@ -28,24 +28,25 @@
     <div class="drawer" style="width:1160px">
       <div class="dh"><span class="bdg">1</span><span>方案列表</span><span class="wtip" id="pTip" style="margin-left:10px">恋爱与伴侣 · 一开口就变争执 · 共 3 套</span><span class="x">✕</span></div>
       <div class="dbody" style="flex:1;overflow-y:auto;padding:12px 16px 8px">
-        <div class="hintbar" style="margin:0 0 10px"><span class="bdg">2</span><b>一行 = 一套完整方案</b>（主卡 + 话术 3 + 建议 3 + 锦囊 0~N + 心法 3）；10 页随机取 1 套，「换个思路」在本话题方案池内不重复轮换，取完进入下一层（换个问题 / 看看其他方向）。</div>
+        <div class="hintbar" style="margin:0 0 10px"><span class="bdg">2</span><b>一行 = 一套完整方案</b>（主卡 + 话术 3 + 建议 3 + 锦囊 0~N + 心法 3）；仅「上架中」的方案下发到 10 页（随机取 1 套，「换个思路」在上架方案池内不重复轮换，取完进入下一层（换个问题 / 看看其他方向）），下架不展示。</div>
 
         <div class="blk" style="margin-bottom:6px">
           <div class="blk-h" style="height:34px">方案 · <span id="pCntH">3</span> 套（每套 = 10 页一整页内容）</div>
           <div class="blk-b" style="padding:10px 14px 8px">
             <div class="toolbar" style="margin:0 0 8px">
               <div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">3</span>+ 新增方案</div>
-              <div class="right"><div class="wtip">新增追加到末位；一个话题至少保留 1 套</div></div>
+              <div class="right"><div class="wtip">新增追加到末位、默认上架；一个话题至少保留 1 套</div></div>
             </div>
             <table class="wf">
               <thead><tr>
-                <th style="width:48px">序号</th>
-                <th style="width:246px"><span class="bdg">4</span>主卡（10 页顶部大卡）</th>
-                <th style="width:196px"><span class="bdg">5</span>沟通话术（3 个）</th>
-                <th style="width:196px"><span class="bdg">6</span>行动建议（3 条）</th>
-                <th style="width:146px"><span class="bdg">7</span>锦囊（0~N 个）</th>
-                <th style="width:176px"><span class="bdg">8</span>关系心法（3 条）</th>
-                <th style="width:96px"><span class="bdg">9</span>操作</th>
+                <th style="width:44px">序号</th>
+                <th style="width:218px"><span class="bdg">4</span>主卡（10 页顶部大卡）</th>
+                <th style="width:164px"><span class="bdg">5</span>沟通话术（3 个）</th>
+                <th style="width:164px"><span class="bdg">6</span>行动建议（3 条）</th>
+                <th style="width:132px"><span class="bdg">7</span>锦囊（0~N 个）</th>
+                <th style="width:154px"><span class="bdg">8</span>关系心法（3 条）</th>
+                <th style="width:78px"><span class="bdg">9</span>状态</th>
+                <th style="width:140px"><span class="bdg">10</span>操作</th>
               </tr></thead>
               <tbody id="planBody">
                 <tr>
@@ -55,7 +56,8 @@
                   <td><div class="cnt">3 条</div></td>
                   <td><div class="cnt">2 个</div></td>
                   <td><div class="cnt">3 条</div></td>
-                  <td><span class="op" data-goto="plan-form.html?dir=love&topic=talk&plan=0">编辑</span><span class="op danger js-del">删除</span></td>
+                  <td><span class="tag dark">上架中</span></td>
+                  <td><span class="op" data-goto="plan-form.html?dir=love&topic=talk&plan=0">编辑</span><span class="op" data-toggle="0">下架</span><span class="op danger js-del">删除</span></td>
                 </tr>
                 <tr>
                   <td class="mono">02</td>
@@ -64,7 +66,8 @@
                   <td><div class="cnt">3 条</div></td>
                   <td><div class="cnt">1 个</div></td>
                   <td><div class="cnt">3 条</div></td>
-                  <td><span class="op" data-goto="plan-form.html?dir=love&topic=talk&plan=1">编辑</span><span class="op danger js-del">删除</span></td>
+                  <td><span class="tag dark">上架中</span></td>
+                  <td><span class="op" data-goto="plan-form.html?dir=love&topic=talk&plan=1">编辑</span><span class="op" data-toggle="1">下架</span><span class="op danger js-del">删除</span></td>
                 </tr>
                 <tr>
                   <td class="mono">03</td>
@@ -73,11 +76,12 @@
                   <td><div class="cnt">3 条</div></td>
                   <td><span style="color:#b8bec5">未配（0 个）</span></td>
                   <td><div class="cnt">3 条</div></td>
-                  <td><span class="op" data-goto="plan-form.html?dir=love&topic=talk&plan=2">编辑</span><span class="op danger js-del">删除</span></td>
+                  <td><span class="tag dark">上架中</span></td>
+                  <td><span class="op" data-goto="plan-form.html?dir=love&topic=talk&plan=2">编辑</span><span class="op" data-toggle="2">下架</span><span class="op danger js-del">删除</span></td>
                 </tr>
               </tbody>
             </table>
-            <div class="wtip" id="pCnt" style="margin-top:8px"><span class="bdg">10</span>共 3 套 · 10 页「换个思路」从本话题方案池不重复轮换，取完进入下一层</div>
+            <div class="wtip" id="pCnt" style="margin-top:8px"><span class="bdg">11</span>共 3 套 · 10 页「换个思路」从本话题上架方案池不重复轮换，取完进入下一层</div>
           </div>
         </div>
       </div>
@@ -88,25 +92,26 @@
     </div>
   </div>
   <div class="statebar">
-    <span><span class="bdg">11</span>空态：暂无方案，先配第 1 套</span>
-    <span><span class="bdg">12</span>删除二次确认：只剩 1 套时「删除」置灰不可点</span>
-    <span><span class="bdg">13</span>15 弹窗保存后回本抽屉、刷新表格并 toast「已保存」</span>
+    <span><span class="bdg">12</span>空态：暂无方案，先配第 1 套</span>
+    <span><span class="bdg">13</span>删除二次确认：只剩 1 套时「删除」置灰不可点</span>
+    <span><span class="bdg">14</span>15 弹窗保存后回本抽屉、刷新表格并 toast「已保存」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
     <li><b>1</b> 入口：13 页行内「方案列表」→ 抽屉右滑、背景压暗（带方向 + 话题）；✕ / 关闭 回 13。</li>
-    <li><b>2</b> 一行 = 一套完整方案（主卡 + 话术 3 + 建议 3 + 锦囊 0~N + 心法 3）；10 页随机取 1 套，「换个思路」在本话题方案池内不重复轮换，取完再进入下一层。</li>
-    <li><b>3</b> 「+ 新增方案」→ 15 弹窗；保存回抽屉、追加到末位、表格多一行。</li>
+    <li><b>2</b> 一行 = 一套完整方案（主卡 + 话术 3 + 建议 3 + 锦囊 0~N + 心法 3）；仅「上架中」的方案下发到 10 页：随机取 1 套，「换个思路」在上架方案池内不重复轮换，取完再进入下一层；下架不展示。</li>
+    <li><b>3</b> 「+ 新增方案」→ 15 弹窗；保存回抽屉、追加到末位（默认「上架中」）、表格多一行。</li>
     <li><b>4</b> 主卡：小标签 + 大字标题（说明在 15 弹窗配）。</li>
     <li><b>5</b> 沟通话术：默认 3 个，本列只显示个数。</li>
     <li><b>6</b> 行动建议：默认 3 条（10 页「今天的小练习」），本列只显示条数。</li>
     <li><b>7</b> 锦囊：0~N 个，本列只显示个数，0 个显示「未配（0 个）」；单个在 17 弹窗配。</li>
     <li><b>8</b> 关系心法：默认 3 条，本列只显示条数。</li>
-    <li><b>9</b> 操作：编辑 → 15 弹窗 / 删除 → 二次确认、逻辑删除；至少保留 1 套。</li>
-    <li><b>10</b> 条数：该话题方案总数。</li>
-  </ol><ol start="11">
-    <li><b>11</b> 空态：暂无方案，点「+ 新增方案」配第一套；至少 1 套才下发 09 / 10 页。</li>
-    <li><b>12</b> 只剩 1 套时「删除」置灰不可点。</li>
-    <li><b>13</b> 15 保存回本抽屉刷新表格；17 保存回 15 弹窗刷新锦囊表格；本页只读（增删改在 15 / 17）。</li>
+    <li><b>9</b> 状态：上架中 / 已下架；新增默认「上架中」；上架即下发到 App 10 页，下架不显示，保存 / 上下架即生效；全部方案下架后该话题不下发（09 话题池同步隐藏）。</li>
+    <li><b>10</b> 操作：编辑 → 15 弹窗 / 上架 · 下架 / 删除 → 二次确认、逻辑删除；至少保留 1 套。</li>
+    <li><b>11</b> 条数：该话题方案套数（含已下架）。</li>
+  </ol><ol start="12">
+    <li><b>12</b> 空态：暂无方案，点「+ 新增方案」配第一套；至少 1 套「上架中」方案且话题「上架中」才下发 09 / 10 页（0 套时即使上架也不下发）。</li>
+    <li><b>13</b> 只剩 1 套时「删除」置灰不可点。</li>
+    <li><b>14</b> 15 保存回本抽屉刷新表格；17 保存回 15 弹窗刷新锦囊表格；本页只读（增删改在 15 / 17）。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -157,6 +162,7 @@
     var sc = p.scripts || [], ac = p.acts || [], vd = p.videos || [];
     var ld = p.ladder || { title: '', items: [] };
     var li = ld.items || [];
+    var isOff = !!p.__off;
     var del = total > 1 ? '<span class="op danger js-del">删除</span>' : '<span class="op no">删除</span>';
     return '<tr><td class="mono">' + no2(pi) + '</td>' +
       '<td><span class="tag">' + esc(p.tag) + '</span><div class="cnt">' + flat(p.hero) + '</div></td>' +
@@ -164,19 +170,21 @@
       '<td>' + (ac.length ? cntCell(ac.length, '条') : gray('未配置')) + '</td>' +
       '<td>' + (vd.length ? cntCell(vd.length, '个') : gray('未配（0 个）')) + '</td>' +
       '<td>' + (li.length ? cntCell(li.length, '条') : gray('未配置')) + '</td>' +
-      '<td><span class="op" data-goto="plan-form.html?dir=' + cur.id + '&topic=' + tp.id + '&plan=' + pi + '">编辑</span>' + del + '</td></tr>';
+      '<td>' + (isOff ? '<span class="tag">已下架</span>' : '<span class="tag dark">上架中</span>') + '</td>' +
+      '<td><span class="op" data-goto="plan-form.html?dir=' + cur.id + '&topic=' + tp.id + '&plan=' + pi + '">编辑</span>' +
+      '<span class="op" data-toggle="' + pi + '">' + (isOff ? '上架' : '下架') + '</span>' + del + '</td></tr>';
   }
 
   var tb = document.getElementById('planBody');
   function render() {
     tb.innerHTML = plans.length
       ? plans.map(function (p, pi) { return rowHtml(p, pi, plans.length); }).join('')
-      : '<tr><td colspan="7" style="text-align:center;color:#9aa1a9;padding:22px 0">暂无方案，点左上「+ 新增方案」配第一套</td></tr>';
+      : '<tr><td colspan="8" style="text-align:center;color:#9aa1a9;padding:22px 0">暂无方案，点左上「+ 新增方案」配第一套</td></tr>';
     document.getElementById('pCntH').textContent = plans.length;
     document.getElementById('pTip').textContent = cur.name + ' · ' + tp.title + ' · ' + (plans.length ? '共 ' + plans.length + ' 套' : '暂无方案');
-    document.getElementById('pCnt').innerHTML = '<span class="bdg">10</span>' + (plans.length
-      ? '共 ' + plans.length + ' 套 · 10 页「换个思路」从本话题方案池不重复轮换，取完进入下一层'
-      : '暂无方案 · 至少 1 套才下发 09 页');
+    document.getElementById('pCnt').innerHTML = '<span class="bdg">11</span>' + (plans.length
+      ? '共 ' + plans.length + ' 套 · 10 页「换个思路」从本话题上架方案池不重复轮换，取完进入下一层'
+      : '暂无方案 · 至少 1 套上架中方案且话题「上架中」才下发 09 页');
   }
   render();
 
@@ -199,6 +207,13 @@
   document.addEventListener('click', function (e) {
     var g = e.target.closest && e.target.closest('[data-goto]');
     if (g) { e.preventDefault(); e.stopPropagation(); location.href = g.getAttribute('data-goto'); return; }
+    var tg = e.target.closest && e.target.closest('[data-toggle]');
+    if (tg) {
+      e.preventDefault(); e.stopPropagation();
+      var ti = parseInt(tg.getAttribute('data-toggle'), 10);
+      if (plans[ti]) { plans[ti].__off = !plans[ti].__off; render(); }
+      return;
+    }
     var del = e.target.closest && e.target.closest('.js-del');
     if (del) {
       e.preventDefault(); e.stopPropagation();
