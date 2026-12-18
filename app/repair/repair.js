@@ -215,11 +215,8 @@
       var el = e.target.closest('.rtopic');
       if (!el) { return; }
       var id = el.getAttribute('data-id');
-      if (picked[0] === id) {
-        picked = []; main = '';
-      } else {
-        picked = [id]; main = id;
-      }
+      if (picked[0] === id) { return; }   /* 已选中后再点不可取消，只可改选其他项 */
+      picked = [id]; main = id;
       saveState({ rel: d.id, picked: picked, main: main });
       sync();
     });
