@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>10A 关系维修站 · 课程详情</title>
+<link rel="stylesheet" href="../wf.css">
+<link rel="stylesheet" href="repair.css">
+<style>
+/* 课程详情页（简洁版）：顶部封面 + 课程信息 + 简介 + 学习内容目录 + 底部固定按钮 */
+.cd-body { padding-bottom: 0; }
+.cd-cover { position: relative; height: 158px; margin-top: 6px; padding: 15px 16px; border-radius: 20px;
+  overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; color: #fff;
+  background: linear-gradient(155deg, #a08ec0 0%, #7f6ba9 100%);
+  box-shadow: 0 10px 22px rgba(90, 72, 138, .18); }
+.cd-cover.cov-warm { background: linear-gradient(155deg, #dfbe92 0%, #c39868 100%); }
+.cd-cover.cov-blue { background: linear-gradient(155deg, #93b8cb 0%, #6e98af 100%); }
+.cd-cover.cov-green { background: linear-gradient(155deg, #a3c1a2 0%, #779e79 100%); }
+.cd-cover.cov-rose { background: linear-gradient(155deg, #d6a8b1 0%, #b8818c 100%); }
+.cd-cover.cov-sand { background: linear-gradient(155deg, #cbb89a 0%, #a68f70 100%); }
+.cd-cover::before { content: ''; position: absolute; left: -26px; top: -34px; width: 112px; height: 112px;
+  border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.cd-cover::after { content: ''; position: absolute; right: -30px; bottom: -42px; width: 132px; height: 132px;
+  border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .26); }
+.cd-cover .cd-k { position: relative; font-size: 11px; opacity: .92; letter-spacing: .5px; }
+.cd-cover .cd-t { position: relative; font-size: 31px; font-weight: 700; letter-spacing: 4px; line-height: 1.2; }
+.cd-cover > .bdg { position: absolute; right: 12px; top: 12px; margin: 0; }
+.cd-info { margin-top: 15px; }
+.cd-info .rc-tag { height: 20px; padding: 0 9px; border-radius: 10px; font-size: 10.5px; }
+.cd-info h2 { margin-top: 8px; font-size: 20px; font-weight: 700; color: #2e2940; line-height: 1.42;
+  letter-spacing: .3px; }
+.cd-meta { margin-top: 7px; font-size: 11.5px; color: #958cab; line-height: 1.6; }
+.cd-block { margin-top: 21px; }
+.cd-block h3 { font-size: 15px; font-weight: 700; color: #3a3350; letter-spacing: .2px; }
+.cd-block > p { margin-top: 8px; font-size: 12.5px; color: #7d7494; line-height: 1.78; }
+.cd-list { margin-top: 10px; border-top: 1px solid #eee9f6; }
+.cd-list li { display: flex; align-items: center; gap: 9px; padding: 12px 0; border-bottom: 1px solid #f4f1f9;
+  font-size: 12.5px; color: #463d61; line-height: 1.45; }
+.cd-list li .no { width: 20px; flex: none; font-size: 10.5px; color: #a59db8; letter-spacing: .3px; }
+.cd-list li b { flex: 1; font-weight: 600; }
+.cd-list li .mm { flex: none; font-size: 10.5px; color: #a59db8; }
+.cd-toast { position: absolute; left: 50%; bottom: 96px; z-index: 20; transform: translate(-50%, 8px);
+  max-width: 300px; padding: 9px 14px; border-radius: 12px; background: rgba(46, 41, 64, .88); color: #fff;
+  font-size: 12px; line-height: 1.5; text-align: center; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; }
+.cd-toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">10A / App · 关系维修站</span><h1>关系维修站 · 我力量 · 课程详情</h1><span class="size">画布 375 × 812 · 壳内滚动</span></div>
+  <div class="stage">
+    <div class="phone rphone" data-page="course">
+      <div class="rscreen">
+        <div class="rtop sticky">
+          <button type="button" class="rclose" id="cdBack" aria-label="返回"><svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h1>课程详情<b class="bdg">1</b></h1>
+        </div>
+
+        <div class="rscroll" id="cdScroll">
+          <div class="rcontent cd-body">
+            <div class="cd-cover" id="cdCover"><span class="cd-k" id="cdSub"></span><span class="cd-t">我力量</span><b class="bdg">2</b></div>
+
+            <div class="cd-info">
+              <div class="rc-tags" id="cdTags"></div>
+              <h2 id="cdName"></h2>
+              <p class="cd-meta" id="cdMeta"></p>
+            </div>
+
+            <div class="cd-block">
+              <h3>课程简介<b class="bdg">3</b></h3>
+              <p id="cdIntro"></p>
+            </div>
+
+            <div class="cd-block">
+              <h3>学习内容<b class="bdg">4</b></h3>
+              <ul class="cd-list" id="cdList"></ul>
+            </div>
+            <div class="rendpad"></div>
+          </div>
+        </div>
+
+        <div class="rfinish">
+          <button type="button" class="rbtn" id="cdStart">开始学习<span class="ar"><svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6.5l6 5.5-6 5.5"/></svg></span><b class="bdg">5</b></button>
+        </div>
+        <div class="rhomebar"><i></i></div>
+        <div class="cd-toast" id="cdToast"></div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> <b>返回</b>：回到 10 页定制方案结果页，保留当前方向（<span class="mono">rel</span>）与首访态（<span class="mono">first=1</span>）；直接打开本页时返回回 <span class="mono">result.html</span>。</li>
+        <li><b>2</b> <b>入口与数据</b>：从 10 页「我力量」课程卡点击进入（<span class="mono">course.html?id=…&amp;rel=…</span>），按课程 id 读课程池 <span class="mono">RP_COURSES</span>；下架课程在 10 页不展示、无入口。封面取后台「封面」图位（原型用渐变 + 主题小字占位）；标签 / 课程名称取后台课程字段。</li>
+        <li><b>3</b> <b>课程简介</b>：展示课程的讲师、学习人数、学完积分与简介（后台「新增课程」字段）；原型为演示文案。</li>
+        <li><b>4</b> <b>学习内容</b>：课程章节目录（演示 3 节，含标题与时长）；实际内容接入课程详情配置。</li>
+        <li><b>5</b> <b>开始学习</b>：底部固定按钮；原型点击给演示提示，实际接入后进入学习页 / 播放页。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 关系维修站（彩绘高保真）</span><span>我力量课程详情 · 画布 375 × 812</span></div>
+</div>
+<script src="repair-data.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id') || 'c101';
+  var rel = q.get('rel') || '';
+  var first = q.get('first') === '1';
+  var list = window.RP_COURSES || [];
+  var c = null;
+  for (var i = 0; i < list.length; i++) { if (list[i].id === id) { c = list[i]; break; } }
+  if (!c) {
+    for (var j = 0; j < list.length; j++) { if (list[j].status === '上架中') { c = list[j]; break; } }
+  }
+  if (!c) { c = list[0] || { id: '', name: '课程', tags: [], sub: '我力量', cover: 'violet', chapters: [] }; }
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  document.title = '10A 关系维修站 · ' + c.name;
+  $('#cdCover').className = 'cd-cover cov-' + (c.cover || 'violet');
+  $('#cdSub').textContent = c.sub || '我力量';
+  $('#cdTags').innerHTML = (c.tags || []).map(function (tg) {
+    return '<span class="rc-tag' + (tg === '进阶' ? ' adv' : '') + '">' + esc(tg) + '</span>';
+  }).join('');
+  $('#cdName').textContent = c.name;
+  $('#cdMeta').textContent = [c.teacher ? c.teacher + ' 老师' : '', c.learners || '', c.points ? '学完 +' + c.points + ' 积分' : '']
+    .filter(Boolean).join(' · ');
+  $('#cdIntro').textContent = c.intro || '';
+  $('#cdList').innerHTML = (c.chapters || []).map(function (ch, k) {
+    return '<li><span class="no">' + (k < 9 ? '0' : '') + (k + 1) + '</span><b>' + esc(ch.t) + '</b>' +
+      '<span class="mm">' + esc(ch.m || '') + '</span></li>';
+  }).join('');
+
+  $('#cdBack').addEventListener('click', function () {
+    var url = 'result.html';
+    if (rel) {
+      url += '?rel=' + encodeURIComponent(rel) + (first ? '&first=1' : '');
+    }
+    location.href = url;
+  });
+
+  var tmr = null;
+  function toast(msg) {
+    var el = $('#cdToast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(tmr);
+    tmr = setTimeout(function () { el.classList.remove('on'); }, 1800);
+  }
+  $('#cdStart').addEventListener('click', function () {
+    toast('原型演示：「' + c.name + '」开始学习暂未接入');
+  });
+})();
+</script>
+</body></html>

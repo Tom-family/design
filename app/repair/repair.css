@@ -1,4 +1,4 @@
-/* 关系维修站 · 彩绘高保真视觉层（仅作用于 app/repair 三页，叠在 wf.css 的页面骨架上） */
+/* 关系维修站 · 彩绘高保真视觉层（作用于 app/repair 四页，叠在 wf.css 的页面骨架上） */
 
 /* ---------- 手机壳与通用 ---------- */
 .rphone {
@@ -256,10 +256,12 @@
 .ract li.done b { color: #8b84a0; }
 .ract li.done p { color: #b3acc3; }
 
-/* 导师给的锦囊 */
-.rvideos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 11px; }
-.rvid { cursor: pointer; }
-.rthumb { position: relative; height: 96px; border-radius: 14px; overflow: hidden; }
+/* 导师给的锦囊：多张视频卡左右滑动（一屏 2 张 + 右侧露下一张 + 圆点） */
+.rvideos { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px;
+  margin: 11px -16px 0; padding: 0 16px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rvideos::-webkit-scrollbar { display: none; }
+.rvid { flex: 0 0 42%; scroll-snap-align: start; display: flex; flex-direction: column; cursor: pointer; }
+.rthumb { position: relative; height: 88px; border-radius: 14px; overflow: hidden; }
 .rthumb.warm { background: linear-gradient(140deg, #f3eadc 0%, #e9dcc8 100%); }
 .rthumb.violet { background: linear-gradient(140deg, #f0eaf9 0%, #e4daf4 100%); }
 .rthumb > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -319,23 +321,46 @@
 .rtool .go { position: absolute; right: 12px; bottom: 12px; }
 .rtool .go .rg { width: 16px; height: 16px; }
 
-/* 我力量 */
-.rcard { display: flex; align-items: center; gap: 12px; margin-top: 11px; padding: 11px 12px; border-radius: 16px;
-  border: 1px solid #ece7f4; background: #fff; cursor: pointer; }
-.rcov { position: relative; width: 62px; height: 74px; border-radius: 12px; flex: none; overflow: hidden;
+/* 我力量：课程卡（封面 + 课程标签 + 课程名称 + 查看学习内容），多门左右滑动 */
+.rcourses { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px;
+  margin: 11px -16px 0; padding: 0 16px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rcourses::-webkit-scrollbar { display: none; }
+.rcard { flex: 0 0 84%; scroll-snap-align: start; display: flex; align-items: stretch; gap: 12px; padding: 10px;
+  border-radius: 18px; border: 1px solid #ece7f4; background: #fff; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(70, 54, 110, .05); }
+.rcov { position: relative; width: 82px; min-height: 104px; border-radius: 12px; flex: none; overflow: hidden;
   padding: 8px 7px; display: flex; flex-direction: column; color: #fff;
   background: linear-gradient(155deg, #a08ec0 0%, #7f6ba9 100%); }
+.rcov::before { content: ''; position: absolute; left: -16px; top: -20px; width: 46px; height: 46px;
+  border-radius: 50%; background: rgba(255, 255, 255, .12); }
 .rcov::after { content: ''; position: absolute; right: -14px; bottom: -18px; width: 52px; height: 52px;
   border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .25); }
-.rcov .ck { font-size: 7px; opacity: .85; letter-spacing: .5px; line-height: 1.3; }
-.rcov .cn { margin-top: auto; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; line-height: 1.3; }
-.rcard-tx { flex: 1; min-width: 0; }
-.rcard-tx > span { font-size: 10.5px; color: #9a91ad; }
-.rcard-tx b { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 700; color: #3a3350;
-  line-height: 1.5; }
-.rcard-tx .go { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-size: 11px;
-  font-weight: 600; color: #65548f; }
+.rcov.cov-warm { background: linear-gradient(155deg, #dfbe92 0%, #c39868 100%); }
+.rcov.cov-blue { background: linear-gradient(155deg, #93b8cb 0%, #6e98af 100%); }
+.rcov.cov-green { background: linear-gradient(155deg, #a3c1a2 0%, #779e79 100%); }
+.rcov.cov-rose { background: linear-gradient(155deg, #d6a8b1 0%, #b8818c 100%); }
+.rcov.cov-sand { background: linear-gradient(155deg, #cbb89a 0%, #a68f70 100%); }
+.rcov .ck { position: relative; font-size: 8px; opacity: .9; letter-spacing: .3px; line-height: 1.35; }
+.rcov .cn { position: relative; margin-top: auto; font-size: 15px; font-weight: 700; letter-spacing: 1.5px;
+  line-height: 1.25; }
+.rcard-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 2px 2px 2px 0; }
+.rc-tags { display: flex; flex-wrap: wrap; gap: 4px; min-height: 18px; }
+.rc-tag { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 9px;
+  background: #efe9f9; color: #77649f; font-size: 9.5px; font-weight: 600; letter-spacing: .2px; }
+.rc-tag.adv { background: #f8efe0; color: #a68147; }
+.rcard-tx b { display: -webkit-box; margin-top: 7px; font-size: 14px; font-weight: 700; color: #3a3350;
+  line-height: 1.45; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.rcard-tx .rc-intro { display: -webkit-box; width: 100%; margin-top: 4px; font-size: 10.5px; line-height: 1.55;
+  color: #948bab; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rcard-tx .rc-intro:empty { display: none; }
+.rcard-tx .go { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 8px;
+  font-size: 11px; font-weight: 600; color: #65548f; }
 .rcard-tx .go .rg { width: 13px; height: 13px; }
+.rcdots { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 8px; }
+.rcdots:empty { display: none; }
+.rcdot { width: 5px; height: 5px; border-radius: 3px; background: #ddd5ea; cursor: pointer;
+  transition: width .2s, background .2s; }
+.rcdot.on { width: 14px; background: #8d7abb; }
 .rendpad { height: 10px; }
 .rfinish { flex: none; padding: 9px 16px 0; background: #fbfafd;
   box-shadow: 0 -8px 14px -10px rgba(70, 54, 110, .12); }

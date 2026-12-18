@@ -23,7 +23,7 @@
     <div class="modal" style="width:1240px;top:8px;z-index:2">
       <div class="mh"><span class="bdg">1</span><span id="pTitle">编辑方案</span><span class="wtip" id="pTip" style="margin-left:10px;font-weight:400">恋爱与伴侣 · 一开口就变争执 · 第 1 套（共 3 套）</span><span class="x">✕</span></div>
       <div class="mb" style="padding:8px 16px 6px">
-        <div class="hintbar" style="margin:0 0 8px"><span class="bdg">8</span>本弹窗 = 这一套在 App 10 页的整页内容（主卡 + 话术 3 + 建议 3 + 锦囊 0~N + 心法 3），锦囊 / 心法随这一套走；保存即生效。</div>
+        <div class="hintbar" style="margin:0 0 8px"><span class="bdg">8</span>本弹窗 = 这一套在 App 10 页的整页内容（主卡 + 话术 3 + 建议 3 + 锦囊 0~N + 心法 3 + 关联课程 0~多个），锦囊 / 心法 / 课程随这一套走；保存即生效。</div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:start">
           <!-- 左列：主卡 / 沟通话术 / 行动建议 -->
@@ -114,10 +114,43 @@
                 </div>
               </div>
             </div>
+
+            <div class="blk" style="margin-bottom:0">
+              <div class="blk-h"><span class="bdg">13</span>关联课程 · <span id="coCnt">0</span> 个（可关联 0~多个，从已有课程列表选择）</div>
+              <div class="blk-b">
+                <div class="toolbar" style="margin:0 0 4px">
+                  <div class="btn sm pri" id="coPickBtn"><span class="bdg" style="background:#fff;color:#2b2f36">14</span>+ 选择课程</div>
+                  <div class="right"><div class="wtip">复用已有课程列表 · 搜索 / 多选</div></div>
+                </div>
+                <table class="wf mini">
+                  <thead><tr><th style="width:34px">序号</th><th>课程名称</th><th style="width:56px">操作</th></tr></thead>
+                  <tbody id="coBody"></tbody>
+                </table>
+                <div class="wtip" id="coTip" style="margin-top:4px">可配置 0~多个；下架课程 App 不展示；全下架或未配置时 App 整个课程模块不显示</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
       <div class="mf" style="height:46px"><span class="wtip" id="pFoot" style="margin-right:auto">新增方案追加到该话题方案列表末位、默认「上架中」；一个话题至少保留 1 套</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">9</span>保存</div></div>
+    </div>
+
+    <div class="mask" id="coMask" style="z-index:3;display:none"></div>
+    <div class="modal" id="coModal" style="width:720px;top:130px;z-index:4;display:none">
+      <div class="mh"><span class="bdg">15</span>选择课程<span class="wtip" style="margin-left:10px;font-weight:400">复用系统已有课程列表 · 可关联 0~多个</span><span class="x js-co-close">✕</span></div>
+      <div class="mb" style="padding:10px 16px 8px">
+        <div class="frow" style="gap:8px;margin-bottom:8px;align-items:center">
+          <input id="coSearch" type="text" placeholder="搜索课程名称" style="flex:1;height:28px;border:1px solid #cfd4da;border-radius:3px;padding:0 8px;font-size:11.5px;outline:none">
+          <div class="btn sm" id="coSearchBtn">搜索</div>
+          <span class="wtip" style="margin-left:auto">已选 <b id="coSelCnt">0</b> 个 · 下架课程可关联，App 不显示</span>
+        </div>
+        <table class="wf mini">
+          <thead><tr><th style="width:36px"></th><th>课程名称</th><th style="width:68px">状态</th></tr></thead>
+          <tbody id="coPickBody"></tbody>
+        </table>
+        <div class="wtip" id="coPickTip" style="margin-top:6px;color:#b03a2e;min-height:16px"></div>
+      </div>
+      <div class="mf" style="height:42px"><span class="wtip" style="margin-right:auto">确定后按选择顺序回填；已关联课程改选时回显勾选</span><div class="btn sm ghost js-co-close">取消</div><div class="btn sm pri" id="coOk">确定</div></div>
     </div>
   </div>
   <div class="statebar">
@@ -134,13 +167,17 @@
     <li><b>6</b> 「+ 新增锦囊」/「编辑」→ 17 弹窗；「删除」→ 二次确认，可删到 0 个。</li>
   </ol><ol start="7">
     <li><b>7</b> 关系心法：默认 3 条，标题句 ≤24 字（可换行）+ 3 条「标题 + 说明」；10 页手风琴展示。</li>
-    <li><b>8</b> 口径：一套 = 10 页一整页内容；仅「上架中」的方案下发到 App 10 页；「换个思路」按 当前话题 → 当前方向 → 其他方向 上架方案池随机不重复轮换，其他方向看完后继续轮询其他方向（详见 App 10 页标注 12）。</li>
+    <li><b>8</b> 口径：一套 = 10 页一整页内容（含关联课程）；仅「上架中」的方案下发到 App 10 页；「换个思路」按 当前话题 → 当前方向 → 其他方向 上架方案池随机不重复轮换，其他方向看完后继续轮询其他方向（详见 App 10 页标注 12）。</li>
     <li><b>9</b> 「保存」→ 校验通过后关弹窗、刷新来源页；新增追加到末位并默认「上架中」，编辑原地更新（保持原上下架状态）。</li>
     <li><b>10</b> 校验：必填为空或超字数（锦囊为空不拦截）。</li>
     <li><b>11</b> 编辑无改动：「未修改无法提交」。</li>
     <li><b>12</b> 保存后回来源页并 toast「已保存」。</li>
+  </ol><ol start="13">
+    <li><b>13</b> 关联课程：可关联 <b>0~多个</b>；直接复用系统已有课程列表，只存 courseId 与关联顺序，列表只显示课程名称；上架 / 下架课程都可关联，下架课程 App 不展示；<b>全部下架或未配置（0 个）时 App 整个课程模块不显示</b>；App 课程卡展示：<b>封面</b>（取课程「封面」图位）+ <b>课程标签</b>（取课程「课程标签」，如 入门 / 进阶，多标签并排）+ <b>课程名称</b>（最多 1 行）+ <b>课程简介</b>（取课程「简介」，最多 2 行）+ 底部「<b>查看学习内容 →</b>」；点击课程卡去 App 课程详情页；多个课程在 App <b>左右滑动</b>查看（一屏 1 张，底部圆点提示可滑），随这一套方案走。</li>
+    <li><b>14</b> 「+ 选择课程」→ 15 弹窗；行内「移除」直接去掉，可删到 0 个；0 个可保存，App 隐藏课程模块。</li>
+    <li><b>15</b> 选择课程弹窗：搜索框 +「搜索」按钮（按课程名称过滤）+ 列表多选（只显示课程名称与状态；已关联项回显勾选，可跨搜索保留已选；下架课程也可勾选，仅 App 不展示）；确定回填本表并按选择顺序展示；取消 / ✕ / 点遮罩关闭不改动。</li>
   </ol></div>
-  <div class="wtip" style="margin-top:6px">不在此配置：10 页「我力量」课程卡后台不配（App 端预置）、「更多帮助」固定；锦囊视频封面 / 时长 / 体积上传后自动生成。</div></div>
+  <div class="wtip" style="margin-top:6px">不在此配置：10 页「更多帮助」固定；「我力量」课程通过本页「关联课程」从已有课程列表选择（0~多个，下架不展示、全下架或未配置隐藏模块）；锦囊视频封面 / 时长 / 体积上传后自动生成。</div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
 <style>
@@ -261,11 +298,105 @@
     render();
   }
 
+  /* ---- 关联课程（0~多个，复用已有课程列表选择；演示数据仅示意） ---- */
+  var COURSES = [
+    { id: 'c101', name: '吵架后的关系修复课', status: '上架中' },
+    { id: 'c102', name: '把指责换成感受的 21 天练习', status: '上架中' },
+    { id: 'c103', name: '高敏感人群的边界课', status: '上架中' },
+    { id: 'c104', name: '亲密关系中的依恋类型', status: '上架中' },
+    { id: 'c105', name: '如何听懂对方的潜台词', status: '上架中' },
+    { id: 'c106', name: '情绪急救 3 分钟', status: '已下架' }
+  ];
+  var coIds = pi >= 0 ? ['c101', 'c102'] : [];
+  var coTmp = [];
+  var coModal = document.getElementById('coModal');
+  var coMask = document.getElementById('coMask');
+  var coBody = document.getElementById('coBody');
+  function findCo(id) {
+    for (var ci = 0; ci < COURSES.length; ci++) { if (COURSES[ci].id === id) { return COURSES[ci]; } }
+    return null;
+  }
+  function renderCo() {
+    coBody.innerHTML = coIds.length ? coIds.map(function (id, i) {
+      var c = findCo(id);
+      if (!c) { return ''; }
+      return '<tr><td class="mono">' + no2(i) + '</td><td><b>' + esc(c.name) + '</b></td>' +
+        '<td><span class="op danger js-co-del" data-id="' + c.id + '">移除</span></td></tr>';
+    }).join('') : '<tr><td colspan="3" style="text-align:center;color:#9aa1a9;padding:10px 0">暂未关联课程，点左上「+ 选择课程」从已有课程列表选择（可 0 个）</td></tr>';
+    setText('coCnt', coIds.length);
+    var tip = document.getElementById('coTip');
+    tip.style.color = '';
+    tip.textContent = '可配置 0~多个；下架课程 App 不展示；全下架或未配置时 App 整个课程模块不显示';
+  }
+  function renderPick() {
+    var kw = (document.getElementById('coSearch').value || '').trim().toLowerCase();
+    var rows = COURSES.filter(function (c) {
+      return !kw || c.name.toLowerCase().indexOf(kw) >= 0;
+    });
+    document.getElementById('coPickBody').innerHTML = rows.length ? rows.map(function (c) {
+      var on = coTmp.indexOf(c.id) >= 0;
+      var off = c.status !== '上架中';
+      return '<tr data-cid="' + c.id + '" style="cursor:pointer">' +
+        '<td><span class="cb' + (on ? ' on' : '') + '" style="margin-top:2px"></span></td>' +
+        '<td><b>' + esc(c.name) + '</b></td>' +
+        '<td>' + (off ? '<span class="tag">已下架</span>' : '<span class="tag solid">上架中</span>') + '</td></tr>';
+    }).join('') : '<tr><td colspan="3" style="text-align:center;color:#9aa1a9;padding:14px 0">没有匹配的课程</td></tr>';
+    setText('coSelCnt', coTmp.length);
+  }
+  function openCo() {
+    coTmp = coIds.slice();
+    document.getElementById('coSearch').value = '';
+    setText('coPickTip', '');
+    renderPick();
+    coMask.style.display = 'block';
+    coModal.style.display = 'block';
+  }
+  function closeCo() {
+    coMask.style.display = 'none';
+    coModal.style.display = 'none';
+  }
+  renderCo();
+  document.getElementById('coSearch').addEventListener('input', renderPick);
+  document.getElementById('coSearch').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); renderPick(); }
+  });
+
   window.__planBack = 'repair/plan-list.html?dir=' + cur.id + '&topic=' + tp.id;
   window.__planSave = window.__planBack + (pi < 0 ? '&added=1' : '');
   window.__jnNew = 'repair/' + jnUrl(-1);
 
   document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#coPickBtn')) {
+      e.preventDefault(); e.stopPropagation(); openCo(); return;
+    }
+    if (e.target.closest && e.target.closest('#coSearchBtn')) {
+      e.preventDefault(); e.stopPropagation(); setText('coPickTip', ''); renderPick(); return;
+    }
+    if (e.target.closest && e.target.closest('#coModal .x, #coModal .js-co-close, #coMask')) {
+      e.preventDefault(); e.stopPropagation(); closeCo(); return;
+    }
+    if (e.target.closest && e.target.closest('#coOk')) {
+      e.preventDefault(); e.stopPropagation();
+      coIds = coTmp.slice(); closeCo(); renderCo(); return;
+    }
+    var pickRow = e.target.closest && e.target.closest('#coPickBody tr[data-cid]');
+    if (pickRow) {
+      e.preventDefault(); e.stopPropagation();
+      var cid = pickRow.getAttribute('data-cid');
+      if (!findCo(cid)) { return; }
+      var at = coTmp.indexOf(cid);
+      if (at >= 0) { coTmp.splice(at, 1); } else { coTmp.push(cid); }
+      setText('coPickTip', '');
+      renderPick(); return;
+    }
+    var coDel = e.target.closest && e.target.closest('.js-co-del');
+    if (coDel) {
+      e.preventDefault(); e.stopPropagation();
+      var did = coDel.getAttribute('data-id');
+      var di = coIds.indexOf(did);
+      if (di >= 0) { coIds.splice(di, 1); renderCo(); }
+      return;
+    }
     var g = e.target.closest && e.target.closest('[data-goto]');
     if (g) { e.preventDefault(); e.stopPropagation(); location.href = g.getAttribute('data-goto'); return; }
     var del = e.target.closest && e.target.closest('.js-del');

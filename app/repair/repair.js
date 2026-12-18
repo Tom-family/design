@@ -2,6 +2,7 @@
 (function () {
   var DIRS = window.RP_DIRS || [];
   var SHARED = window.RP_SHARED || {};
+  var COURSES = window.RP_COURSES || [];
   var G = window.RP_GLYPH || {};
   var ROOM = window.RP_ROOM || '';
   var PAGE = window.RP_PAGE || '';
@@ -41,6 +42,10 @@
   }
   function findTopic(d, id) {
     for (var i = 0; i < d.topics.length; i++) { if (d.topics[i].id === id) { return d.topics[i]; } }
+    return null;
+  }
+  function findCourse(id) {
+    for (var i = 0; i < COURSES.length; i++) { if (COURSES[i].id === id) { return COURSES[i]; } }
     return null;
   }
   function mountGlyphs() {
@@ -331,7 +336,7 @@
         tag: p.tag, hero: p.hero, sub: p.sub, scripts: p.scripts || [], hint: p.hint, acts: p.acts || [],
         videos: p.videos || (t && t.videos) || [],
         ladder: p.ladder || (t && t.ladder) || { title: '', items: [] },
-        course: p.course || (t && t.course) || SHARED.course
+        courses: p.courses || (t && t.courses) || SHARED.courses || []
       };
     }
     var topicPlans = topic ? plansOfTopic(topic).map(function (p) { return mkBatch(p, topic); }) : null;
@@ -443,12 +448,20 @@
 
     /* 导师给的锦囊：视频卡 0~N + 关系心法：标题句 + 3 条手风琴（随当前这套所属话题 / 方案） */
     function renderExtra(b) {
-      var vids = b.videos || [];
+      var vids = (b.videos || []).slice();
+      if (vids.length && vids.length < 3 && SHARED.videoMore) { vids.push(SHARED.videoMore); }
       $('#rVideos').innerHTML = vids.map(function (v, i) {
         var tone = v.tone || 'warm';
         return '<div class="rvid" data-v="' + i + '" data-name="' + esc(v.t.replace(/\n/g, '')) + '"><div class="rthumb ' + tone + '">' + thumbSvg(tone) +
           '<span class="rplay">' + ico('play') + '视频</span></div><b>' + nl(v.t) + '</b><p>' + esc(v.d) + '</p></div>';
       }).join('');
+      var vBox = $('#rVideos'), vDots = $('#rVidDots');
+      if (vDots) {
+        vDots.innerHTML = vids.length > 1 ? vids.map(function (v, i) {
+          return '<span class="rcdot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '"></span>';
+        }).join('') : '';
+      }
+      if (vBox) { vBox.scrollLeft = 0; }
       var ladder = b.ladder || { title: '', items: [] };
       $('#rLadderTitle').innerHTML = nl(ladder.title);
       $('#rLadderList').innerHTML = (ladder.items || []).map(function (it, i) {
@@ -480,11 +493,70 @@
     $('#rCourseLabel').textContent = SHARED.courseLabel;
     $('#rCourseTitle').textContent = SHARED.courseTitle;
     function renderCourse(b) {
-      var course = b.course || SHARED.course;
-      $('#rCourse').innerHTML = '<div class="rcov"><span class="ck">' + esc(course.k) + '</span><span class="cn">' +
-        esc(SHARED.courseTitle) + '</span></div><div class="rcard-tx"><span>' + esc(course.a) + '</span><b>' +
-        esc(course.b1) + '<br>' + esc(course.b2) + '</b><span class="go">' + esc(course.cta) + ico('arrow') + '</span></div>';
+      var box = $('#rCourse'), dots = $('#rCourseDots'), sec = $('#rCourseSec');
+      if (!box || !sec) { return; }
+      var ids = b.courses || [];
+      var list = [];
+      for (var ci = 0; ci < ids.length; ci++) {
+        var c = typeof ids[ci] === 'string' ? findCourse(ids[ci]) : ids[ci];
+        if (c && c.status === '上架中') { list.push(c); }   /* 仅展示上架中；下架不展示 */
+      }
+      if (!list.length) {                                   /* 全下架或未配置：整个课程模块隐藏 */
+        sec.style.display = 'none';
+        box.innerHTML = '';
+        if (dots) { dots.innerHTML = ''; }
+        return;
+      }
+      sec.style.display = '';
+      box.innerHTML = list.map(function (c) {
+        var tags = (c.tags || []).map(function (tg) {
+          return '<span class="rc-tag' + (tg === '进阶' ? ' adv' : '') + '">' + esc(tg) + '</span>';
+        }).join('');
+        return '<div class="rcard" data-cid="' + esc(c.id) + '" data-name="' + esc(c.name) + '">' +
+          '<div class="rcov cov-' + esc(c.cover || 'violet') + '"><span class="ck">' + esc(c.sub || '我力量') +
+          '</span><span class="cn">我力量</span></div>' +
+          '<div class="rcard-tx"><div class="rc-tags">' + tags + '</div><b>' + esc(c.name) + '</b>' +
+          '<p class="rc-intro">' + esc(c.intro || '') + '</p>' +
+          '<span class="go">查看学习内容' + ico('arrow') + '</span></div></div>';
+      }).join('');
+      if (dots) {
+        dots.innerHTML = list.length > 1 ? list.map(function (c, i) {
+          return '<span class="rcdot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '"></span>';
+        }).join('') : '';
+      }
+      box.scrollLeft = 0;
     }
+
+    /* 横向滑动卡槽：底部圆点同步 / 点击圆点切换（课程卡、锦囊视频卡共用） */
+    function bindCarousel(box, dotBox, itemSel) {
+      if (!box || !dotBox) { return; }
+      var syncDots = function () {
+        var cards = $$(itemSel, box);
+        var dots = $$('.rcdot', dotBox);
+        if (!cards.length || !dots.length) { return; }
+        var base = cards[0].offsetLeft, idx = 0, best = Infinity;
+        for (var i = 0; i < cards.length; i++) {
+          var diff = Math.abs(cards[i].offsetLeft - base - box.scrollLeft);
+          if (diff < best) { best = diff; idx = i; }
+        }
+        dots.forEach(function (dt, i) { dt.classList.toggle('on', i === idx); });
+      };
+      box.addEventListener('scroll', function () {
+        if (window.requestAnimationFrame) { requestAnimationFrame(syncDots); } else { syncDots(); }
+      });
+      dotBox.addEventListener('click', function (e) {
+        var dt = e.target.closest('.rcdot');
+        if (!dt) { return; }
+        var cards = $$(itemSel, box);
+        var idx = +dt.getAttribute('data-i');
+        if (!cards[idx]) { return; }
+        var base = cards[0].offsetLeft;
+        box.scrollTo({ left: cards[idx].offsetLeft - base, behavior: 'smooth' });
+        $$('.rcdot', dotBox).forEach(function (el, i) { el.classList.toggle('on', i === idx); });
+      });
+    }
+    bindCarousel($('#rCourse'), $('#rCourseDots'), '.rcard');
+    bindCarousel($('#rVideos'), $('#rVidDots'), '.rvid');
 
     /* 换个思路：不跳页，只换一套「主卡 / 沟通话术 / 行动建议 + 锦囊 / 心法 / 课程」 */
     var swapBtn = $('#rSwap');
@@ -533,10 +605,18 @@
         setTimeout(function () { location.href = HOME_URL; }, 600);
       });
     }
-    /* 其它点位：视频卡 / 更多帮助 / 课程卡给原型演示提示 */
+    /* 其它点位：视频卡 / 更多帮助给原型演示提示；课程卡点击进入课程详情页 */
     var scroll = $('.rscroll');
     scroll.addEventListener('click', function (e) {
-      var t = e.target.closest('.rvid, .raicard, .rtool, .rcard');
+      var card = e.target.closest('.rcard');
+      if (card) {
+        var cid = card.getAttribute('data-cid');
+        if (cid) {
+          location.href = 'course.html?id=' + encodeURIComponent(cid) + '&rel=' + encodeURIComponent(d.id) + (FIRST ? '&first=1' : '');
+          return;
+        }
+      }
+      var t = e.target.closest('.rvid, .raicard, .rtool');
       if (!t) { return; }
       var nm = t.getAttribute('data-name') || (t.id === 'rAI' ? SHARED.ai.t : SHARED.courseTitle);
       toast('原型演示：「' + nm + '」暂不展开');
