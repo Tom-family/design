@@ -26,13 +26,13 @@
     </div>
     <div class="mask"></div>
     <div class="modal" style="width:580px;top:56px">
-      <div class="mh"><span class="bdg">1</span>编辑方向<span class="x">✕</span></div>
+      <div class="mh"><span class="bdg">1</span><span id="fTitle">编辑方向</span><span class="wtip" id="fTitleTip" style="margin-left:10px;font-weight:400">恋爱与伴侣 · 编辑方向</span><span class="x">✕</span></div>
       <div class="mb">
         <div class="frow" style="margin-bottom:6px">
           <span class="lbl req"><span class="bdg">2</span>卡片图标</span>
           <div class="filebar" style="flex:1">
-            <span style="flex:1">direction_icon_love.png</span>
-            <span class="op">预览</span><span class="op">修改</span><span class="op danger">删除</span>
+            <span style="flex:1" id="dFile">direction_icon_love.png</span>
+            <span class="op" id="dPv">预览</span><span class="op" id="dEd">修改</span><span class="op danger" id="dDel">删除</span><span class="op" id="dUp" style="display:none">上传</span>
           </div>
         </div>
         <div class="frow" style="margin-bottom:14px">
@@ -41,24 +41,24 @@
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl req"><span class="bdg">3</span>方向名称</span>
-          <div class="inp" style="flex:1;color:#5a6169">恋爱与伴侣</div>
-          <span class="wtip mono" style="flex:none">5 / 8</span>
+          <div class="inp" id="dName" style="flex:1;color:#5a6169">恋爱与伴侣</div>
+          <span class="wtip mono" id="dNameC" style="flex:none">5 / 8</span>
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl req"><span class="bdg">4</span>卡片描述</span>
-          <div class="inp" style="flex:1;color:#5a6169">沟通、陪伴与亲密</div>
-          <span class="wtip mono" style="flex:none">8 / 16</span>
+          <div class="inp" id="dDesc" style="flex:1;color:#5a6169">沟通、陪伴与亲密</div>
+          <span class="wtip mono" id="dDescC" style="flex:none">8 / 16</span>
         </div>
         <div class="frow" style="align-items:flex-start;margin-bottom:14px">
           <span class="lbl req" style="padding-top:9px"><span class="bdg">5</span>提问标题</span>
           <div style="flex:1;min-width:0">
-            <div class="inp" style="height:72px;display:block;white-space:normal;line-height:1.9;padding:8px 11px;color:#5a6169">在两个人的相处里，<br>你最想改善什么？</div>
-            <div style="display:flex;font-size:11.5px;color:#9aa1a9;margin-top:4px"><span>09 页顶部问句，可换行（最多 2 行）</span><span style="margin-left:auto" class="mono">16 / 24</span></div>
+            <div class="inp" id="dAsk" style="height:72px;display:block;white-space:normal;line-height:1.9;padding:8px 11px;color:#5a6169">在两个人的相处里，<br>你最想改善什么？</div>
+            <div style="display:flex;font-size:11.5px;color:#9aa1a9;margin-top:4px"><span>09 页顶部问句，可换行（最多 2 行）</span><span style="margin-left:auto" class="mono" id="dAskC">16 / 24</span></div>
           </div>
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl"><span class="bdg">6</span>排序</span>
-          <div class="inp" style="flex:none;width:96px;color:#5a6169">1</div>
+          <div class="inp" id="dSort" style="flex:none;width:96px;color:#5a6169">1</div>
           <span class="wtip">小的在前，即 App 08 页方向顺序</span>
         </div>
         <div class="hintbar" style="margin-top:4px"><span class="bdg">7</span>保存即生效：显示在 App 08 页方向卡与 09 页问句；主色 / 底色固定不配；名称不可重复；新增默认「已下架」（最多上架 8 个）。</div>
@@ -91,6 +91,49 @@
   background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
   text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
 .modal .frow .lbl { width: 100px; white-space: nowrap; }</style>
+<script src="repair-pool.js"></script>
+<script>
+(function () {
+  function qs(n) {
+    var r = location.search.match(new RegExp('[?&]' + n + '=([^&]*)'));
+    return r ? decodeURIComponent(r[1]) : '';
+  }
+  function setText(id, v) { var el = document.getElementById(id); if (el) { el.textContent = v; } }
+  function setInp(id, v, ph) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    if (v) { el.textContent = v; el.style.color = '#5a6169'; }
+    else { el.textContent = ph || ''; el.style.color = '#b8bec5'; }
+  }
+  var pool = window.RP_WEB || [];
+  if (!pool.length) { return; }
+  var isNew = qs('new') === '1';
+  var id = qs('dir'), idx = -1, d = null;
+  if (!isNew) {
+    if (!id) { id = pool[0].id; }
+    for (var i = 0; i < pool.length; i++) { if (pool[i].id === id) { d = pool[i]; idx = i; break; } }
+    if (!d) { d = pool[0]; idx = 0; }
+  }
+  function show(id, on) { var el = document.getElementById(id); if (el) { el.style.display = on ? '' : 'none'; } }
+  setText('fTitle', isNew ? '新增方向' : '编辑方向');
+  setText('fTitleTip', isNew ? '填写方向信息，保存后默认下架' : d.name + ' · 编辑方向');
+  setText('dFile', isNew ? '未上传' : 'direction_icon_' + d.id + '.png');
+  var dFile = document.getElementById('dFile');
+  if (dFile) { dFile.style.color = isNew ? '#b8bec5' : ''; }
+  show('dPv', !isNew);
+  show('dEd', !isNew);
+  show('dDel', !isNew);
+  show('dUp', isNew);
+  setInp('dName', isNew ? '' : d.name, '请输入方向名称');
+  setInp('dDesc', isNew ? '' : (d.d1 || ''), '请输入卡片描述');
+  setInp('dAsk', isNew ? '' : d.ask, '请输入提问标题');
+  setText('dSort', isNew ? pool.length + 1 : idx + 1);
+  function cnt(cid, v, max) { setText(cid, String(v || '').length + ' / ' + max); }
+  cnt('dNameC', isNew ? '' : d.name, 8);
+  cnt('dDescC', isNew ? '' : (d.d1 || ''), 16);
+  cnt('dAskC', isNew ? '' : d.ask, 24);
+})();
+</script>
 <script>window.WF_PAGE = { '✕': 'repair/dir.html', '取消': 'repair/dir.html', '保存': 'repair/dir.html' };</script>
 <script src="../wf.js"></script>
 </body></html>

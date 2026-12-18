@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>方案列表 · 关系维修站</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">17 / 关系维修站 · 话题配置</span><h1>关系维修站 · 方案列表（右侧抽屉 · 一行一套）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">16 / 关系维修站 · 方案列表</span><h1>关系维修站 · 方案列表（右侧抽屉 · 一行一套）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
@@ -77,12 +77,12 @@
                 </tr>
               </tbody>
             </table>
-            <div class="wtip" id="pCnt" style="margin-top:8px"><span class="bdg">10</span>共 3 套 · 10 页「换个思路」从本话题方案池不重复轮询</div>
+            <div class="wtip" id="pCnt" style="margin-top:8px"><span class="bdg">10</span>共 3 套 · 10 页「换个思路」从本话题方案池不重复轮换，取完进入下一层</div>
           </div>
         </div>
       </div>
       <div style="height:50px;border-top:1px solid #e3e6ea;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px;flex:none">
-        <span class="wtip" style="margin-right:auto">增删改在 16 弹窗保存后立即生效；本页只读</span>
+        <span class="wtip" style="margin-right:auto">增删改在 15 弹窗保存后立即生效；本页只读</span>
         <div class="btn sm ghost">关闭</div>
       </div>
     </div>
@@ -90,23 +90,23 @@
   <div class="statebar">
     <span><span class="bdg">11</span>空态：暂无方案，先配第 1 套</span>
     <span><span class="bdg">12</span>删除二次确认：只剩 1 套时「删除」置灰不可点</span>
-    <span><span class="bdg">13</span>16 弹窗保存后回本抽屉、刷新表格并 toast「已保存」</span>
+    <span><span class="bdg">13</span>15 弹窗保存后回本抽屉、刷新表格并 toast「已保存」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
     <li><b>1</b> 入口：13 页行内「方案列表」→ 抽屉右滑、背景压暗（带方向 + 话题）；✕ / 关闭 回 13。</li>
     <li><b>2</b> 一行 = 一套完整方案（主卡 + 话术 3 + 建议 3 + 锦囊 0~N + 心法 3）；10 页随机取 1 套，「换个思路」在本话题方案池内不重复轮换，取完再进入下一层。</li>
-    <li><b>3</b> 「+ 新增方案」→ 16 弹窗；保存回抽屉、追加到末位、表格多一行。</li>
-    <li><b>4</b> 主卡：小标签 + 大字标题（说明在 16 弹窗配）。</li>
+    <li><b>3</b> 「+ 新增方案」→ 15 弹窗；保存回抽屉、追加到末位、表格多一行。</li>
+    <li><b>4</b> 主卡：小标签 + 大字标题（说明在 15 弹窗配）。</li>
     <li><b>5</b> 沟通话术：默认 3 个，本列只显示个数。</li>
     <li><b>6</b> 行动建议：默认 3 条（10 页「今天的小练习」），本列只显示条数。</li>
-    <li><b>7</b> 锦囊：0~N 个，本列只显示个数，0 个显示「未配（0 个）」；单个在 18 弹窗配。</li>
+    <li><b>7</b> 锦囊：0~N 个，本列只显示个数，0 个显示「未配（0 个）」；单个在 17 弹窗配。</li>
     <li><b>8</b> 关系心法：默认 3 条，本列只显示条数。</li>
-    <li><b>9</b> 操作：编辑 → 16 弹窗 / 删除 → 二次确认、逻辑删除；至少保留 1 套。</li>
+    <li><b>9</b> 操作：编辑 → 15 弹窗 / 删除 → 二次确认、逻辑删除；至少保留 1 套。</li>
     <li><b>10</b> 条数：该话题方案总数。</li>
   </ol><ol start="11">
     <li><b>11</b> 空态：暂无方案，点「+ 新增方案」配第一套；至少 1 套才下发 09 / 10 页。</li>
     <li><b>12</b> 只剩 1 套时「删除」置灰不可点。</li>
-    <li><b>13</b> 16 保存回本抽屉刷新表格；18 保存回 16 弹窗刷新锦囊表格；本页只读（增删改在 16 / 18）。</li>
+    <li><b>13</b> 15 保存回本抽屉刷新表格；17 保存回 15 弹窗刷新锦囊表格；本页只读（增删改在 15 / 17）。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -175,12 +175,12 @@
     document.getElementById('pCntH').textContent = plans.length;
     document.getElementById('pTip').textContent = cur.name + ' · ' + tp.title + ' · ' + (plans.length ? '共 ' + plans.length + ' 套' : '暂无方案');
     document.getElementById('pCnt').innerHTML = '<span class="bdg">10</span>' + (plans.length
-      ? '共 ' + plans.length + ' 套 · 10 页「换个思路」从本话题方案池不重复轮询'
+      ? '共 ' + plans.length + ' 套 · 10 页「换个思路」从本话题方案池不重复轮换，取完进入下一层'
       : '暂无方案 · 至少 1 套才下发 09 页');
   }
   render();
 
-  /* 从 16 弹窗「新增」保存回来：演示「配一套，列表多一行」真实落到末位 */
+  /* 从 15 弹窗「新增」保存回来：演示「配一套，列表多一行」真实落到末位 */
   if (/[?&]added=1/.test(location.search)) {
     plans.push({
       tag: '新方案（演示）', hero: '（演示）刚配好的一套方案', sub: '保存后追加到末位；演示不落库',

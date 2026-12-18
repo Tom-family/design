@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑一套方案 · 关系维修站</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">16 / 关系维修站 · 一套方案</span><h1>关系维修站 · 新增 / 编辑一套方案（弹窗 · 10 页整页内容）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">15 / 关系维修站 · 一套方案</span><h1>关系维修站 · 新增 / 编辑一套方案（弹窗 · 10 页整页内容）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:0">
       <div class="nav">每日打卡</div>
@@ -82,7 +82,7 @@
               <div class="blk-b">
                 <div class="toolbar" style="margin:0 0 4px">
                   <div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>+ 新增锦囊</div>
-                  <div class="right"><div class="wtip">单个锦囊的新增 / 编辑 → 18 弹窗；删除在本表行内</div></div>
+                  <div class="right"><div class="wtip">单个锦囊的新增 / 编辑 → 17 弹窗；删除在本表行内</div></div>
                 </div>
                 <table class="wf mini">
                   <thead><tr><th style="width:34px">序号</th><th style="width:46px">排序</th><th style="width:140px">锦囊标题</th><th style="width:126px">锦囊简介</th><th style="width:104px">视频</th><th style="width:78px">操作</th></tr></thead>
@@ -126,12 +126,12 @@
     <span><span class="bdg">12</span>保存后回来源页 toast「已保存」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 入口：17 抽屉「+ 新增方案」/ 行内「编辑」；点遮罩不关闭。</li>
+    <li><b>1</b> 入口：16 抽屉「+ 新增方案」/ 行内「编辑」；点遮罩不关闭。</li>
     <li><b>2</b> 主卡：小标签 ≤10 字、标题 ≤20 字（可换行）、说明 ≤40 字，显示在 10 页顶部大卡。</li>
     <li><b>3</b> 沟通话术：默认 3 个，tab 标题 ≤5 字（默认「表达感受」「确认意思」「说清边界」，可改）+ 内容 ≤60 字；10 页按 tab 切换、「复制」复制当前那句；底部提示语与「复制」固定不配。</li>
     <li><b>4</b> 行动建议：默认 3 条，标题 ≤20 字、说明 ≤50 字；10 页「今天的小练习」按 01→03 展示、可逐条勾选。</li>
-    <li><b>5</b> 锦囊：0~N 个（标题 + 简介 + 1 个视频 + 排序值），随这一套走；本表只做入口与预览；10 页按排序值从小到大展示，0 个不展示该区块。</li>
-    <li><b>6</b> 「+ 新增锦囊」/「编辑」→ 18 弹窗；「删除」→ 二次确认，可删到 0 个。</li>
+    <li><b>5</b> 锦囊：0~N 个（标题 + 简介 + 1 个视频 + 排序值），随这一套走；本表只做入口与预览；10 页按排序值从小到大展示，0 个不展示该区块；超过 2 个左右横滑，右侧露半张下一张 + 圆点 / 箭头提示。</li>
+    <li><b>6</b> 「+ 新增锦囊」/「编辑」→ 17 弹窗；「删除」→ 二次确认，可删到 0 个。</li>
   </ol><ol start="7">
     <li><b>7</b> 关系心法：默认 3 条，标题句 ≤24 字（可换行）+ 3 条「标题 + 说明」；10 页手风琴展示。</li>
     <li><b>8</b> 口径：一套 = 10 页一整页内容；「换个思路」按 当前话题 → 当前方向 → 其他方向 方案池随机不重复轮换，全部看完置灰（详见 App 10 页标注 12）。</li>
@@ -228,7 +228,7 @@
     setInp('lD' + s, li[s] && li[s].d, '请输入这条心法的说明');
   }
 
-  /* ---- 锦囊表格（0~N 个，单个走 18 弹窗） ---- */
+  /* ---- 锦囊表格（0~N 个，单个走 17 弹窗） ---- */
   function jnUrl(i) {
     var u = 'jinnang-form.html?dir=' + cur.id + '&topic=' + tp.id + '&plan=' + (pi >= 0 ? pi : 'new');
     if (i >= 0) { u += '&v=' + i; }
@@ -242,7 +242,7 @@
   }
   function render() {
     tb.innerHTML = vd.length ? vd.map(rowHtml).join('')
-      : '<tr><td colspan="6" style="text-align:center;color:#9aa1a9;padding:14px 0">本套暂未配锦囊（可配 0~N 个），点左上「+ 新增锦囊」去 18 弹窗配</td></tr>';
+      : '<tr><td colspan="6" style="text-align:center;color:#9aa1a9;padding:14px 0">本套暂未配锦囊（可配 0~N 个），点左上「+ 新增锦囊」去 17 弹窗配</td></tr>';
     setText('jnCnt', vd.length);
     setText('jnTip', vd.length
       ? '本套共 ' + vd.length + ' 个 · 10 页按排序值从小到大展示；0 个 = 不展示该区块'
@@ -250,7 +250,7 @@
   }
   render();
 
-  /* 从 18 弹窗「新增锦囊」保存回来：演示「加一个，表格多一行」 */
+  /* 从 17 弹窗「新增锦囊」保存回来：演示「加一个，表格多一行」 */
   if (/[?&]added=1/.test(location.search)) {
     vd.push({ t: '（演示）刚配好的锦囊', d: '保存后回表格；演示不落库', sort: vd.length + 1 });
     render();

@@ -312,7 +312,7 @@
 
     /* 前三个区块（主卡 / 沟通话术 / 行动建议）+ 锦囊 / 心法 / 课程：
        选了话题 → 从该话题的方案里随机取 1 套，点「换个思路」换另一套（不重复，全部展示完再重新随机）；
-       未选话题 → 从该方向话题池（所有话题的全部方案）随机取 1 套轮询 */
+       未选话题 → 从该方向话题池（所有话题的全部方案）随机取 1 套轮换 */
     function plansOfTopic(t) {
       if (t.plans && t.plans.length) { return t.plans; }
       if (!t.scripts || !t.scripts.length) { return []; }

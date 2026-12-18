@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑锦囊 · 关系维修站</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">18 / 关系维修站 · 锦囊</span><h1>关系维修站 · 新增 / 编辑锦囊（弹窗 · 属于某一套方案）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">17 / 关系维修站 · 锦囊</span><h1>关系维修站 · 新增 / 编辑锦囊（弹窗 · 属于某一套方案）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
@@ -69,28 +69,28 @@
 
         <div class="hintbar" style="margin:10px 0 2px"><span class="bdg">6</span>保存即生效：显示在 App 10 页「导师给的锦囊」；属当前这一套，0~N 个，按排序值从小到大展示，0 个不展示该区块。</div>
       </div>
-      <div class="mf" style="height:48px"><span class="wtip" id="jFoot" style="margin-right:auto">编辑原地更新；删除在 16 弹窗行内（二次确认，可删到 0 个）</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">7</span>保存</div></div>
+      <div class="mf" style="height:48px"><span class="wtip" id="jFoot" style="margin-right:auto">编辑原地更新；删除在 15 弹窗行内（二次确认，可删到 0 个）</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">7</span>保存</div></div>
     </div>
   </div>
   <div class="statebar">
     <span><span class="bdg">8</span>校验失败：红字提示 + 首个错误聚焦</span>
     <span><span class="bdg">9</span>视频未上传：拦截保存</span>
-    <span><span class="bdg">10</span>保存后回 16 弹窗 toast「已保存」</span>
+    <span><span class="bdg">10</span>保存后回 15 弹窗 toast「已保存」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 入口：16 弹窗锦囊表格「+ 新增锦囊」/ 行内「编辑」；点遮罩不关闭。</li>
+    <li><b>1</b> 入口：15 弹窗锦囊表格「+ 新增锦囊」/ 行内「编辑」；点遮罩不关闭。</li>
     <li><b>2</b> 锦囊标题：必填、≤18 字，10 页锦囊卡标题。</li>
     <li><b>3</b> 锦囊简介：必填、≤24 字，10 页锦囊卡简介。</li>
     <li><b>4</b> 排序值：选填数字，小的在前，不填排到最后；新增默认「本套个数 + 1」；10 页按它从小到大展示。</li>
     <li><b>5</b> 视频：必填、固定 1 个；有文件显示文件行，无文件只显示上传框；「修改」就地替换；mp4 / mov，≤ 200 MB。</li>
     <li><b>6</b> 口径：属当前这一套，换方案换整套；一套 0~N 个；0 个时 10 页不展示该区块。</li>
   </ol><ol start="7">
-    <li><b>7</b> 保存 → 回 16 弹窗并刷新锦囊表格；保存即生效。</li>
+    <li><b>7</b> 保存 → 回 15 弹窗并刷新锦囊表格；保存即生效。</li>
     <li><b>8</b> 校验逐条红字：标题 / 简介为空或超字数、排序值非数字、未上传视频。</li>
     <li><b>9</b> 视频未上传时拦截保存，提示「请先上传视频」。</li>
-    <li><b>10</b> 保存后回 16 弹窗并 toast「已保存」。</li>
+    <li><b>10</b> 保存后回 15 弹窗并 toast「已保存」。</li>
   </ol></div>
-  <div class="wtip" style="margin-top:6px">不在此配置：主卡 / 话术 / 建议 / 心法在 16 弹窗配；删除在 16 弹窗行内做（二次确认，可删到 0 个），本页不删。原型：仅本套第 1 个锦囊演示「已上传」态，其余显示未上传态。</div></div>
+  <div class="wtip" style="margin-top:6px">不在此配置：主卡 / 话术 / 建议 / 心法在 15 弹窗配；删除在 15 弹窗行内做（二次确认，可删到 0 个），本页不删。原型：仅本套第 1 个锦囊演示「已上传」态，其余显示未上传态。</div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
 <style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
@@ -134,7 +134,7 @@
   setText('cTopic', tp.title);
   setText('jTitle', isEdit ? '编辑锦囊' : '新增锦囊');
   setText('jTip', cur.name + ' · ' + tp.title + ' · ' + setName + ' · ' + (isEdit ? '第 ' + (vi + 1) + ' 个' : '新增锦囊'));
-  setText('jFoot', isEdit ? '编辑原地更新；删除在 16 弹窗行内（二次确认，可删到 0 个）' : '保存回 16 弹窗并刷新表格；一套可配 0 个到多个');
+  setText('jFoot', isEdit ? '编辑原地更新；删除在 15 弹窗行内（二次确认，可删到 0 个）' : '保存回 15 弹窗并刷新表格；一套可配 0 个到多个');
 
   if (isEdit) {
     setInp('jT', item.t);
