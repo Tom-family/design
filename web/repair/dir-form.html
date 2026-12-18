@@ -11,7 +11,6 @@
       <div class="nav">关系维修站</div>
       <div class="nav sub on">方向配置</div>
       <div class="nav sub">话题配置</div>
-      <div class="nav sub">兜底方案配置</div>
     </div>
     <div class="main" style="margin-left:220px;opacity:.45">
       <div class="crumb">关系维修站 / 方向配置 / 编辑方向</div>
@@ -38,7 +37,7 @@
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl"></span>
-          <span class="wtip">运营手动上传图片；无文件时这里只有上传框，两个状态不同时出现。显示在 App 08 页方向卡片最前面（与名称并排的小图标）</span>
+          <span class="wtip">运营手动上传，显示在 App 08 页方向卡最前面；未上传只显示上传框</span>
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl req"><span class="bdg">3</span>方向名称</span>
@@ -54,15 +53,15 @@
           <span class="lbl req" style="padding-top:9px"><span class="bdg">5</span>提问标题</span>
           <div style="flex:1;min-width:0">
             <div class="inp" style="height:72px;display:block;white-space:normal;line-height:1.9;padding:8px 11px;color:#5a6169">在两个人的相处里，<br>你最想改善什么？</div>
-            <div style="display:flex;font-size:11.5px;color:#9aa1a9;margin-top:4px"><span>09 页顶部问句，支持换行（最多 2 行）</span><span style="margin-left:auto" class="mono">16 / 24</span></div>
+            <div style="display:flex;font-size:11.5px;color:#9aa1a9;margin-top:4px"><span>09 页顶部问句，可换行（最多 2 行）</span><span style="margin-left:auto" class="mono">16 / 24</span></div>
           </div>
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl"><span class="bdg">6</span>排序</span>
           <div class="inp" style="flex:none;width:96px;color:#5a6169">1</div>
-          <span class="wtip">数字小的在前，与 App 08 页方向卡片顺序一致</span>
+          <span class="wtip">小的在前，即 App 08 页方向顺序</span>
         </div>
-        <div class="hintbar" style="margin-top:4px"><span class="bdg">7</span>保存即生效：卡片图标 / 方向名称 / 卡片描述显示在 <b>App 08 页方向卡片</b>，提问标题显示在 <b>09 页顶部问句</b>；<b>卡片图标由运营手动上传图片</b>，<b>主色 / 底色由设计稿固定、后台不配</b>；名称不可与已有方向重复；<b>新增保存后默认「已下架」</b>，需在 11 列表点上架才在 App 08 展示（最多上架 8 个）。</div>
+        <div class="hintbar" style="margin-top:4px"><span class="bdg">7</span>保存即生效：显示在 App 08 页方向卡与 09 页问句；主色 / 底色固定不配；名称不可重复；新增默认「已下架」（最多上架 8 个）。</div>
       </div>
       <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">8</span>保存</div></div>
     </div>
@@ -73,18 +72,18 @@
     <span><span class="bdg">11</span>编辑无改动：「未修改无法提交」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 入口：11 工具条「<b>+ 新增方向</b>」与行内「<b>编辑</b>」；<b>一个弹窗承载新增 / 编辑</b>，标题随态变化，点遮罩不关闭。</li>
-    <li><b>2</b> 卡片图标：<b>必填，由运营手动上传图片</b>；有文件显示文件名 + 预览 / 修改 / 删除，无文件只显示上传框（两个状态不同时出现）；显示在 <b>App 08 页方向卡片最前面</b>（与名称并排的小图标）。</li>
-    <li><b>3</b> 方向名称<b>必填、≤8 字</b>，与已有方向<b>不可重名</b>；显示在 App 08 页方向卡片标题。</li>
-    <li><b>4</b> 卡片描述<b>必填、≤16 字</b>，是 08 页方向卡片标题下的一句话。</li>
-    <li><b>5</b> 提问标题<b>必填、≤24 字</b>，支持换行（最多 2 行），显示在 09 页顶部问句。</li>
+    <li><b>1</b> 入口：11 页「+ 新增方向」/ 行内「编辑」，同一弹窗；点遮罩不关闭。</li>
+    <li><b>2</b> 卡片图标：必填；有文件显示文件行，无文件只显示上传框（两态互斥）；显示在 08 页方向卡最前面。</li>
+    <li><b>3</b> 方向名称：必填，≤8 字，不可重名。</li>
+    <li><b>4</b> 卡片描述：必填，≤16 字，显示在 08 页方向卡第一行（第二行描述为原型内置）。</li>
+    <li><b>5</b> 提问标题：必填，≤24 字，可换行（最多 2 行），显示在 09 页问句。</li>
   </ol><ol start="6">
-    <li><b>6</b> 排序：选填数字，小的在前；不填默认排到最后。</li>
-    <li><b>7</b> 图标图片 / 文案可配，<b>主色与底色（卡片渐变底色）由设计稿固定</b>，后台不配，避免运营配出不可用的配色。</li>
-    <li><b>8</b> 保存 → 关闭弹窗、刷新 11 列表并 toast「已保存」；新增追加到末位、<b>默认「已下架」</b>（需在 11 列表点上架才在 App 08 展示，最多上架 8 个），编辑原地更新且上下架状态不变。</li>
-    <li><b>9</b> 校验逐条红字：未上传图标图片 / 名称空 / 描述空 / 提问标题空 / 超字数。</li>
-    <li><b>10</b> 重名校验在保存时由服务端拦截，红字提示「名称已存在」。</li>
-    <li><b>11</b> 编辑没改动时点保存提示「未修改无法提交」；删除在 11 行内操作，本页不提供删除。</li>
+    <li><b>6</b> 排序：选填数字，小的在前；不填排到最后。</li>
+    <li><b>7</b> 图标 / 文案可配；主色与底色固定，后台不配。</li>
+    <li><b>8</b> 保存 → 回 11 列表并 toast「已保存」；新增默认「已下架」，编辑保持原上下架状态。</li>
+    <li><b>9</b> 校验：图标未传 / 名称、描述、提问标题为空或超字数 → 红字提示 + 首个错误聚焦。</li>
+    <li><b>10</b> 名称重复：保存时拦截，提示「名称已存在」。</li>
+    <li><b>11</b> 编辑无改动：提示「未修改无法提交」；删除在 11 行内操作。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>

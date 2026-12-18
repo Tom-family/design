@@ -11,13 +11,12 @@
       <div class="nav">关系维修站</div>
       <div class="nav sub">方向配置</div>
       <div class="nav sub on">话题配置</div>
-      <div class="nav sub">兜底方案配置</div>
     </div>
     <div class="main" style="margin-left:220px;opacity:.45">
       <div class="crumb">关系维修站 / 话题配置</div>
       <div class="toolbar">
         <div class="btn pri">+ 新增话题</div>
-        <div class="right"><div class="wtip">09 页从话题池随机取 6 个话题；10 页从所选话题的方案里随机取 1 套</div></div>
+        <div class="right"><div class="wtip">09 页从话题池随机取 6 个话题；10 页从话题方案池随机取 1 套</div></div>
       </div>
       <table class="wf mini">
         <thead><tr><th style="width:56px">序号</th><th style="width:140px">所属方向</th><th style="width:200px">话题标题</th><th style="width:360px">话题描述</th><th style="width:90px">方案</th><th style="width:220px">操作</th></tr></thead>
@@ -38,7 +37,7 @@
         <div class="frow" style="margin-bottom:10px">
           <span class="lbl req" style="width:88px">所属方向</span>
           <div class="sel" id="fDirSel" data-opts="恋爱与伴侣,感情危机,孩子与教育,情绪与压力,父母与家庭,人际与职场,成长与方向" style="flex:none;width:210px;height:32px;font-size:12.5px;color:#5a6169"><span class="bdg">2</span> 恋爱与伴侣 </div>
-          <span class="wtip">话题归属该方向的话题池；新增默认带 13 页当前筛选的方向，可改</span>
+          <span class="wtip">归属该方向话题池；新增默认带 13 页当前方向</span>
         </div>
         <div class="frow" style="margin-bottom:10px">
           <span class="lbl req" style="width:88px">话题标题</span>
@@ -50,9 +49,9 @@
           <div class="inp" id="fDescInp" style="flex:1;height:32px;font-size:12.5px;color:#5a6169"><span class="bdg">4</span>明明想靠近，却总说成指责</div>
           <span class="wtip mono" style="width:48px;flex:none">11 / 24</span>
         </div>
-        <div class="hintbar" style="margin:2px 0 8px"><span class="bdg">5</span>本弹窗<b>只配话题本身</b>（09 页话题卡片：标题 + 描述）；<b>App 10 页的内容都不在这里配</b>——保存后回 13 页、点该话题行的「<b>方案列表</b>」（17 抽屉）进<b>方案表格（一行一套）</b>，再用 <b>16 弹窗</b>配一整套（主卡 / 沟通话术 3 个 / 行动建议 3 条 / 锦囊 0~N 个 / 关系心法 3 条）。<b>新话题默认 0 套方案</b>，配好至少 1 套才下发。</div>
+        <div class="hintbar" style="margin:2px 0 8px"><span class="bdg">5</span>只配话题本身（09 页卡片：标题 + 描述）；10 页内容保存后去 17 抽屉配。新话题默认 0 套，至少 1 套才下发。</div>
       </div>
-      <div class="mf" style="height:50px"><span class="wtip" style="margin-right:auto">保存后回 13 列表（带当前方向）；话题本身随时可再编辑</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>保存</div></div>
+      <div class="mf" style="height:50px"><span class="wtip" style="margin-right:auto">保存后回 13 列表（带当前方向）</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>保存</div></div>
     </div>
   </div>
   <div class="statebar">
@@ -61,16 +60,16 @@
     <span><span class="bdg">9</span>保存后回 13 列表 toast「已保存」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 入口：13 工具条「<b>+ 新增话题</b>」与行内「<b>编辑</b>」；<b>同一个弹窗</b>承载新增 / 编辑（新增时标题为「新增话题」，字段为空）。点遮罩不关闭。</li>
-    <li><b>2</b> 所属方向（必填下拉）：话题归属该方向的话题池；<b>新增默认带 13 页当前筛选的方向，可改</b>；编辑时改方向 = 把话题移到新方向话题池末位。</li>
-    <li><b>3</b> 话题标题 ≤14 字，显示在 09 页话题卡片标题。</li>
-    <li><b>4</b> 话题描述 ≤24 字，显示在 09 页话题卡片描述。</li>
-    <li><b>5</b> <b>本弹窗只配话题本身</b>；App 10 页的内容全部在 <b>17 方案列表抽屉</b>里配：抽屉是一张<b>方案表格（一行 = 一套）</b>，「+ 新增方案」/ 行内「编辑」→ <b>16 弹窗</b>配<b>一整套</b>（主卡 / 沟通话术 3 个 / 行动建议 3 条 / 锦囊 0~N 个 / 关系心法 3 条，<b>锦囊 / 心法随这一套走</b>）；一个话题可配多套，10 页随机取 1 套。<b>新话题默认 0 套方案</b>，至少配 1 套才下发 09 页。</li>
+    <li><b>1</b> 入口：13 页「+ 新增话题」/ 行内「编辑」，同一弹窗；点遮罩不关闭。</li>
+    <li><b>2</b> 所属方向：必填；新增默认带 13 页当前方向，编辑改方向 = 移到新方向话题池末位。</li>
+    <li><b>3</b> 话题标题：必填，≤14 字，09 页话题卡标题。</li>
+    <li><b>4</b> 话题描述：必填，≤24 字，09 页话题卡描述。</li>
+    <li><b>5</b> 只配话题本身；10 页方案内容保存后去 17 抽屉配；新话题默认 0 套，至少 1 套才下发。</li>
   </ol><ol start="6">
-    <li><b>6</b> 保存 → 校验通过后关闭弹窗、刷新 13 列表并 toast「已保存」；<b>保存即生效</b>，App 不用发版。</li>
-    <li><b>7</b> 校验逐条红字、首个错误聚焦（<b>所属方向未选</b> / 话题标题空 / 话题描述空 / 超字数）。</li>
-    <li><b>8</b> 必填为空或超字数时不保存；编辑没改动时提示「未修改无法提交」。</li>
-    <li><b>9</b> 保存 / 新增后回到 13（带当前方向筛选）并 toast「已保存」，新话题追加到该方向话题池末位（方案 0 套）；接着在该行点「方案列表」去 17 抽屉配内容。</li>
+    <li><b>6</b> 保存 → 关弹窗、回 13 列表 toast「已保存」，即生效；新话题追加到该方向话题池末位。</li>
+    <li><b>7</b> 校验：逐条红字提示 + 首个错误聚焦（所属方向 / 标题 / 描述）。</li>
+    <li><b>8</b> 必填为空或超字数不保存；编辑无改动提示「未修改无法提交」。</li>
+    <li><b>9</b> 保存后回 13 列表（带当前方向）。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>

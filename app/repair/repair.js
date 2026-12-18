@@ -6,7 +6,7 @@
   var ROOM = window.RP_ROOM || '';
   var PAGE = window.RP_PAGE || '';
   var STORE = 'xtt_repair';
-  /* 首页：App 首页（13，含关系维修站入口）。完成定制 / 关闭退出都回首页 */
+  /* 首页：App 首页（13，含关系维修站入口）。完成定制 / 关闭退出都回首页 */    
   var HOME_URL = '../home/home.html';
   /* 新用户首访强推模式：仅 ?first=1 进入（客户端启动时 done !== true 才拉起） */
   var FIRST = qs('first') === '1';
@@ -297,9 +297,9 @@
   function initResult() {
     var st = loadState();
     var d = findDir(qs('rel') || st.rel || 'social');
-    var plan = d.plan;
+    var plan = d.plan || {};
 
-    /* 09 页选中的话题：主卡 + 沟通话术取该话题的后台配置；未选（直开 / 都不太符合）回退方向配置 */
+    /* 09 页选中的话题：主卡 + 沟通话术取该话题的后台配置；未选（直开 / 都不太符合）用该方向话题池 */
     var topic = st.rel === d.id
       ? findTopic(d, (st.picked && st.picked[0]) || st.main || '')
       : null;
@@ -310,13 +310,13 @@
     $('#rScriptSub').textContent = plan.scriptSub || '先挑一句最接近此刻心情的话';
     $('#rLadderSub').textContent = plan.ladderSub || '换一个角度，看看心里的结';
 
-    /* 前三个区块（主卡 / 沟通话术 / 行动建议）：
-       选了话题 → 从该话题的「方案」里随机取 1 套，「换个问题」换另一套（不重复，全部展示完再重新随机）；
-       未选话题 → 用方向兜底方案第 1 波，「换个问题」轮换方向后续波 */
+    /* 前三个区块（主卡 / 沟通话术 / 行动建议）+ 锦囊 / 心法 / 课程：
+       选了话题 → 从该话题的方案里随机取 1 套，点「换个思路」换另一套（不重复，全部展示完再重新随机）；
+       未选话题 → 从该方向话题池（所有话题的全部方案）随机取 1 套轮询 */
     function plansOfTopic(t) {
       if (t.plans && t.plans.length) { return t.plans; }
       if (!t.scripts || !t.scripts.length) { return []; }
-      return [{ tag: t.tag, hero: t.hero, sub: t.sub, scripts: t.scripts, acts: (plan && plan.acts) || [] }];
+      return [{ tag: t.tag, hero: t.hero, sub: t.sub, scripts: t.scripts, acts: t.acts || [] }];
     }
     function shuffle(list) {
       var a = list.slice();
@@ -326,14 +326,26 @@
       }
       return a;
     }
-    var topicPlans = topic ? plansOfTopic(topic) : null;
-    var batches = (topicPlans && topicPlans.length)
-      ? shuffle(topicPlans)
-      : [{ tag: plan.tag, hero: plan.hero, sub: plan.sub, scripts: plan.scripts, hint: plan.hint, acts: plan.acts }].concat(plan.alt || []);
-    /* 导师锦囊 / 关系心法 / 我力量课程：选了话题取该话题配置，未选回退方向 / 公共配置 */
-    var vids = (topic && topic.videos) || plan.videos;
-    var ladder = (topic && topic.ladder) || plan.ladder;
-    var course = (topic && topic.course) || SHARED.course;
+    function mkBatch(p, t) {
+      return {
+        tag: p.tag, hero: p.hero, sub: p.sub, scripts: p.scripts || [], hint: p.hint, acts: p.acts || [],
+        videos: p.videos || (t && t.videos) || [],
+        ladder: p.ladder || (t && t.ladder) || { title: '', items: [] },
+        course: p.course || (t && t.course) || SHARED.course
+      };
+    }
+    var topicPlans = topic ? plansOfTopic(topic).map(function (p) { return mkBatch(p, topic); }) : null;
+    var dirPlans = null;
+    if (!topic) {
+      dirPlans = [];
+      (d.topics || []).forEach(function (t) {
+        plansOfTopic(t).forEach(function (p) { dirPlans.push(mkBatch(p, t)); });
+      });
+    }
+    var pool = (topicPlans && topicPlans.length) ? topicPlans : (dirPlans || []);
+    var batches = pool.length
+      ? shuffle(pool)
+      : [mkBatch({ tag: '', hero: '', sub: '', scripts: [{ tab: '表达感受', text: '' }, { tab: '确认意思', text: '' }, { tab: '说清边界', text: '' }], acts: [] }, null)];
     var bi = 0;
     var curTab = 0;
     var tabBox = $('#rTabs');
@@ -372,6 +384,8 @@
           nl(a.d).replace(/_{3}/g, '<u></u>') + '</p></div></li>';
       }).join('');
       syncActs();
+      renderExtra(b);
+      renderCourse(b);
     }
     renderBatch();
 
@@ -417,21 +431,23 @@
       }
     });
 
-    /* 导师给的锦囊：2 个视频卡 */
-    $('#rVideos').innerHTML = vids.map(function (v, i) {
-      var tone = v.tone || 'warm';
-      return '<div class="rvid" data-v="' + i + '" data-name="' + esc(v.t.replace(/\n/g, '')) + '"><div class="rthumb ' + tone + '">' + thumbSvg(tone) +
-        '<span class="rplay">' + ico('play') + '视频</span></div><b>' + nl(v.t) + '</b><p>' + esc(v.d) + '</p></div>';
-    }).join('');
-
-    /* 关系心法：标题句 + 3 条手风琴 */
-    $('#rLadderTitle').innerHTML = nl(ladder.title);
+    /* 导师给的锦囊：视频卡 0~N + 关系心法：标题句 + 3 条手风琴（随当前这套所属话题 / 方案） */
+    function renderExtra(b) {
+      var vids = b.videos || [];
+      $('#rVideos').innerHTML = vids.map(function (v, i) {
+        var tone = v.tone || 'warm';
+        return '<div class="rvid" data-v="' + i + '" data-name="' + esc(v.t.replace(/\n/g, '')) + '"><div class="rthumb ' + tone + '">' + thumbSvg(tone) +
+          '<span class="rplay">' + ico('play') + '视频</span></div><b>' + nl(v.t) + '</b><p>' + esc(v.d) + '</p></div>';
+      }).join('');
+      var ladder = b.ladder || { title: '', items: [] };
+      $('#rLadderTitle').innerHTML = nl(ladder.title);
+      $('#rLadderList').innerHTML = (ladder.items || []).map(function (it, i) {
+        return '<li data-i="' + i + '"' + (i === 0 ? ' class="open"' : '') + '><div class="rli-h"><span class="no">' +
+          esc(it.no) + '</span><b>' + esc(it.t) + '</b><span class="rchev">' + ico('chev') + '</span></div>' +
+          '<p class="rli-d">' + esc(it.d) + '</p></li>';
+      }).join('');
+    }
     var lBox = $('#rLadderList');
-    lBox.innerHTML = ladder.items.map(function (it, i) {
-      return '<li data-i="' + i + '"' + (i === 0 ? ' class="open"' : '') + '><div class="rli-h"><span class="no">' +
-        esc(it.no) + '</span><b>' + esc(it.t) + '</b><span class="rchev">' + ico('chev') + '</span></div>' +
-        '<p class="rli-d">' + esc(it.d) + '</p></li>';
-    }).join('');
     lBox.addEventListener('click', function (e) {
       var li = e.target.closest('li');
       if (!li) { return; }
@@ -453,33 +469,32 @@
     }).join('');
     $('#rCourseLabel').textContent = SHARED.courseLabel;
     $('#rCourseTitle').textContent = SHARED.courseTitle;
-    $('#rCourse').innerHTML = '<div class="rcov"><span class="ck">' + esc(course.k) + '</span><span class="cn">' +
-      esc(SHARED.courseTitle) + '</span></div><div class="rcard-tx"><span>' + esc(course.a) + '</span><b>' +
-      esc(course.b1) + '<br>' + esc(course.b2) + '</b><span class="go">' + esc(course.cta) + ico('arrow') + '</span></div>';
+    function renderCourse(b) {
+      var course = b.course || SHARED.course;
+      $('#rCourse').innerHTML = '<div class="rcov"><span class="ck">' + esc(course.k) + '</span><span class="cn">' +
+        esc(SHARED.courseTitle) + '</span></div><div class="rcard-tx"><span>' + esc(course.a) + '</span><b>' +
+        esc(course.b1) + '<br>' + esc(course.b2) + '</b><span class="go">' + esc(course.cta) + ico('arrow') + '</span></div>';
+    }
 
-    /* 换个问题：不跳页，只在后台配置里换一套「主卡 / 沟通话术 / 行动建议」 */
+    /* 换个思路：不跳页，只换一套「主卡 / 沟通话术 / 行动建议 + 锦囊 / 心法 / 课程」 */
     var swapBtn = $('#rSwap');
     var swapBusy = false;
     swapBtn.addEventListener('click', function () {
       if (swapBusy) { return; }
-      if (batches.length < 2) { toast('暂时没有更多方案了，稍后再来看看'); return; }
+      if (pool.length < 2) { toast('暂时没有更多方案了，稍后再来看看'); return; }
       swapBusy = true;
       swapBtn.classList.add('busy');
       $('.rhero').classList.add('rfade');
       $('.rscript').classList.add('rfade');
       $('.ract').classList.add('rfade');
       setTimeout(function () {
-        if (topicPlans && topicPlans.length) {
-          if (bi + 1 < batches.length) {
-            bi += 1;                       /* 换另一套（不重复） */
-          } else {
-            var last = batches[bi];        /* 全部展示完：重新随机，且不与刚看过的重复 */
-            batches = shuffle(topicPlans);
-            if (batches.length > 1 && batches[0] === last) { var t0 = batches[0]; batches[0] = batches[1]; batches[1] = t0; }
-            bi = 0;
-          }
+        if (bi + 1 < batches.length) {
+          bi += 1;                         /* 换另一套（不重复） */
         } else {
-          bi = (bi + 1) % batches.length;  /* 未选话题：方向兜底波次顺序轮换 */
+          var last = batches[bi];          /* 全部展示完：重新随机，且不与刚看过的重复 */
+          batches = shuffle(pool);
+          if (batches.length > 1 && batches[0] === last) { var t0 = batches[0]; batches[0] = batches[1]; batches[1] = t0; }
+          bi = 0;
         }
         renderBatch();
         $('.rhero').classList.remove('rfade');

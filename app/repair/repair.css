@@ -40,7 +40,7 @@
 .rphone .rpill { font-size: 11.5px; }
 .rpill .bdg { width: 13px; height: 13px; margin: 0 0 0 1px; vertical-align: 0; font-size: 8.5px; }
 .rpill.busy .rg { animation: rSpin .7s linear infinite; }
-/* 顶栏高亮胶囊：换个方向（主色实底 + 光晕呼吸）；换个问题在面包屑行最右侧做纯文字轻量按钮，不抢视线也不挤文字 */
+/* 顶栏高亮胶囊：换个方向（主色实底 + 光晕呼吸）；换个思路在面包屑行最右侧做纯文字轻量按钮，不抢视线也不挤文字 */
 .rpill.hot { height: 30px; padding: 0 12px; border-radius: 15px; border-color: transparent; color: #fff;
   font-weight: 600; background: linear-gradient(180deg, #9381be 0%, #7d6aa9 100%);
   box-shadow: 0 4px 12px rgba(124, 105, 169, .36), 0 0 0 3px rgba(139, 120, 182, .16);

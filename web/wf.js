@@ -17,7 +17,6 @@
     '关系维修站': 'repair/dir.html',
     '方向配置': 'repair/dir.html',
     '话题配置': 'repair/topic.html',
-    '兜底方案配置': 'repair/plan.html',
     '返回索引': 'index.html'
   };
 
