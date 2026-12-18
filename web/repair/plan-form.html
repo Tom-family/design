@@ -87,13 +87,13 @@
                 <table class="wf mini">
                   <thead><tr><th style="width:34px">序号</th><th style="width:46px">排序</th><th style="width:140px">锦囊标题</th><th style="width:126px">锦囊简介</th><th style="width:104px">视频</th><th style="width:78px">操作</th></tr></thead>
                   <tbody id="jnBody">
-                    <tr><td class="mono">01</td><td class="mono">1</td><td>吵架时，怎么把指责换成感受？</td><td>从「你总是」到「我感到」</td><td class="mono nw" style="font-size:11px">▶ jinnang_love_talk_01.mp4</td>
+                    <tr><td class="mono">01</td><td class="mono">2</td><td>吵架时，怎么把指责换成感受？</td><td>从「你总是」到「我感到」</td><td class="mono nw" style="font-size:11px">▶ jinnang_love_talk_01.mp4</td>
                       <td><span class="op" data-goto="jinnang-form.html?dir=love&topic=talk&plan=0&v=0">编辑</span><span class="op danger js-del">删除</span></td></tr>
-                    <tr><td class="mono">02</td><td class="mono">2</td><td>吵完架谁也不想低头，怎么下台阶？</td><td>先修情绪，再谈对错</td><td class="mono nw" style="font-size:11px">▶ jinnang_love_talk_02.mp4</td>
+                    <tr><td class="mono">02</td><td class="mono">1</td><td>吵完架谁也不想低头，怎么下台阶？</td><td>先修情绪，再谈对错</td><td class="mono nw" style="font-size:11px">▶ jinnang_love_talk_02.mp4</td>
                       <td><span class="op" data-goto="jinnang-form.html?dir=love&topic=talk&plan=0&v=1">编辑</span><span class="op danger js-del">删除</span></td></tr>
                   </tbody>
                 </table>
-                <div class="wtip" id="jnTip" style="margin-top:4px">本套共 2 个 · 10 页按排序值从小到大展示；<b style="color:#5a6169">0 个 = 不展示该区块</b></div>
+                <div class="wtip" id="jnTip" style="margin-top:4px">本套共 2 个 · 10 页按排序值从大到小展示；<b style="color:#5a6169">0 个 = 不展示该区块</b></div>
               </div>
             </div>
 
@@ -130,7 +130,7 @@
     <li><b>2</b> 主卡：小标签 ≤10 字、标题 ≤20 字（可换行）、说明 ≤40 字，显示在 10 页顶部大卡。</li>
     <li><b>3</b> 沟通话术：默认 3 个，tab 标题 ≤5 字（默认「表达感受」「确认意思」「说清边界」，可改）+ 内容 ≤60 字；10 页按 tab 切换、「复制」复制当前那句；底部提示语与「复制」固定不配。</li>
     <li><b>4</b> 行动建议：默认 3 条，标题 ≤20 字、说明 ≤50 字；10 页「今天的小练习」按 01→03 展示、可逐条勾选。</li>
-    <li><b>5</b> 锦囊：0~N 个（标题 + 简介 + 1 个视频 + 排序值），随这一套走；本表只做入口与预览；10 页按排序值从小到大展示，0 个不展示该区块；超过 2 个左右横滑，右侧露半张下一张 + 圆点 / 箭头提示。</li>
+    <li><b>5</b> 锦囊：0~N 个（标题 + 简介 + 1 个视频 + 排序值），随这一套走；本表只做入口与预览；10 页按排序值从大到小展示（值越大越靠前），0 个不展示该区块；超过 2 个左右横滑，右侧露半张下一张 + 圆点 / 箭头提示。</li>
     <li><b>6</b> 「+ 新增锦囊」/「编辑」→ 17 弹窗；「删除」→ 二次确认，可删到 0 个。</li>
   </ol><ol start="7">
     <li><b>7</b> 关系心法：默认 3 条，标题句 ≤24 字（可换行）+ 3 条「标题 + 说明」；10 页手风琴展示。</li>
@@ -235,17 +235,22 @@
     return u;
   }
   var tb = document.getElementById('jnBody');
-  function rowHtml(v, i) {
-    return '<tr><td class="mono">' + no2(i) + '</td><td class="mono">' + (v.sort || (i + 1)) + '</td><td>' + flat(v.t) + '</td><td>' + flat(v.d) + '</td>' +
+  function rowHtml(v, i, di, sv) {
+    return '<tr data-idx="' + i + '"><td class="mono">' + no2(di) + '</td><td class="mono">' + sv + '</td><td>' + flat(v.t) + '</td><td>' + flat(v.d) + '</td>' +
       '<td class="mono nw" style="font-size:11px">▶ jinnang_' + cur.id + '_' + tp.id + '_' + no2(i) + '.mp4</td>' +
       '<td><span class="op" data-goto="' + jnUrl(i) + '">编辑</span><span class="op danger js-del">删除</span></td></tr>';
   }
+  function sortVal(v, i) {
+    return (v.sort != null && v.sort !== '' && !isNaN(Number(v.sort))) ? Number(v.sort) : (vd.length - i);
+  }
   function render() {
-    tb.innerHTML = vd.length ? vd.map(rowHtml).join('')
+    var rows = vd.map(function (v, i) { return { v: v, i: i, s: sortVal(v, i) }; });
+    rows.sort(function (a, b) { return b.s - a.s; });   /* 值越大越靠前 */
+    tb.innerHTML = vd.length ? rows.map(function (r, di) { return rowHtml(r.v, r.i, di, r.s); }).join('')
       : '<tr><td colspan="6" style="text-align:center;color:#9aa1a9;padding:14px 0">本套暂未配锦囊（可配 0~N 个），点左上「+ 新增锦囊」去 17 弹窗配</td></tr>';
     setText('jnCnt', vd.length);
     setText('jnTip', vd.length
-      ? '本套共 ' + vd.length + ' 个 · 10 页按排序值从小到大展示；0 个 = 不展示该区块'
+      ? '本套共 ' + vd.length + ' 个 · 10 页按排序值从大到小展示；0 个 = 不展示该区块'
       : '0 个 = 不展示该区块');
   }
   render();
@@ -267,8 +272,8 @@
     if (del) {
       e.preventDefault(); e.stopPropagation();
       var tr = del.closest('tr');
-      var idx = Array.prototype.indexOf.call(tb.querySelectorAll('tr'), tr);
-      if (idx >= 0) { vd.splice(idx, 1); render(); }
+      var idx = tr ? parseInt(tr.getAttribute('data-idx'), 10) : -1;
+      if (idx >= 0 && vd[idx]) { vd.splice(idx, 1); render(); }
     }
   }, true);
 })();

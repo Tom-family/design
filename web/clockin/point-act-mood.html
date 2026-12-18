@@ -65,16 +65,16 @@
           <tbody id="moodBody">
             <tr><td class="mono">01</td><td><b>元气满满</b></td>
               <td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>
-              <td class="mono">1</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
+              <td class="mono">4</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
             <tr><td class="mono">02</td><td><b>心平气和</b></td>
               <td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>
-              <td class="mono">2</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
+              <td class="mono">3</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
             <tr><td class="mono">03</td><td><b>有点emo</b></td>
               <td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>
-              <td class="mono">3</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
+              <td class="mono">2</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
             <tr><td class="mono">04</td><td><b>疲惫不堪</b></td>
               <td><span class="cellcover" style="display:inline-flex;vertical-align:middle">图</span></td>
-              <td class="mono">4</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
+              <td class="mono">1</td><td><span class="op js-edit">编辑</span><span class="op danger js-del">删除</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -86,7 +86,7 @@
   </div>
   </div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 05 页行内「添加心情」→ 本层，标题带期次、时段名与时间；这组心情即 App 07 页心情弹窗的卡片，顺序即显示顺序。</li>
+    <li><b>1</b> 05 页行内「添加心情」→ 本层，标题带期次、时段名与时间；这组心情即 App 07 页心情弹窗的卡片，按排序值从大到小展示（值越大越靠前）。</li>
     <li><b>2</b> 「+ 添加心情 / 编辑」→ 07 表单；至少 2 个、最多 8 个；行内删除二次确认，历史记录不受影响。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
@@ -104,7 +104,7 @@ function renum() {
   var rows = document.getElementById('moodBody').rows;
   for (var i = 0; i < rows.length; i++) {
     rows[i].cells[0].textContent = ('0' + (i + 1)).slice(-2);
-    rows[i].cells[3].textContent = i + 1;
+    rows[i].cells[3].textContent = rows.length - i;
   }
   var cnt = document.querySelector('.toolbar .wtip b');
   if (cnt) { cnt.textContent = rows.length; }

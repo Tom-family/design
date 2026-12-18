@@ -17,9 +17,9 @@
       <table class="wf mini">
         <thead><tr><th style="width:54px">排序</th><th style="width:62px">图标</th><th style="width:142px">方向名称</th><th style="width:206px">卡片描述</th><th style="width:306px">提问标题（09 页）</th><th style="width:84px">话题数</th><th style="width:176px">操作</th></tr></thead>
         <tbody>
-          <tr><td class="mono">01</td><td>♡</td><td>恋爱与伴侣</td><td>沟通、陪伴与亲密</td><td>在两个人的相处里，你最想改善什么？</td><td class="mono">9 个</td><td>话题 编辑 删除</td></tr>
-          <tr><td class="mono">02</td><td>♡</td><td>感情危机</td><td>背叛、信任与去留</td><td>在这段关系里，你最想理清什么？</td><td class="mono">9 个</td><td>话题 编辑 删除</td></tr>
-          <tr><td class="mono">03</td><td>☺</td><td>孩子与教育</td><td>学习、情绪与习惯</td><td>在陪孩子长大的路上，你最想改善什么？</td><td class="mono">9 个</td><td>话题 编辑 删除</td></tr>
+          <tr><td class="mono">07</td><td>♡</td><td>恋爱与伴侣</td><td>沟通、陪伴与亲密</td><td>在两个人的相处里，你最想改善什么？</td><td class="mono">9 个</td><td>话题 编辑 删除</td></tr>
+          <tr><td class="mono">06</td><td>♡</td><td>感情危机</td><td>背叛、信任与去留</td><td>在这段关系里，你最想理清什么？</td><td class="mono">9 个</td><td>话题 编辑 删除</td></tr>
+          <tr><td class="mono">05</td><td>☺</td><td>孩子与教育</td><td>学习、情绪与习惯</td><td>在陪孩子长大的路上，你最想改善什么？</td><td class="mono">9 个</td><td>话题 编辑 删除</td></tr>
           <tr><td class="mono">04</td><td>☁</td><td>情绪与压力</td><td>想太多、低落与疲惫</td><td>最近的你，最想被接住的是什么？</td><td class="mono">9 个</td><td>话题 编辑 删除</td></tr>
         </tbody>
       </table>
@@ -60,8 +60,8 @@
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl"><span class="bdg">6</span>排序</span>
-          <div class="inp" id="dSort" style="flex:none;width:96px;color:#5a6169">1</div>
-          <span class="wtip">小的在前，即 App 08 页方向顺序</span>
+          <div class="inp" id="dSort" style="flex:none;width:96px;color:#5a6169">7</div>
+          <span class="wtip">值越大越靠前，即 App 08 页方向顺序</span>
         </div>
         <div class="hintbar" style="margin-top:4px"><span class="bdg">7</span>保存即生效：显示在 App 08 页方向卡与 09 页问句；主色 / 底色固定不配；名称不可重复；新增默认「已下架」。</div>
       </div>
@@ -80,7 +80,7 @@
     <li><b>4</b> 卡片描述：必填，≤16 字，显示在 08 页方向卡第一行（第二行描述为原型内置）。</li>
     <li><b>5</b> 提问标题：必填，≤24 字，单行输入、不可换行，显示在 09 页问句。</li>
   </ol><ol start="6">
-    <li><b>6</b> 排序：选填数字，小的在前；不填排到最后。</li>
+    <li><b>6</b> 排序：选填数字，值越大越靠前；不填排到最后。</li>
     <li><b>7</b> 图标 / 文案可配；主色与底色固定，后台不配。</li>
     <li><b>8</b> 保存 → 回 11 列表并 toast「已保存」；新增默认「已下架」，编辑保持原上下架状态。</li>
     <li><b>9</b> 校验：图标未传 / 名称、描述、提问标题为空或超字数 → 红字提示 + 首个错误聚焦。</li>
@@ -129,7 +129,7 @@
   setInp('dName', isNew ? '' : d.name, '请输入方向名称');
   setInp('dDesc', isNew ? '' : (d.d1 || ''), '请输入卡片描述');
   setInp('dAsk', isNew ? '' : d.ask, '请输入提问标题');
-  setText('dSort', isNew ? pool.length + 1 : idx + 1);
+  setText('dSort', isNew ? pool.length + 1 : pool.length - idx);
   function cnt(cid, v, max) { setText(cid, String(v || '').length + ' / ' + max); }
   cnt('dNameC', isNew ? '' : d.name, 8);
   cnt('dDescC', isNew ? '' : (d.d1 || ''), 16);
