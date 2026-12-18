@@ -30,7 +30,7 @@
         </div>
 
         <div class="pointline" style="text-align:left;margin-top:10px">
-          <span class="bdg">3</span>新用户首访不经过本页：由 App 强制拉起 08 选择方向（<span class="mono">?first=1</span>），10 页点「完成定制，进入首页」后回到本页；之后都从本卡进入（编辑模式）。
+          <span class="bdg">3</span>每个用户仅首次进入 App 时不经过本页：由 App 自动拉起 08 选择方向（<span class="mono">?first=1</span>）；点「跳过」或 10 页完成定制均写 <span class="mono">done=true</span> 回本页，之后进入 App 不再自动弹出，从本卡进入为编辑模式。
         </div>
 
         <div class="pointline" style="text-align:left;margin-top:10px">
@@ -51,7 +51,7 @@
       <ol>
         <li><b>1</b> <b>关系维修站入口</b>：整卡进 <b>08 选择方向</b>（<span class="mono">../repair/step1.html</span>，编辑模式，回显上次方向）；08 页底部「跳过」回本页。</li>
         <li><b>2</b> 入口只放首页；<b>我的页不再放关系维修站入口</b>（我的只保留每日打卡）。</li>
-        <li><b>3</b> 新用户首访不经过本页：App 强制拉起 <span class="mono">step1.html?first=1</span>，10 页完成后写 <span class="mono">done=true</span> 回本页。</li>
+        <li><b>3</b> 每个用户仅首次进入 App 时不经过本页：App 自动拉起 <span class="mono">step1.html?first=1</span>；点「跳过」或 10 页完成定制都会写 <span class="mono">done=true</span> 回本页；之后进入 App 不再自动弹出关系维修站，从本页入口主动进入为编辑模式。</li>
         <li><b>4</b> 首页其它模块仅占位，不在本次范围；打卡入口仍在「我的」。</li>
         <li><b>5</b> 底部 tab 仅「首页 / 我的」可用（可互相切换），关系维修站 / 关系好物 / 消息点开为提示。</li>
       </ol>

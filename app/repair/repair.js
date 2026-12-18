@@ -8,7 +8,7 @@
   var STORE = 'xtt_repair';
   /* 首页：App 首页（13，含关系维修站入口）。完成定制 / 关闭退出都回首页 */    
   var HOME_URL = '../home/home.html';
-  /* 新用户首访强推模式：仅 ?first=1 进入（客户端启动时 done !== true 才拉起） */
+  /* 首访弹出模式：仅 ?first=1 进入（每个用户首次进入 App 且 done !== true 才拉起） */
   var FIRST = qs('first') === '1';
   function withFirst(url) {
     return FIRST ? url + (url.indexOf('?') >= 0 ? '&' : '?') + 'first=1' : url;
@@ -73,14 +73,15 @@
     var valid = DIRS.some(function (d) { return d.id === chosen; });
     if (!valid) { chosen = ''; }
 
-    /* 首访强推：隐藏跳过、拦截系统返回，只能线内走完或上一步 */
+    /* 首访弹出：每个用户首次进入 App 时自动拉起；系统返回等同跳过（记 done=true 并回首页） */
+    var leaveFirst = function () {
+      saveState({ done: true });
+      location.href = HOME_URL;
+    };
     if (FIRST) {
       try {
         history.pushState({ rpFirst: 1 }, '', location.href);
-        window.addEventListener('popstate', function () {
-          history.pushState({ rpFirst: 1 }, '', location.href);
-          toast('完成定制后才能进入首页哦');
-        });
+        window.addEventListener('popstate', leaveFirst);
       } catch (e) {}
     }
 
@@ -133,14 +134,12 @@
       location.href = withFirst('step2.html?rel=' + encodeURIComponent(chosen));
     });
 
-    /* 底部「跳过」：点击回首页；首访强推隐藏 */
+    /* 底部「跳过」：点击回首页；首访态同时记 done=true，之后进入 App 不再自动弹出 */
     var skip = $('#rSkip');
     if (skip) {
-      if (FIRST) {
-        skip.style.display = 'none';
-      } else {
-        skip.addEventListener('click', function () { location.href = HOME_URL; });
-      }
+      skip.addEventListener('click', function () {
+        if (FIRST) { leaveFirst(); } else { location.href = HOME_URL; }
+      });
     }
   }
 
