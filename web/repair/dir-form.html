@@ -11,7 +11,7 @@
       <div class="nav">关系维修站</div>
       <div class="nav sub on">方向配置</div>
       <div class="nav sub">话题配置</div>
-      <div class="nav sub">方案包配置</div>
+      <div class="nav sub">兜底方案配置</div>
     </div>
     <div class="main" style="margin-left:220px;opacity:.45">
       <div class="crumb">关系维修站 / 方向配置 / 编辑方向</div>
@@ -29,15 +29,16 @@
     <div class="modal" style="width:580px;top:56px">
       <div class="mh"><span class="bdg">1</span>编辑方向<span class="x">✕</span></div>
       <div class="mb">
-        <div class="frow" style="align-items:flex-start;margin-bottom:14px">
-          <span class="lbl req" style="padding-top:6px"><span class="bdg">2</span>卡片图标</span>
-          <div style="flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:none">
-              <span class="icbox big" id="icCur"></span>
-              <span class="wtip" id="icName">爱心</span>
-            </div>
-            <div class="icgrid" id="icGrid"></div>
+        <div class="frow" style="margin-bottom:6px">
+          <span class="lbl req"><span class="bdg">2</span>卡片图标</span>
+          <div class="filebar" style="flex:1">
+            <span style="flex:1">direction_icon_love.png</span>
+            <span class="op">预览</span><span class="op">修改</span><span class="op danger">删除</span>
           </div>
+        </div>
+        <div class="frow" style="margin-bottom:14px">
+          <span class="lbl"></span>
+          <span class="wtip">运营手动上传图片；无文件时这里只有上传框，两个状态不同时出现。显示在 App 08 页方向卡片最前面（与名称并排的小图标）</span>
         </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl req"><span class="bdg">3</span>方向名称</span>
@@ -61,7 +62,7 @@
           <div class="inp" style="flex:none;width:96px;color:#5a6169">1</div>
           <span class="wtip">数字小的在前，与 App 08 页方向卡片顺序一致</span>
         </div>
-        <div class="hintbar" style="margin-top:4px"><span class="bdg">7</span>保存即生效：卡片图标 / 方向名称 / 卡片描述显示在 <b>App 08 页方向卡片</b>，提问标题显示在 <b>09 页顶部问句</b>；图标从这套图标库里选，<b>主色 / 底色由设计稿固定、后台不配</b>；名称不可与已有方向重复。</div>
+        <div class="hintbar" style="margin-top:4px"><span class="bdg">7</span>保存即生效：卡片图标 / 方向名称 / 卡片描述显示在 <b>App 08 页方向卡片</b>，提问标题显示在 <b>09 页顶部问句</b>；<b>卡片图标由运营手动上传图片</b>，<b>主色 / 底色由设计稿固定、后台不配</b>；名称不可与已有方向重复；<b>新增保存后默认「已下架」</b>，需在 11 列表点上架才在 App 08 展示（最多上架 8 个）。</div>
       </div>
       <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">8</span>保存</div></div>
     </div>
@@ -73,15 +74,15 @@
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
     <li><b>1</b> 入口：11 工具条「<b>+ 新增方向</b>」与行内「<b>编辑</b>」；<b>一个弹窗承载新增 / 编辑</b>，标题随态变化，点遮罩不关闭。</li>
-    <li><b>2</b> 卡片图标：<b>必选一个</b>（默认爱心），从图标库点选，左侧预览最终效果；显示在 <b>App 08 页方向卡片最前面</b>（与名称并排的小图标）。只给图标库不开放上传，避免风格不统一。</li>
+    <li><b>2</b> 卡片图标：<b>必填，由运营手动上传图片</b>；有文件显示文件名 + 预览 / 修改 / 删除，无文件只显示上传框（两个状态不同时出现）；显示在 <b>App 08 页方向卡片最前面</b>（与名称并排的小图标）。</li>
     <li><b>3</b> 方向名称<b>必填、≤8 字</b>，与已有方向<b>不可重名</b>；显示在 App 08 页方向卡片标题。</li>
     <li><b>4</b> 卡片描述<b>必填、≤16 字</b>，是 08 页方向卡片标题下的一句话。</li>
     <li><b>5</b> 提问标题<b>必填、≤24 字</b>，支持换行（最多 2 行），显示在 09 页顶部问句。</li>
   </ol><ol start="6">
     <li><b>6</b> 排序：选填数字，小的在前；不填默认排到最后。</li>
-    <li><b>7</b> 图标 / 文案可配，<b>主色与底色（图标颜色、卡片渐变底色）由设计稿固定</b>，后台不配，避免运营配出不可用的配色。</li>
-    <li><b>8</b> 保存 → 关闭弹窗、刷新 11 列表并 toast「已保存」；新增追加到末位，编辑原地更新。</li>
-    <li><b>9</b> 校验逐条红字：未选图标 / 名称空 / 描述空 / 提问标题空 / 超字数。</li>
+    <li><b>7</b> 图标图片 / 文案可配，<b>主色与底色（卡片渐变底色）由设计稿固定</b>，后台不配，避免运营配出不可用的配色。</li>
+    <li><b>8</b> 保存 → 关闭弹窗、刷新 11 列表并 toast「已保存」；新增追加到末位、<b>默认「已下架」</b>（需在 11 列表点上架才在 App 08 展示，最多上架 8 个），编辑原地更新且上下架状态不变。</li>
+    <li><b>9</b> 校验逐条红字：未上传图标图片 / 名称空 / 描述空 / 提问标题空 / 超字数。</li>
     <li><b>10</b> 重名校验在保存时由服务端拦截，红字提示「名称已存在」。</li>
     <li><b>11</b> 编辑没改动时点保存提示「未修改无法提交」；删除在 11 行内操作，本页不提供删除。</li>
   </ol></div></div>
@@ -90,46 +91,7 @@
 <style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
   background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
   text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
-.modal .frow .lbl { width: 100px; white-space: nowrap; }
-.icbox { width: 44px; height: 44px; border: 1px solid #cfd4da; border-radius: 8px; background: #f8f9fb;
-  display: inline-flex; align-items: center; justify-content: center; color: #2b2f36; }
-.icgrid { display: grid; grid-template-columns: repeat(6, 36px); gap: 6px; }
-.icopt { width: 36px; height: 36px; border: 1px solid #d8dce2; border-radius: 6px; background: #fff;
-  display: inline-flex; align-items: center; justify-content: center; color: #5a6169; cursor: pointer; }
-.icopt:hover { border-color: #9aa1a9; }
-.icopt.on { border-color: #2b2f36; box-shadow: inset 0 0 0 1px #2b2f36; background: #eef0f3; color: #2b2f36; }</style>
-<script src="repair-icon.js"></script>
-<script>
-(function () {
-  var map = { love: 'heart', crisis: 'heartbreak', kids: 'kids', mood: 'cloud', family: 'home', social: 'people', growth: 'sprout' };
-  function qs(n) {
-    var r = location.search.match(new RegExp('[?&]' + n + '=([^&]*)'));
-    return r ? decodeURIComponent(r[1]) : '';
-  }
-  var cur = map[qs('dir')] || 'heart';
-  var grid = document.getElementById('icGrid');
-  var box = document.getElementById('icCur');
-  var nm = document.getElementById('icName');
-  function draw() {
-    var html = '';
-    for (var i = 0; i < window.RP_WEB_ICONS.length; i++) {
-      var ic = window.RP_WEB_ICONS[i];
-      html += '<span class="icopt' + (ic.id === cur ? ' on' : '') + '" data-id="' + ic.id + '" title="' + ic.name + '">' + window.rpIconSvg(ic.id, 17) + '</span>';
-    }
-    grid.innerHTML = html;
-    box.innerHTML = window.rpIconSvg(cur, 22);
-    nm.textContent = window.rpIconName(cur);
-  }
-  draw();
-  document.addEventListener('click', function (e) {
-    var opt = e.target.closest && e.target.closest('.icopt');
-    if (!opt) { return; }
-    e.preventDefault(); e.stopPropagation();
-    cur = opt.getAttribute('data-id');
-    draw();
-  }, true);
-})();
-</script>
+.modal .frow .lbl { width: 100px; white-space: nowrap; }</style>
 <script>window.WF_PAGE = { '✕': 'repair/dir.html', '取消': 'repair/dir.html', '保存': 'repair/dir.html' };</script>
 <script src="../wf.js"></script>
 </body></html>

@@ -38,14 +38,14 @@
       <ol>
         <li><b>1</b> <b>顶栏</b>：心形 + 标题；右上 ✕ 回首页（<span class="mono">../home/home.html</span>）；首访强推（<span class="mono">?first=1</span>）隐藏 ✕。</li>
         <li><b>2</b> <b>进度与步骤</b>：两段进度（本页点亮第 1 段）；步骤行右侧「为此刻的你定制」。</li>
-        <li><b>3</b> <b>方向列表（单选）</b>：数量与内容后台配置（演示 7 个：6 个两列 +「成长与方向」通栏）；点选 / 再点取消，<b>默认不选</b>（主按钮置灰）。</li>
+        <li><b>3</b> <b>方向列表（单选）</b>：仅展示后台<b>已上架</b>方向（最多 8 个；数量与内容后台配置，演示 7 个：6 个两列 +「成长与方向」通栏）；点选 / 再点取消，<b>默认不选</b>（主按钮置灰）。</li>
         <li><b>4</b> <b>下一步</b>：未选置灰；选中 → <span class="mono">step2.html?rel=方向id</span>。</li>
         <li><b>5</b> <b>底部说明</b>：不用一次说清楚，之后也可以随时更换。</li>
       </ol>
       <div class="block">
         <h3>数据与状态</h3>
         <div class="wtip">
-          方向数量由后台配置（演示 7 个），各配话题池（演示 9 个，09 页每次随机取 6 个，每个话题带专属配置：3 句沟通话术 + 2 个锦囊视频 + 关系心法 + 课程卡）+ 1 套方案包（含 2 波：主卡 / 话术 / 行动，供 10「换个问题」刷新），数据在 <span class="mono">repair-data.js</span>；状态存 <span class="mono">localStorage.xtt_repair</span>，回本页自动回显；主色 <span class="mono">#8b78b6</span>。<br><br>
+          方向数量由后台配置（演示 7 个），各配话题池（演示 9 个，09 页每次随机取 6 个；每个话题带专属配置：2 个锦囊视频 + 关系心法 + 课程卡，以及<b>可配多套的「方案」</b>：主卡 + 3 句沟通话术 + 3 条行动建议，10 页进入时随机取 1 套，「换个问题」换另一套不重复）；每个方向另有 1 套<b>兜底方案包</b>（含 2 波，未选话题时用），数据在 <span class="mono">repair-data.js</span>；状态存 <span class="mono">localStorage.xtt_repair</span>，回本页自动回显；主色 <span class="mono">#8b78b6</span>。<br><br>
           <b>首访强推（<span class="mono">?first=1</span>）</b>：仅未完成定制的新用户拉起；隐藏 ✕、拦截系统返回；链内透传 <span class="mono">first=1</span>；10 页点完成写 <span class="mono">done=true</span> 后解除。编辑模式（从首页进入）不传 first，可 ✕ 回首页。
         </div>
       </div>

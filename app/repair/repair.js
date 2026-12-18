@@ -310,11 +310,26 @@
     $('#rScriptSub').textContent = plan.scriptSub || '先挑一句最接近此刻心情的话';
     $('#rLadderSub').textContent = plan.ladderSub || '换一个角度，看看心里的结';
 
-    /* 前三个区块（主卡 / 沟通话术 / 行动建议）：第一波随 09 页所选话题（未选回退方向第一波）+ 后台可配的更多波，供「换个问题」刷新 */
-    var first = topic && topic.scripts && topic.scripts.length
-      ? { tag: topic.tag, hero: topic.hero, sub: topic.sub, scripts: topic.scripts, hint: plan.hint, acts: plan.acts }
-      : { tag: plan.tag, hero: plan.hero, sub: plan.sub, scripts: plan.scripts, hint: plan.hint, acts: plan.acts };
-    var batches = [first].concat(plan.alt || []);
+    /* 前三个区块（主卡 / 沟通话术 / 行动建议）：
+       选了话题 → 从该话题的「方案」里随机取 1 套，「换个问题」换另一套（不重复，全部展示完再重新随机）；
+       未选话题 → 用方向兜底方案第 1 波，「换个问题」轮换方向后续波 */
+    function plansOfTopic(t) {
+      if (t.plans && t.plans.length) { return t.plans; }
+      if (!t.scripts || !t.scripts.length) { return []; }
+      return [{ tag: t.tag, hero: t.hero, sub: t.sub, scripts: t.scripts, acts: (plan && plan.acts) || [] }];
+    }
+    function shuffle(list) {
+      var a = list.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+    var topicPlans = topic ? plansOfTopic(topic) : null;
+    var batches = (topicPlans && topicPlans.length)
+      ? shuffle(topicPlans)
+      : [{ tag: plan.tag, hero: plan.hero, sub: plan.sub, scripts: plan.scripts, hint: plan.hint, acts: plan.acts }].concat(plan.alt || []);
     /* 导师锦囊 / 关系心法 / 我力量课程：选了话题取该话题配置，未选回退方向 / 公共配置 */
     var vids = (topic && topic.videos) || plan.videos;
     var ladder = (topic && topic.ladder) || plan.ladder;
@@ -442,7 +457,7 @@
       esc(SHARED.courseTitle) + '</span></div><div class="rcard-tx"><span>' + esc(course.a) + '</span><b>' +
       esc(course.b1) + '<br>' + esc(course.b2) + '</b><span class="go">' + esc(course.cta) + ico('arrow') + '</span></div>';
 
-    /* 换个问题：不跳页，只在后台配置里换下一波「主卡 / 沟通话术 / 行动建议」 */
+    /* 换个问题：不跳页，只在后台配置里换一套「主卡 / 沟通话术 / 行动建议」 */
     var swapBtn = $('#rSwap');
     var swapBusy = false;
     swapBtn.addEventListener('click', function () {
@@ -454,14 +469,25 @@
       $('.rscript').classList.add('rfade');
       $('.ract').classList.add('rfade');
       setTimeout(function () {
-        bi = (bi + 1) % batches.length;
+        if (topicPlans && topicPlans.length) {
+          if (bi + 1 < batches.length) {
+            bi += 1;                       /* 换另一套（不重复） */
+          } else {
+            var last = batches[bi];        /* 全部展示完：重新随机，且不与刚看过的重复 */
+            batches = shuffle(topicPlans);
+            if (batches.length > 1 && batches[0] === last) { var t0 = batches[0]; batches[0] = batches[1]; batches[1] = t0; }
+            bi = 0;
+          }
+        } else {
+          bi = (bi + 1) % batches.length;  /* 未选话题：方向兜底波次顺序轮换 */
+        }
         renderBatch();
         $('.rhero').classList.remove('rfade');
         $('.rscript').classList.remove('rfade');
         $('.ract').classList.remove('rfade');
         swapBtn.classList.remove('busy');
         swapBusy = false;
-        toast('已为你换了一波新方案');
+        toast('已为你换了一套方案');
       }, 420);
     });
 

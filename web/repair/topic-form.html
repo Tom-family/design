@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑话题 · 关系维修站</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">14 / 关系维修站 · 话题配置</span><h1>关系维修站 · 新增 / 编辑话题（右侧抽屉）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">14 / 关系维修站 · 话题配置</span><h1>关系维修站 · 新增 / 编辑话题（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
     <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
       <div class="nav">每日打卡</div>
@@ -11,132 +11,120 @@
       <div class="nav">关系维修站</div>
       <div class="nav sub">方向配置</div>
       <div class="nav sub on">话题配置</div>
-      <div class="nav sub">方案包配置</div>
+      <div class="nav sub">兜底方案配置</div>
     </div>
     <div class="main" style="margin-left:220px;opacity:.45">
       <div class="crumb">关系维修站 / 话题配置</div>
+      <div class="toolbar">
+        <div class="btn pri">+ 新增话题</div>
+        <div class="right"><div class="wtip">09 页从话题池随机取 6 个话题；10 页从所选话题的方案里随机取 1 套</div></div>
+      </div>
       <table class="wf mini">
-        <thead><tr><th style="width:56px">序号</th><th style="width:176px">话题标题</th><th style="width:316px">话题描述</th><th style="width:152px">主卡小标签</th><th style="width:176px">内含配置</th></tr></thead>
+        <thead><tr><th style="width:56px">序号</th><th style="width:140px">所属方向</th><th style="width:200px">话题标题</th><th style="width:360px">话题描述</th><th style="width:90px">方案</th><th style="width:220px">操作</th></tr></thead>
         <tbody>
-          <tr><td class="mono">01</td><td>一开口就变争执</td><td>明明想靠近，却总说成指责</td><td>争吵里的表达</td><td>话术 3 · 锦囊 2 · 心法 3</td></tr>
-          <tr><td class="mono">02</td><td>觉得不被在意</td><td>消息回得慢，心里就开始胡思乱想</td><td>不被在意的失落</td><td>话术 3 · 锦囊 2 · 心法 3</td></tr>
-          <tr><td class="mono">03</td><td>太粘又太远</td><td>想靠近，又怕失去自己</td><td>亲密与空间</td><td>话术 3 · 锦囊 2 · 心法 3</td></tr>
-          <tr><td class="mono">04</td><td>信任一次次落空</td><td>说过的话总做不到，不知还能不能信</td><td>信任的裂缝</td><td>话术 3 · 锦囊 2 · 心法 3</td></tr>
+          <tr><td class="mono">01</td><td>恋爱与伴侣</td><td>一开口就变争执</td><td>明明想靠近，却总说成指责</td><td>3 套</td><td>方案列表　编辑　删除</td></tr>
+          <tr><td class="mono">02</td><td>恋爱与伴侣</td><td>觉得不被在意</td><td>消息回得慢，心里就开始胡思乱想</td><td>1 套</td><td>方案列表　编辑　删除</td></tr>
+          <tr><td class="mono">03</td><td>恋爱与伴侣</td><td>太粘又太远</td><td>想靠近，又怕失去自己</td><td>1 套</td><td>方案列表　编辑　删除</td></tr>
+          <tr><td class="mono">04</td><td>恋爱与伴侣</td><td>信任一次次落空</td><td>说过的话总做不到，不知还能不能信</td><td>1 套</td><td>方案列表　编辑　删除</td></tr>
+          <tr><td class="mono">05</td><td>恋爱与伴侣</td><td>看不到未来</td><td>一聊到以后就沉默，不确定走向哪里</td><td>1 套</td><td>方案列表　编辑　删除</td></tr>
         </tbody>
       </table>
     </div>
     <div class="mask"></div>
 
-    <div class="drawer" style="width:980px">
-      <div class="dh"><span class="bdg">1</span>编辑话题<span class="wtip" style="margin-left:10px">恋爱与伴侣 · 一开口就变争执</span><span class="x">✕</span></div>
-      <div class="dbody" style="flex:1;overflow-y:auto;padding:10px 16px 6px">
-        <div class="blk">
-          <div class="blk-h" style="height:32px"><span class="bdg">2</span>基础信息 · 09 页话题卡片</div>
-          <div class="blk-b" style="padding:8px 14px 2px">
-            <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px 14px;padding-bottom:6px">
-              <div class="colrow" style="gap:4px"><span class="lbl req">话题标题</span><div class="inp">一开口就变争执<span class="wtip" style="margin-left:auto;flex:none">5/14</span></div></div>
-              <div class="colrow" style="gap:4px"><span class="lbl req">主卡小标签</span><div class="inp">争吵里的表达<span class="wtip" style="margin-left:auto;flex:none">6/10</span></div></div>
-              <div class="colrow" style="gap:4px"><span class="lbl req">话题描述</span><div class="inp">明明想靠近，却总说成指责<span class="wtip" style="margin-left:auto;flex:none">11/24</span></div></div>
-            </div>
-          </div>
+    <div class="modal" style="width:620px;top:86px">
+      <div class="mh"><span class="bdg">1</span><span id="fTitle">新增话题</span><span class="wtip" id="fTitleTip" style="margin-left:10px;font-weight:400">恋爱与伴侣 · 新增话题</span><span class="x">✕</span></div>
+      <div class="mb" style="padding:14px 18px 6px">
+        <div class="frow" style="margin-bottom:10px">
+          <span class="lbl req" style="width:88px">所属方向</span>
+          <div class="sel" id="fDirSel" data-opts="恋爱与伴侣,感情危机,孩子与教育,情绪与压力,父母与家庭,人际与职场,成长与方向" style="flex:none;width:210px;height:32px;font-size:12.5px;color:#5a6169"><span class="bdg">2</span> 恋爱与伴侣 </div>
+          <span class="wtip">话题归属该方向的话题池；新增默认带 13 页当前筛选的方向，可改</span>
         </div>
-
-        <div class="blk">
-          <div class="blk-h" style="height:32px"><span class="bdg">3</span>主卡与沟通话术 · 10 页（选了本话题时展示）</div>
-          <div class="blk-b" style="padding:8px 14px 2px">
-            <div class="frow" style="align-items:flex-start">
-              <span class="lbl req" style="padding-top:7px">主卡标题</span>
-              <div class="inp" style="flex:1;height:48px;display:block;white-space:normal;line-height:1.7;padding:6px 10px">为什么明明想靠近，<br>话却越说越伤人？</div>
-              <span class="wtip" style="width:52px;flex:none">支持换行</span>
-            </div>
-            <div class="frow" style="align-items:flex-start">
-              <span class="lbl req" style="padding-top:7px">主卡说明</span>
-              <div class="inp" style="flex:1;height:44px;display:block;white-space:normal;line-height:1.7;padding:6px 10px">不是不爱了，是话还没说出口，先竖起了刺。一起把想说的，换成他听得见的。</div>
-            </div>
-            <div class="frow" style="margin-bottom:4px"><span class="lbl">沟通话术</span><span class="wtip">3 句 = 10 页的 3 个 tab（左列可改 tab 名）</span></div>
-            <div style="display:grid;grid-template-columns:104px 1fr;gap:6px 10px;padding-bottom:6px">
-              <div class="inp">表达感受</div><div class="inp">刚才我语气有点冲，其实是我太在乎了，怕你听不见我的心意。</div>
-              <div class="inp">确认意思</div><div class="inp">我刚才话说得重了，你当时是觉得我在指责你，还是只是觉得我太较真？</div>
-              <div class="inp">说清边界</div><div class="inp">我们都先停一下，等气消了再接着聊，好吗？</div>
-            </div>
-          </div>
+        <div class="frow" style="margin-bottom:10px">
+          <span class="lbl req" style="width:88px">话题标题</span>
+          <div class="inp" id="fTitleInp" style="flex:1;height:32px;font-size:12.5px;color:#5a6169"><span class="bdg">3</span>一开口就变争执</div>
+          <span class="wtip mono" style="width:48px;flex:none">5 / 14</span>
         </div>
-
-        <div class="blk">
-          <div class="blk-h" style="height:32px"><span class="bdg">4</span>导师给的锦囊 · 2 个视频卡</div>
-          <div class="blk-b" style="padding:8px 14px 2px">
-            <div class="frow"><span class="lbl">锦囊 1 标题</span><div class="inp">吵架时，怎么把指责换成感受？</div></div>
-            <div class="frow"><span class="lbl">锦囊 1 简介</span><div class="inp">从「你总是」到「我感到」</div></div>
-            <div class="frow"><span class="lbl">锦囊 2 标题</span><div class="inp">吵完架谁也不想低头，怎么下台阶？</div></div>
-            <div class="frow"><span class="lbl">锦囊 2 简介</span><div class="inp">先修情绪，再谈对错</div></div>
-          </div>
+        <div class="frow" style="margin-bottom:10px">
+          <span class="lbl req" style="width:88px">话题描述</span>
+          <div class="inp" id="fDescInp" style="flex:1;height:32px;font-size:12.5px;color:#5a6169"><span class="bdg">4</span>明明想靠近，却总说成指责</div>
+          <span class="wtip mono" style="width:48px;flex:none">11 / 24</span>
         </div>
-
-        <div class="blk">
-          <div class="blk-h" style="height:32px"><span class="bdg">5</span>关系心法 · 标题句 + 3 条手风琴</div>
-          <div class="blk-b" style="padding:8px 14px 2px">
-            <div class="frow" style="align-items:flex-start">
-              <span class="lbl req" style="padding-top:7px">心法标题句</span>
-              <div class="inp" style="flex:1;height:44px;display:block;white-space:normal;line-height:1.7;padding:6px 10px">让你们吵起来的，<br>常常不是那件事本身</div>
-            </div>
-            <div class="frow" style="align-items:flex-start;margin-bottom:2px">
-              <span class="lbl" style="padding-top:7px">3 条内容</span>
-              <div style="flex:1;display:grid;grid-template-columns:32px 1.1fr 1.6fr;gap:6px 8px">
-                <div class="inp" style="justify-content:center;padding:0">01</div><div class="inp">指责背后是没被听见的需要</div><div class="inp">「你总是」一出口，对方只想防御，听不见你真正的渴望。</div>
-                <div class="inp" style="justify-content:center;padding:0">02</div><div class="inp">先降温，再沟通</div><div class="inp">情绪上来时说的狠话，事后多半会后悔。</div>
-                <div class="inp" style="justify-content:center;padding:0">03</div><div class="inp">说感受，不是分对错</div><div class="inp">把「你错了」换成「我难过」，对方才靠近得了。</div>
-              </div>
-            </div>
-            <div class="hintbar" style="margin:4px 0 6px"><span class="bdg">6</span>每话题固定：<b>3 句沟通话术 + 2 个锦囊 + 3 条心法</b>；<b>「我力量」课程卡与「更多帮助」（AI 对话 / 帮我梳理 / 我要咨询）固定不配</b>，App 直接展示固定内容。</div>
-          </div>
-        </div>
+        <div class="hintbar" style="margin:2px 0 8px"><span class="bdg">5</span>本弹窗<b>只配话题本身</b>（09 页话题卡片：标题 + 描述）；<b>App 10 页的内容都不在这里配</b>——保存后回 13 页、点该话题行的「<b>方案列表</b>」（17 抽屉）进<b>方案表格（一行一套）</b>，再用 <b>16 弹窗</b>配一整套（主卡 / 沟通话术 3 个 / 行动建议 3 条 / 锦囊 0~N 个 / 关系心法 3 条）。<b>新话题默认 0 套方案</b>，配好至少 1 套才下发。</div>
       </div>
-      <div style="height:50px;border-top:1px solid #e3e6ea;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px;flex:none">
-        <span class="wtip" style="margin-right:auto">内容较长，抽屉内可上下滚动；保存后 10 页立即生效</span>
-        <div class="btn sm ghost">取消</div>
-        <div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">7</span>保存</div>
-      </div>
+      <div class="mf" style="height:50px"><span class="wtip" style="margin-right:auto">保存后回 13 列表（带当前方向）；话题本身随时可再编辑</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>保存</div></div>
     </div>
   </div>
   <div class="statebar">
-    <span><span class="bdg">8</span>校验失败：红字 + 首个错误聚焦</span>
-    <span><span class="bdg">9</span>必填为空 / 超字数：不出保存</span>
-    <span><span class="bdg">10</span>保存后回 13 列表 toast「已保存」</span>
+    <span><span class="bdg">7</span>校验失败：红字 + 首个错误聚焦</span>
+    <span><span class="bdg">8</span>必填为空 / 超字数：不出保存</span>
+    <span><span class="bdg">9</span>保存后回 13 列表 toast「已保存」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 入口：13 行内「<b>编辑</b>」与工具条「<b>+ 新增话题</b>」；<b>同一个右侧抽屉</b>承载新增 / 编辑（从右滑出、背后压暗），内容较长时抽屉内<b>上下滚动</b>，保存条固定在底部。</li>
-    <li><b>2</b> 基础信息：话题标题 ≤14 字、主卡小标签 ≤10 字、话题描述 ≤24 字，对应 <b>09 页话题卡片</b>（标题 + 描述）与 <b>10 页主卡顶部小标</b>。</li>
-    <li><b>3</b> 主卡与话术：主卡标题支持换行（最多 2 行）+ 主卡说明；<b>3 句沟通话术</b>对应 10 页 3 个 tab，tab 名可改（默认 表达感受 / 确认意思 / 说清边界），点「复制」复制的就是当前 tab 这句。</li>
-    <li><b>4</b> 导师锦囊：固定 2 个视频卡（标题 + 简介）；视频文件与封面由内容系统关联，本页只配标题与简介。</li>
-    <li><b>5</b> 关系心法：标题句（可换行）+ 3 条（标题 + 说明）；10 页按 01→03 顺序手风琴展示。</li>
+    <li><b>1</b> 入口：13 工具条「<b>+ 新增话题</b>」与行内「<b>编辑</b>」；<b>同一个弹窗</b>承载新增 / 编辑（新增时标题为「新增话题」，字段为空）。点遮罩不关闭。</li>
+    <li><b>2</b> 所属方向（必填下拉）：话题归属该方向的话题池；<b>新增默认带 13 页当前筛选的方向，可改</b>；编辑时改方向 = 把话题移到新方向话题池末位。</li>
+    <li><b>3</b> 话题标题 ≤14 字，显示在 09 页话题卡片标题。</li>
+    <li><b>4</b> 话题描述 ≤24 字，显示在 09 页话题卡片描述。</li>
+    <li><b>5</b> <b>本弹窗只配话题本身</b>；App 10 页的内容全部在 <b>17 方案列表抽屉</b>里配：抽屉是一张<b>方案表格（一行 = 一套）</b>，「+ 新增方案」/ 行内「编辑」→ <b>16 弹窗</b>配<b>一整套</b>（主卡 / 沟通话术 3 个 / 行动建议 3 条 / 锦囊 0~N 个 / 关系心法 3 条，<b>锦囊 / 心法随这一套走</b>）；一个话题可配多套，10 页随机取 1 套。<b>新话题默认 0 套方案</b>，至少配 1 套才下发 09 页。</li>
   </ol><ol start="6">
-    <li><b>6</b> <b>不配置的区块</b>：10 页「我力量」课程卡与「更多帮助」（AI 对话 / 帮我梳理 / 我要咨询）为固定内容，后台不配。</li>
-    <li><b>7</b> 保存 → 校验通过后关闭抽屉、刷新 13 列表并 toast「已保存」；<b>保存即生效</b>，App 不用发版。</li>
-    <li><b>8</b> 校验逐条红字、首个错误聚焦（标题空 / 描述空 / 主卡标题空 / 话术空 / 心法条空 / 超字数）。</li>
-    <li><b>9</b> 必填为空或超字数时不保存；编辑没改动时提示「未修改无法提交」。</li>
-    <li><b>10</b> 保存 / 新增后回到 13（带当前方向筛选）并 toast「已保存」，新话题追加到该方向话题池末位。</li>
+    <li><b>6</b> 保存 → 校验通过后关闭弹窗、刷新 13 列表并 toast「已保存」；<b>保存即生效</b>，App 不用发版。</li>
+    <li><b>7</b> 校验逐条红字、首个错误聚焦（<b>所属方向未选</b> / 话题标题空 / 话题描述空 / 超字数）。</li>
+    <li><b>8</b> 必填为空或超字数时不保存；编辑没改动时提示「未修改无法提交」。</li>
+    <li><b>9</b> 保存 / 新增后回到 13（带当前方向筛选）并 toast「已保存」，新话题追加到该方向话题池末位（方案 0 套）；接着在该行点「方案列表」去 17 抽屉配内容。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
-<style>
-.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
   background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
   text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
-/* 抽屉从右往左滑入 */
-.drawer { animation: dslide .32s cubic-bezier(.2,.8,.3,1) both; }
-@keyframes dslide { from { transform: translateX(100%); } to { transform: translateX(0); } }
-.mask { animation: fadein .32s ease both; }
-@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-/* 抽屉内紧凑排布 */
-.drawer .blk { margin-bottom: 8px; }
-.drawer .blk-b { padding: 8px 14px 2px; }
-.drawer .inp { height: 30px; font-size: 12px; color: #5a6169; }
-.drawer .frow { margin-bottom: 6px; }
-.drawer .frow .lbl { width: 96px; font-size: 12px; }
-.drawer .blk .frow .lbl { width: 96px; }
-.drawer .colrow .lbl { width: auto; text-align: left; font-size: 12px; }
-.drawer .hintbar { padding: 6px 10px; font-size: 11.5px; }
-</style>
-<script>window.WF_PAGE = { '✕': 'repair/topic.html', '取消': 'repair/topic.html', '保存': 'repair/topic.html' };</script>
+.modal .hintbar { padding: 7px 10px; font-size: 11.5px; line-height: 1.75; }</style>
+<script src="repair-pool.js"></script>
+<script>
+(function () {
+  function qs(n) {
+    var r = location.search.match(new RegExp('[?&]' + n + '=([^&]*)'));
+    return r ? decodeURIComponent(r[1]) : '';
+  }
+  function setSelText(el, v) {
+    var hit = false;
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && /\S/.test(n.nodeValue)) { n.nodeValue = hit ? '' : ' ' + v + ' '; hit = true; }
+    }
+    if (!hit) { el.appendChild(document.createTextNode(' ' + v + ' ')); }
+  }
+  function setInp(id, badge, v) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    var b = el.querySelector('.bdg');
+    el.textContent = '';
+    if (b) { el.appendChild(b); }
+    el.appendChild(document.createTextNode(v));
+  }
+  var pool = window.RP_WEB || [];
+  var dir = qs('dir'), topic = qs('topic');
+  var cur = null, tp = null;
+  for (var i = 0; i < pool.length; i++) { if (pool[i].id === dir) { cur = pool[i]; break; } }
+  if (!cur && pool.length) { cur = pool[0]; }
+  if (cur) {
+    for (var j = 0; j < cur.topics.length; j++) { if (cur.topics[j].id === topic) { tp = cur.topics[j]; break; } }
+  }
+  var sel = document.getElementById('fDirSel');
+  if (sel && cur) { setSelText(sel, cur.name); }
+  var title = document.getElementById('fTitle');
+  var tip = document.getElementById('fTitleTip');
+  if (title) { title.textContent = tp ? '编辑话题' : '新增话题'; }
+  if (tip && cur) { tip.textContent = cur.name + (tp ? ' · ' + tp.title : ' · 新增话题'); }
+  if (tp) {
+    setInp('fTitleInp', 3, tp.title);
+    setInp('fDescInp', 4, tp.desc);
+  } else {
+    setInp('fTitleInp', 3, '请输入话题标题');
+    setInp('fDescInp', 4, '请输入话题描述');
+  }
+  window.__topicDir = cur ? cur.id : '';
+})();
+</script>
+<script>window.WF_PAGE = { '✕': 'repair/topic.html?dir=' + (window.__topicDir || ''), '取消': 'repair/topic.html?dir=' + (window.__topicDir || ''), '保存': 'repair/topic.html?dir=' + (window.__topicDir || '') };</script>
 <script src="../wf.js"></script>
 </body></html>

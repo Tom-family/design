@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑锦囊 · 关系维修站</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">18 / 关系维修站 · 锦囊</span><h1>关系维修站 · 新增 / 编辑锦囊（弹窗 · 属于某一套方案）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame"><div class="shell" style="position:relative">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+      <div class="nav">每日打卡</div>
+      <div class="nav sub">音频配置</div>
+      <div class="nav sub">积分活动配置</div>
+      <div class="nav">关系维修站</div>
+      <div class="nav sub">方向配置</div>
+      <div class="nav sub on">话题配置</div>
+      <div class="nav sub">兜底方案配置</div>
+    </div>
+    <div class="main" style="margin-left:220px;opacity:.45">
+      <div class="crumb">关系维修站 / 话题配置 / 方案列表 / 第 1 套</div>
+      <table class="wf mini">
+        <thead><tr><th style="width:34px">序号</th><th style="width:150px">锦囊标题</th><th style="width:138px">锦囊简介</th><th style="width:112px">视频</th><th style="width:86px">操作</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">01</td><td>吵架时，怎么把指责换成感受？</td><td>从「你总是」到「我感到」</td><td class="mono">▶ jinnang_love_talk_01.mp4</td><td>编辑　删除</td></tr>
+          <tr><td class="mono">02</td><td>吵完架谁也不想低头，怎么下台阶？</td><td>先修情绪，再谈对错</td><td class="mono">▶ jinnang_love_talk_02.mp4</td><td>编辑　删除</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mask"></div>
+
+    <div class="modal" style="width:680px;top:64px">
+      <div class="mh"><span class="bdg">1</span><span id="jTitle">编辑锦囊</span><span class="wtip" id="jTip" style="margin-left:10px;font-weight:400">恋爱与伴侣 · 一开口就变争执 · 第 1 套 · 第 1 个</span><span class="x">✕</span></div>
+      <div class="mb" style="padding:14px 16px 8px">
+        <div style="display:flex;align-items:center;gap:20px;font-size:12px;color:#5a6169;margin-bottom:14px">
+          <span>所属方向：<b id="cDir" style="color:#2b2f36">恋爱与伴侣</b></span>
+          <span>所属话题：<b id="cTopic" style="color:#2b2f36">一开口就变争执</b></span>
+          <span>所属套：<b id="cSet" style="color:#2b2f36">第 1 套（共 3 套）</b></span>
+          <span>位置：<b id="cIdx" style="color:#2b2f36">第 1 个（本套共 2 个）</b></span>
+        </div>
+
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl req"><span class="bdg">2</span>锦囊标题</span>
+          <div class="inp" id="jT" style="color:#5a6169">吵架时，怎么把指责换成感受？</div>
+          <span class="wtip mono" id="jTc" style="width:52px;flex:none">14 / 18</span>
+        </div>
+        <div class="frow" style="margin-bottom:12px">
+          <span class="lbl req"><span class="bdg">3</span>锦囊简介</span>
+          <div class="inp" id="jD" style="color:#5a6169">从「你总是」到「我感到」</div>
+          <span class="wtip mono" id="jDc" style="width:52px;flex:none">12 / 24</span>
+        </div>
+        <div class="frow" style="align-items:flex-start;margin-bottom:6px">
+          <span class="lbl req" style="padding-top:9px"><span class="bdg">4</span>视频</span>
+          <div style="flex:1;min-width:0">
+            <!-- 已上传态：只有这一条文件行 -->
+            <div class="filebar" id="vHas">
+              <div class="play">▶</div>
+              <span class="mono" id="vName" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">jinnang_love_talk_01.mp4</span>
+              <span class="wtip mono" style="flex:none">02:36 · 18.4 MB</span>
+              <span class="op">播放</span><span class="op">修改</span><span class="op danger">删除</span>
+            </div>
+            <!-- 未上传态：只有这个上传框 -->
+            <div class="upbox wide" id="vNone" style="display:none">
+              <div style="font-size:16px;line-height:1">＋</div>
+              <div>点击上传视频</div>
+              <div class="mono" style="font-size:10px">mp4 / mov · ≤ 200 MB</div>
+            </div>
+            <div class="wtip" style="margin-top:6px;line-height:1.7">每个锦囊固定 1 个视频、必填；<span style="color:#5a6169">没有文件时这里只有上传框，两个状态不同时出现</span>；「修改」就地替换不追加第二条；上传后自动转码，封面 / 时长 / 体积自动生成</div>
+          </div>
+        </div>
+
+        <div class="hintbar" style="margin:10px 0 2px"><span class="bdg">5</span>保存即生效：锦囊（标题 / 简介 / 视频）显示在 <b>App 10 页结果页「导师给的锦囊」</b>区块，<b>属于当前这一套方案</b>——换方案就换整套内容；<b>一套可配 0~N 个</b>，新增<b>追加到末位</b>，10 页按配置顺序展示；<b>0 个时 10 页不展示该区块</b>。</div>
+      </div>
+      <div class="mf" style="height:48px"><span class="wtip" id="jFoot" style="margin-right:auto">编辑原地更新；删除在 16 弹窗锦囊表格行内操作（二次确认，可删到 0 个）</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>保存</div></div>
+    </div>
+  </div>
+  <div class="statebar">
+    <span><span class="bdg">7</span>校验失败：红字提示 + 首个错误聚焦</span>
+    <span><span class="bdg">8</span>视频未上传：拦截保存</span>
+    <span><span class="bdg">9</span>保存后回 16 弹窗 toast「已保存」</span>
+  </div></div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 入口：<b>16 弹窗（一套方案）</b>锦囊表格的「<b>+ 新增锦囊</b>」与行内「<b>编辑</b>」（带方向 + 话题 + 第几套 + 第几个）。点遮罩不关闭。</li>
+    <li><b>2</b> 锦囊标题<b>必填、≤18 字</b>，显示在 App 10 页锦囊卡片标题。</li>
+    <li><b>3</b> 锦囊简介<b>必填、≤24 字</b>，显示在 10 页锦囊卡片标题下的一句话。</li>
+    <li><b>4</b> 视频：<b>必填，每个锦囊固定 1 个</b>；有文件只显示一条文件行（▶ 文件名 · 时长 · 体积 + 播放 / 修改 / 删除），无文件只显示上传框（<b>两个状态不同时出现</b>）；「修改」就地替换、不弹确认、不追加第二条；「删除」后上传框回到原位，<b>此时不允许保存</b>；mp4 / mov，≤ 200 MB，上传后自动转码。</li>
+    <li><b>5</b> 口径：锦囊<b>属于当前这一套方案</b>（不是话题级），换方案就换整套内容；<b>一套可配 0 个到多个</b>（不固定 2 个），新增追加到末位，10 页按配置顺序展示；<b>0 个时 10 页不展示导师锦囊区块</b>。</li>
+  </ol><ol start="6">
+    <li><b>6</b> 保存 → 校验通过后关闭弹窗、回 <b>16 弹窗</b>并<b>刷新锦囊表格</b>、toast「已保存」；新增追加到末位，编辑原地更新；<b>保存即生效，App 不用发版</b>。</li>
+    <li><b>7</b> 校验逐条红字：标题空 / 简介空 / 超字数 / 未上传视频。</li>
+    <li><b>8</b> 视频未上传（或刚删除视频）时点保存 → 拦截并红字提示「请先上传视频」，焦点落到上传框。</li>
+    <li><b>9</b> 保存成功后回到 <b>16 弹窗</b>（带方向 + 话题 + 第几套）并 toast「已保存」；锦囊的<b>删除在 16 弹窗锦囊表格行内</b>做（二次确认，可删到 0 个），本页不提供删除。</li>
+    <li><b>10</b> 不在此配置：<b>主卡 / 沟通话术 3 个 / 行动建议 3 条 / 关系心法 3 条</b>（都在 <b>16 弹窗</b>同一套里配）、10 页「<b>我力量</b>」课程卡与「<b>更多帮助</b>」（AI 对话 / 帮我梳理 / 我要咨询，固定内容）。</li>
+  </ol></div></div>
+  <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
+.modal .frow .lbl { width: 96px; white-space: nowrap; }</style>
+<script src="repair-pool.js"></script>
+<script>
+(function () {
+  function qs(n) {
+    var r = location.search.match(new RegExp('[?&]' + n + '=([^&]*)'));
+    return r ? decodeURIComponent(r[1]) : '';
+  }
+  function setText(id, v) { var el = document.getElementById(id); if (el) { el.textContent = v; } }
+  function setInp(id, v) { var el = document.getElementById(id); if (el) { el.innerHTML = v; } }
+  function no2(i) { return ('0' + (i + 1)).slice(-2); }
+
+  var pool = window.RP_WEB || [];
+  if (!pool.length) { return; }
+
+  var dir = qs('dir'), topic = qs('topic'), plan = qs('plan'), wave = qs('wave'), v = qs('v');
+  if (!location.search || location.search === '?') { plan = '0'; v = '0'; }   /* 索引页直接打开：展示编辑态 */
+
+  var cur = null;
+  for (var i = 0; i < pool.length; i++) { if (pool[i].id === dir) { cur = pool[i]; break; } }
+  if (!cur) { cur = pool[0]; }
+
+  var isWave = wave !== '';
+  var tp = null, p = null, pi = -1, list = [];
+  if (isWave) {
+    list = cur.waves || [];
+    if (/^\d+$/.test(wave) && list[+wave - 1]) { pi = +wave - 1; p = list[pi]; }
+  } else {
+    for (var j = 0; j < cur.topics.length; j++) { if (cur.topics[j].id === topic) { tp = cur.topics[j]; break; } }
+    if (!tp) { tp = cur.topics[0]; }
+    list = tp.plans || [];
+    if (/^\d+$/.test(plan) && list[+plan]) { pi = +plan; p = list[pi]; }
+  }
+
+  var vids = p ? (p.videos || []) : [];
+  var isEdit = v !== '' && /^\d+$/.test(v) && vids[+v];
+  var vi = isEdit ? +v : -1;
+  var item = isEdit ? vids[vi] : null;
+
+  var setName = isWave ? (pi >= 0 ? '第 ' + (pi + 1) + ' 波' : '新增一波') : (pi >= 0 ? '第 ' + (pi + 1) + ' 套' : '新增方案');
+  setText('cDir', cur.name);
+  setText('cTopic', tp ? tp.title : '（未选话题时使用）');
+  setText('cSet', isWave ? (pi >= 0 ? '第 ' + (pi + 1) + ' 波（共 ' + list.length + ' 波）' : '新增（追加到末位）')
+                        : (pi >= 0 ? '第 ' + (pi + 1) + ' 套（共 ' + list.length + ' 套）' : '新增（追加到末位）'));
+  setText('jTitle', isEdit ? '编辑锦囊' : '新增锦囊');
+  setText('jTip', cur.name + ' · ' + (tp ? tp.title : '兜底方案') + ' · ' + setName + ' · ' + (isEdit ? '第 ' + (vi + 1) + ' 个' : '新增锦囊'));
+  setText('cIdx', isEdit ? '第 ' + (vi + 1) + ' 个（本套共 ' + vids.length + ' 个）' : '新增（追加到末位，本套当前 ' + vids.length + ' 个）');
+  setText('jFoot', isEdit ? '编辑原地更新；删除在 16 弹窗锦囊表格行内操作（二次确认，可删到 0 个）' : '新增锦囊追加到本套锦囊表格末位；一套可配 0 个到多个');
+
+  if (isEdit) {
+    setInp('jT', item.t);
+    setInp('jD', item.d);
+    setText('jTc', item.t.length + ' / 18');
+    setText('jDc', item.d.length + ' / 24');
+  } else {
+    setInp('jT', '请输入锦囊标题'); document.getElementById('jT').style.color = '#b8bec5';
+    setInp('jD', '请输入锦囊简介'); document.getElementById('jD').style.color = '#b8bec5';
+    setText('jTc', '0 / 18');
+    setText('jDc', '0 / 24');
+  }
+
+  // 视频两态互斥：演示里只有本套第 1 个锦囊已上传，其余为未上传
+  var has = isEdit && vi === 0;
+  document.getElementById('vHas').style.display = has ? '' : 'none';
+  document.getElementById('vNone').style.display = has ? 'none' : '';
+  if (has) { setText('vName', 'jinnang_' + cur.id + '_' + (tp ? tp.id : 'wave') + '_' + no2(vi) + '.mp4'); }
+
+  window.__jnBack = 'repair/plan-form.html?dir=' + cur.id +
+    (isWave ? '&wave=' + (pi >= 0 ? (pi + 1) : 'new') : '&topic=' + tp.id + '&plan=' + (pi >= 0 ? pi : 'new'));
+  window.__jnSave = window.__jnBack + (isEdit ? '' : '&added=1');
+})();
+</script>
+<script>window.WF_PAGE = { '✕': window.__jnBack || 'repair/plan-form.html', '取消': window.__jnBack || 'repair/plan-form.html', '保存': window.__jnSave || window.__jnBack || 'repair/plan-form.html' };</script>
+<script src="../wf.js"></script>
+</body></html>

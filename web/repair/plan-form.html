@@ -1,109 +1,290 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑波次 · 关系维修站</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>新增 / 编辑一套方案 · 关系维修站</title>
 <link rel="stylesheet" href="../wf.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
-  <div class="pghead"><span class="idx">16 / 关系维修站 · 方案包配置</span><h1>关系维修站 · 新增 / 编辑波次（弹窗）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="pghead"><span class="idx">16 / 关系维修站 · 一套方案</span><h1>关系维修站 · 新增 / 编辑一套方案（弹窗 · 10 页整页内容）</h1><span class="size">画布 1440 × 900</span></div>
   <div class="frame"><div class="shell" style="position:relative">
-    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:1">
+    <div class="side" style="position:absolute;left:0;top:0;bottom:0;z-index:0">
       <div class="nav">每日打卡</div>
       <div class="nav sub">音频配置</div>
       <div class="nav sub">积分活动配置</div>
       <div class="nav">关系维修站</div>
       <div class="nav sub">方向配置</div>
-      <div class="nav sub">话题配置</div>
-      <div class="nav sub on">方案包配置</div>
+      <div class="nav sub on">话题配置</div>
+      <div class="nav sub">兜底方案配置</div>
     </div>
     <div class="main" style="margin-left:220px;opacity:.45">
-      <div class="crumb">关系维修站 / 方案包配置 / 编辑波次</div>
+      <div class="crumb">关系维修站 / 话题配置 / 方案列表</div>
       <table class="wf mini">
-        <thead><tr><th style="width:56px">序号</th><th style="width:180px">波次</th><th style="width:210px">主卡小标签</th><th style="width:400px">主卡标题</th></tr></thead>
-        <tbody>
-          <tr><td class="mono">01</td><td>第 1 波（默认）</td><td>两个人的相处</td><td>为什么越想靠近，话却越说越伤人？</td></tr>
-          <tr><td class="mono">02</td><td>第 2 波（换个问题）</td><td>说出真实的感受</td><td>为什么越解释，对方越听不进去？</td></tr>
-        </tbody>
+        <thead><tr><th style="width:48px">序号</th><th style="width:246px">主卡（10 页顶部大卡）</th><th style="width:196px">沟通话术（3 个）</th><th style="width:196px">行动建议（3 条）</th><th style="width:146px">锦囊（0~N 个）</th><th style="width:176px">关系心法（3 条）</th><th style="width:96px">操作</th></tr></thead>
       </table>
     </div>
-    <div class="mask"></div>
+    <div class="mask" style="z-index:1"></div>
 
-    <div class="modal" style="width:900px;top:22px">
-      <div class="mh"><span class="bdg">1</span>编辑第 1 波<span class="wtip" style="margin-left:10px;font-weight:400">恋爱与伴侣 · 第 1 波（默认）</span><span class="x">✕</span></div>
-      <div class="mb" style="padding:12px 16px 4px">
-        <div style="display:flex;align-items:center;gap:24px;font-size:12px;color:#5a6169;margin-bottom:10px">
-          <span>所属方向：<b style="color:#2b2f36">恋爱与伴侣</b></span>
-          <span>波次：<b style="color:#2b2f36">第 1 波（默认，不可删除）</b></span>
-          <span class="wtip" style="margin-left:auto">换波只换主卡 / 沟通话术 / 行动建议三块</span>
-        </div>
+    <div class="modal" style="width:1240px;top:8px;z-index:2">
+      <div class="mh"><span class="bdg">1</span><span id="pTitle">编辑方案</span><span class="wtip" id="pTip" style="margin-left:10px;font-weight:400">恋爱与伴侣 · 一开口就变争执 · 第 1 套（共 3 套）</span><span class="x">✕</span></div>
+      <div class="mb" style="padding:8px 16px 6px">
+        <div class="hintbar" style="margin:0 0 8px"><span class="bdg">8</span>本弹窗 = <b>这一套在 App 10 页的整页内容</b>（主卡 + 沟通话术 3 个 + 行动建议 3 条 + 锦囊 0~N 个 + 关系心法 3 条），<b>锦囊 / 心法随这一套走，换方案就换整套</b>；<b>配一套、17 抽屉的方案表格就多一行</b>，保存即生效、App 不用发版。</div>
 
-        <div class="blk">
-          <div class="blk-h" style="height:30px"><span class="bdg">2</span>主卡 · 10 页顶部大卡</div>
-          <div class="blk-b" style="padding:6px 12px 2px">
-            <div class="frow" style="margin-bottom:5px">
-              <span class="lbl req" style="font-size:12px">主卡小标签</span>
-              <div class="inp" style="height:28px;font-size:12px;color:#5a6169">两个人的相处</div>
-              <span class="wtip mono" style="width:48px;flex:none">6 / 10</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:start">
+          <!-- 左列：主卡 / 沟通话术 / 行动建议 -->
+          <div>
+            <div class="blk">
+              <div class="blk-h"><span class="bdg">2</span>主卡 · 10 页顶部大卡（小标签 + 大字标题 + 一句说明）</div>
+              <div class="blk-b">
+                <div class="frow" style="margin-bottom:4px">
+                  <span class="lbl req">主卡小标签</span>
+                  <div class="inp" id="pTag" style="height:26px;font-size:11.5px;color:#5a6169">争吵里的表达</div>
+                  <span class="wtip mono" id="pTagC" style="width:50px;flex:none">6 / 10</span>
+                </div>
+                <div class="frow" style="align-items:flex-start;margin-bottom:4px">
+                  <span class="lbl req" style="padding-top:5px">主卡标题</span>
+                  <div class="inp f2 pre" id="pHero">为什么明明想靠近，
+话却越说越伤人？</div>
+                  <span class="wtip mono" id="pHeroC" style="width:50px;flex:none;padding-top:5px">18 / 18</span>
+                </div>
+                <div class="frow" style="align-items:flex-start">
+                  <span class="lbl req" style="padding-top:5px">主卡说明</span>
+                  <div class="inp f2" id="pSub">不是不爱了，是话还没说出口，先竖起了刺。一起把想说的，换成他听得见的。</div>
+                  <span class="wtip mono" id="pSubC" style="width:50px;flex:none;padding-top:5px">35 / 40</span>
+                </div>
+              </div>
             </div>
-            <div class="frow" style="align-items:flex-start;margin-bottom:5px">
-              <span class="lbl req" style="font-size:12px;padding-top:6px">主卡标题</span>
-              <div class="inp" style="flex:1;height:44px;display:block;white-space:normal;line-height:1.65;padding:5px 10px;font-size:12px;color:#5a6169">为什么越想靠近，<br>话却越说越伤人？</div>
-              <span class="wtip" style="width:48px;flex:none;padding-top:6px">可换行</span>
+
+            <div class="blk">
+              <div class="blk-h"><span class="bdg">3</span>沟通话术 · 默认 3 个（10 页 3 个 tab，tab 标题 + 话术内容都可配）</div>
+              <div class="blk-b">
+                <div class="g3" style="grid-template-columns:24px 108px 1fr">
+                  <span class="wtip mono">#</span><span class="wtip">tab 标题（≤6 字）</span><span class="wtip">话术内容（≤60 字）· 10 页点「复制」复制当前 tab 这句</span>
+                  <span class="no">01</span><div class="inp f2" id="sTab0">表达感受</div><div class="inp f2" id="sTxt0">刚才我语气有点冲，其实是我太在乎了，怕你听不见我的心意。</div>
+                  <span class="no">02</span><div class="inp f2" id="sTab1">确认意思</div><div class="inp f2" id="sTxt1">我刚才话说得重了，你当时是觉得我在指责你，还是只是觉得我太较真？</div>
+                  <span class="no">03</span><div class="inp f2" id="sTab2">说清边界</div><div class="inp f2" id="sTxt2">我们都先停一下，等气消了再接着聊，好吗？</div>
+                </div>
+              </div>
             </div>
-            <div class="frow" style="align-items:flex-start;margin-bottom:4px">
-              <span class="lbl req" style="font-size:12px;padding-top:6px">主卡说明</span>
-              <div class="inp" style="flex:1;height:42px;display:block;white-space:normal;line-height:1.65;padding:5px 10px;font-size:12px;color:#5a6169">不是不爱了，是话还没说出口，先竖起了刺。今天先试着换一种说法。</div>
+
+            <div class="blk" style="margin-bottom:0">
+              <div class="blk-h"><span class="bdg">4</span>行动建议 · 默认 3 条（10 页「今天就能做的小事」，标题 + 说明都可配）</div>
+              <div class="blk-b">
+                <div class="g3" style="grid-template-columns:24px 168px 1fr">
+                  <span class="wtip mono">#</span><span class="wtip">建议标题（≤14 字）</span><span class="wtip">建议说明（≤40 字）· 10 页按 01→03 展示、可逐条勾选</span>
+                  <span class="no">01</span><div class="inp f2" id="aT0">把「你总是」换成「我感到」</div><div class="inp f2" id="aD0">下次开口前先停 3 秒，把指责句改写成感受句。</div>
+                  <span class="no">02</span><div class="inp f2" id="aT1">只说一件事</div><div class="inp f2" id="aD1">一次只谈一个具体场景，不翻旧账。</div>
+                  <span class="no">03</span><div class="inp f2" id="aT2">约定暂停暗号</div><div class="inp f2" id="aD2">谁先说「我们先停一下」，另一方先不追问。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右列：锦囊表格 / 关系心法 -->
+          <div>
+            <div class="blk">
+              <div class="blk-h"><span class="bdg">5</span>导师给的锦囊 · <span id="jnCnt">2</span> 个（0~N 个，随这一套走）</div>
+              <div class="blk-b">
+                <div class="toolbar" style="margin:0 0 4px">
+                  <div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>+ 新增锦囊</div>
+                  <div class="right"><div class="wtip">单个锦囊的新增 / 编辑 → 18 弹窗；删除在本表行内</div></div>
+                </div>
+                <table class="wf mini">
+                  <thead><tr><th style="width:34px">序号</th><th style="width:150px">锦囊标题</th><th style="width:138px">锦囊简介</th><th style="width:112px">视频</th><th style="width:86px">操作</th></tr></thead>
+                  <tbody id="jnBody">
+                    <tr><td class="mono">01</td><td>吵架时，怎么把指责换成感受？</td><td>从「你总是」到「我感到」</td><td class="mono nw" style="font-size:11px">▶ jinnang_love_talk_01.mp4</td>
+                      <td><span class="op" data-goto="jinnang-form.html?dir=love&topic=talk&plan=0&v=0">编辑</span><span class="op danger js-del">删除</span></td></tr>
+                    <tr><td class="mono">02</td><td>吵完架谁也不想低头，怎么下台阶？</td><td>先修情绪，再谈对错</td><td class="mono nw" style="font-size:11px">▶ jinnang_love_talk_02.mp4</td>
+                      <td><span class="op" data-goto="jinnang-form.html?dir=love&topic=talk&plan=0&v=1">编辑</span><span class="op danger js-del">删除</span></td></tr>
+                  </tbody>
+                </table>
+                <div class="wtip" id="jnTip" style="margin-top:4px">本套共 2 个 · 10 页按此顺序展示；<b style="color:#5a6169">0 个 = 10 页不展示「导师给的锦囊」区块</b></div>
+              </div>
+            </div>
+
+            <div class="blk" style="margin-bottom:0">
+              <div class="blk-h"><span class="bdg">7</span>关系心法 · 默认 3 条（10 页手风琴，随这一套走）</div>
+              <div class="blk-b">
+                <div class="frow" style="align-items:flex-start;margin-bottom:4px">
+                  <span class="lbl req" style="padding-top:5px">心法标题句</span>
+                  <div class="inp f2 pre" id="lTitle">让你们吵起来的，
+常常不是那件事本身</div>
+                  <span class="wtip mono" id="lTitleC" style="width:50px;flex:none;padding-top:5px">16 / 24</span>
+                </div>
+                <div class="g3" style="grid-template-columns:24px 168px 1fr">
+                  <span class="wtip mono">#</span><span class="wtip">心法标题（≤14 字）</span><span class="wtip">心法说明（≤40 字）· 10 页按 01→03 手风琴</span>
+                  <span class="no">01</span><div class="inp f2" id="lT0">指责背后是没被听见的需要</div><div class="inp f2" id="lD0">「你总是」一出口，对方只想防御，听不见你真正的渴望。</div>
+                  <span class="no">02</span><div class="inp f2" id="lT1">先降温，再沟通</div><div class="inp f2" id="lD1">情绪上来时说的狠话，事后多半会后悔。</div>
+                  <span class="no">03</span><div class="inp f2" id="lT2">说感受，不是分对错</div><div class="inp f2" id="lD2">把「你错了」换成「我难过」，对方才靠近得了。</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="blk">
-          <div class="blk-h" style="height:30px"><span class="bdg">3</span>沟通话术 · 3 句（10 页 3 个 tab）</div>
-          <div class="blk-b" style="padding:6px 12px 2px">
-            <div style="display:grid;grid-template-columns:96px 1fr;gap:5px 8px;padding-bottom:4px">
-              <div class="inp" style="height:28px;font-size:12px;color:#5a6169">表达感受</div><div class="inp" style="height:28px;font-size:12px;color:#5a6169">刚才那件事，我其实有点难过。我不是想怪你，只是希望你能知道我的感受。</div>
-              <div class="inp" style="height:28px;font-size:12px;color:#5a6169">确认意思</div><div class="inp" style="height:28px;font-size:12px;color:#5a6169">你刚才那样说，是希望我多在意你一点，还是只是当时心情不好？</div>
-              <div class="inp" style="height:28px;font-size:12px;color:#5a6169">说清边界</div><div class="inp" style="height:28px;font-size:12px;color:#5a6169">我需要一点自己的空间，不是不喜欢你，是为了我们能走得更久。</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="blk" style="margin-bottom:8px">
-          <div class="blk-h" style="height:30px"><span class="bdg">4</span>行动建议 · 3 条（10 页「今天就能做的小事」）</div>
-          <div class="blk-b" style="padding:6px 12px 2px">
-            <div style="display:grid;grid-template-columns:150px 1fr;gap:5px 8px;padding-bottom:4px">
-              <div class="inp" style="height:28px;font-size:12px;color:#5a6169">写下最想说的一句话</div><div class="inp" style="height:28px;font-size:12px;color:#5a6169">如果不怕说错，你最想告诉对方的那句话是什么？</div>
-              <div class="inp" style="height:28px;font-size:12px;color:#5a6169">分清事实和猜测</div><div class="inp" style="height:28px;font-size:12px;color:#5a6169">他没回消息是「事实」，「他不在乎我」是你的猜测吗？</div>
-              <div class="inp" style="height:28px;font-size:12px;color:#5a6169">说出一个具体的需要</div><div class="inp" style="height:28px;font-size:12px;color:#5a6169">当______时，我希望你______，因为______。</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hintbar" style="margin:0 0 6px"><span class="bdg">5</span>保存即生效：第 1 波用于<b>没选话题（直开结果页 / 都不太符合）时的兜底</b>；第 2 波起给 10 页<b>「换个问题」</b>轮换。选了话题时，第 1 波的主卡与话术改用该话题配置，后续波仍取这里。</div>
       </div>
-      <div class="mf" style="height:48px"><span class="wtip" style="margin-right:auto">新增波次追加到末位；第 1 波不可删除</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">6</span>保存</div></div>
+      <div class="mf" style="height:46px"><span class="wtip" id="pFoot" style="margin-right:auto">新增方案追加到该话题方案列表末位；一个话题至少保留 1 套</span><div class="btn sm ghost">取消</div><div class="btn sm pri"><span class="bdg" style="background:#fff;color:#2b2f36">9</span>保存</div></div>
     </div>
   </div>
   <div class="statebar">
-    <span><span class="bdg">7</span>校验失败：红字提示 + 首个错误聚焦</span>
-    <span><span class="bdg">8</span>编辑无改动：「未修改无法提交」</span>
-    <span><span class="bdg">9</span>保存后回 15 列表 toast「已保存」</span>
+    <span><span class="bdg">10</span>校验失败：红字提示 + 首个错误聚焦（锦囊为空不拦截）</span>
+    <span><span class="bdg">11</span>编辑无改动：「未修改无法提交」</span>
+    <span><span class="bdg">12</span>保存后回来源页 toast「已保存」</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 入口：15 工具条「<b>+ 新增一波</b>」与行内「<b>编辑</b>」；<b>一个弹窗承载新增 / 编辑</b>，标题随态变化（新增一波 / 编辑第 N 波），点遮罩不关闭。</li>
+    <li><b>1</b> 入口有两个，<b>同一个弹窗</b>承载新增 / 编辑，标题与上下文（方向 · 话题 · 第几套 / 第几波）随入口变化：① 17 方案列表抽屉「<b>+ 新增方案</b>」与方案行内「<b>编辑</b>」；② 15 页「<b>+ 新增一波</b>」与行内「<b>编辑</b>」（方向兜底用）。点遮罩不关闭。</li>
     <li><b>2</b> 主卡：小标签 ≤10 字、标题 ≤18 字（可换行，最多 2 行）、说明 ≤40 字；分别对应 10 页主卡顶部小标、大字标题与下面一句话。</li>
-    <li><b>3</b> 沟通话术：固定 3 句，左列 tab 名可改（默认 表达感受 / 确认意思 / 说清边界），右列是话术内容。</li>
-    <li><b>4</b> 行动建议：固定 3 条（标题 + 说明），10 页按顺序展示在「今天就能做的小事」。</li>
-    <li><b>5</b> 波次用途：<b>第 1 波</b>是没选话题时的兜底方案；<b>第 2 波起</b>用于「换个问题」轮换，且不受选了话题影响。</li>
-  </ol><ol start="6">
-    <li><b>6</b> 保存 → 校验通过后关闭弹窗、刷新 15 列表并 toast「已保存」；新增追加到末位，编辑原地更新。</li>
-    <li><b>7</b> 校验逐条红字：小标签空 / 标题空 / 说明空 / 话术空 / 行动建议空 / 超字数。</li>
-    <li><b>8</b> 编辑没改动时点保存提示「未修改无法提交」。</li>
-    <li><b>9</b> 保存成功后回到 15（带当前方向筛选）并 toast「已保存」。</li>
-    <li><b>10</b> 不在此配置：导师锦囊 / 关系心法 / 课程卡 / 更多帮助，这些来自话题配置或固定内容；换波只换本页的三块内容。</li>
+    <li><b>3</b> 沟通话术：<b>默认 3 个</b>，<b>tab 标题 + 话术内容都可配</b>；10 页按 tab 切换，点「复制」复制的是当前 tab 那一句；10 页话术区底部提示语「选一句最应心情的话，说出你的感受。」与「复制」按钮为固定文案，<b>不在此配</b>。</li>
+    <li><b>4</b> 行动建议：<b>默认 3 条</b>（<b>标题 + 说明都可配</b>），10 页按顺序展示在「今天就能做的小事」，用户可逐条勾选。</li>
+    <li><b>5</b> 锦囊：<b>0~N 个</b>（每个 = 标题 + 简介 + 1 个视频），<b>随这一套走</b>；本表只做入口与预览，<b>0 个时 10 页不展示该区块</b>；不设上限，新增追加到末位。</li>
+    <li><b>6</b> 「<b>+ 新增锦囊</b>」→ <b>18 弹窗</b>（带方向 + 话题 + 第几套），保存后回本弹窗并刷新本表；行内「<b>编辑</b>」→ 18 弹窗改这一个；行内「<b>删除</b>」→ 二次确认后删除，<b>可删到 0 个</b>。</li>
+  </ol><ol start="7">
+    <li><b>7</b> 关系心法：<b>默认 3 条</b>，标题句（≤24 字，可换行）+ 3 条「标题 + 说明」，<b>随这一套走</b>；10 页按 01→03 手风琴展示，默认展开第 1 条。</li>
+    <li><b>8</b> 口径：<b>一套 = App 10 页一整页内容</b>，配一套、17 抽屉列表就多一行。<b>话题方案</b>——10 页进入时随机取 1 套，「换个问题」换另一套（不重复，全部展示完再随机）；<b>方向兜底波次</b>——只在没选话题时用，「换个问题」按顺序轮换。</li>
+    <li><b>9</b> 保存 → 校验通过后关闭弹窗、刷新来源页（17 方案列表抽屉或 15 兜底列表）并 toast「已保存」；新增追加到末位，编辑原地更新；<b>保存即生效，App 不用发版</b>。</li>
+    <li><b>10</b> 校验逐条红字：小标签 / 标题 / 说明 / 3 个话术（tab 名 + 内容）/ 3 条建议（标题 + 说明）/ 心法标题句 / 3 条心法 必填 + 超字数；<b>锦囊为空不拦截</b>（允许 0 个）。</li>
+    <li><b>11</b> 编辑没改动时点保存提示「未修改无法提交」。</li>
+    <li><b>12</b> 不在此配置：10 页「<b>我力量</b>」课程卡与「<b>更多帮助</b>」（AI 对话 / 帮我梳理 / 我要咨询）为固定内容；10 页话术区底部提示语与「复制」按钮固定；锦囊视频的封面 / 时长 / 体积由上传后自动生成（在 18 弹窗上传）。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 关系维修站线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
-<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+<style>
+.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
   background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
-  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }</style>
-<script>window.WF_PAGE = { '✕': 'repair/plan.html', '取消': 'repair/plan.html', '保存': 'repair/plan.html' };</script>
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }
+.modal .mb { max-height: 604px; overflow-y: auto; }
+.modal .blk { margin-bottom: 8px; }
+.modal .blk-h { height: 28px; font-size: 11.5px; }
+.modal .blk-b { padding: 6px 10px 4px; }
+.modal .hintbar { padding: 6px 10px; font-size: 11.5px; line-height: 1.6; }
+.modal .blk .frow .lbl { width: 82px; font-size: 11.5px; }
+/* 两行高的输入框（话术 / 建议 / 心法统一） */
+.f2 { height: 38px; display: block; white-space: normal; line-height: 1.4; padding: 5px 9px;
+      font-size: 11.5px; color: #5a6169; }
+.f2.pre { white-space: pre-line; }
+.g3 { display: grid; gap: 4px 8px; align-items: stretch; }
+.g3 .no { font-family: Consolas, 'Courier New', monospace; font-size: 11px; color: #9aa1a9;
+         display: flex; align-items: center; }
+.modal table.wf td { white-space: normal; vertical-align: top; line-height: 1.5; padding: 5px 8px; }
+.modal table.wf td.nw { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+<script src="repair-pool.js"></script>
+<script>
+(function () {
+  function qs(n) {
+    var r = location.search.match(new RegExp('[?&]' + n + '=([^&]*)'));
+    return r ? decodeURIComponent(r[1]) : '';
+  }
+  function setText(id, v) { var el = document.getElementById(id); if (el) { el.textContent = v; } }
+  function setInp(id, v, ph) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    if (v) { el.textContent = v; el.style.color = '#5a6169'; }
+    else { el.textContent = ph || ''; el.style.color = '#b8bec5'; }
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
+  }
+  function flat(s) { return esc(String(s == null ? '' : s).replace(/\n/g, '')); }
+  function no2(i) { return ('0' + (i + 1)).slice(-2); }
+  function len(s) { return String(s == null ? '' : s).replace(/\n/g, '').length; }
+
+  var pool = window.RP_WEB || [];
+  if (!pool.length) { return; }
+
+  var dir = qs('dir'), topic = qs('topic'), plan = qs('plan'), wave = qs('wave');
+  if (!location.search || location.search === '?') { plan = '0'; }   /* 索引页直接打开：展示编辑态 */
+
+  var cur = null;
+  for (var i = 0; i < pool.length; i++) { if (pool[i].id === dir) { cur = pool[i]; break; } }
+  if (!cur) { cur = pool[0]; }
+
+  var isWave = wave !== '';
+  var tp = null, p = null, pi = -1, list = [];
+  if (isWave) {
+    list = cur.waves || [];
+    if (/^\d+$/.test(wave) && list[+wave - 1]) { pi = +wave - 1; p = list[pi]; }
+  } else {
+    for (var j = 0; j < cur.topics.length; j++) { if (cur.topics[j].id === topic) { tp = cur.topics[j]; break; } }
+    if (!tp) { tp = cur.topics[0]; }
+    list = tp.plans || [];
+    if (plan !== '' && /^\d+$/.test(plan) && list[+plan]) { pi = +plan; p = list[pi]; }
+  }
+
+  var sc = p ? (p.scripts || []) : [];
+  var ac = p ? (p.acts || []) : [];
+  var vd = p ? (p.videos || []) : [];
+  var ld = (p && p.ladder) || { title: '', items: [] };
+  var li = ld.items || [];
+
+  if (isWave) {
+    setText('pTitle', pi >= 0 ? '编辑第 ' + (pi + 1) + ' 波' : '新增一波');
+    setText('pTip', cur.name + ' · 兜底方案 · ' + (pi >= 0 ? '第 ' + (pi + 1) + ' 波（共 ' + list.length + ' 波）' : '新增（追加到末位）'));
+    setText('pFoot', '新增波次追加到末位；第 1 波不可删除');
+  } else {
+    setText('pTitle', pi >= 0 ? '编辑方案' : '新增方案');
+    setText('pTip', cur.name + ' · ' + tp.title + ' · ' + (pi >= 0 ? '第 ' + (pi + 1) + ' 套（共 ' + list.length + ' 套）' : '新增（追加到末位）'));
+    setText('pFoot', '新增方案追加到该话题方案列表末位；一个话题至少保留 1 套');
+  }
+
+  setInp('pTag', p && p.tag, '请输入主卡小标签（≤10 字）');
+  setInp('pHero', p && p.hero, '请输入主卡标题（≤18 字，可换行）');
+  setInp('pSub', p && p.sub, '请输入主卡说明（≤40 字）');
+  setInp('lTitle', ld.title, '请输入关系心法标题句（≤24 字，可换行）');
+  setText('pTagC', len(p && p.tag) + ' / 10');
+  setText('pHeroC', len(p && p.hero) + ' / 18');
+  setText('pSubC', len(p && p.sub) + ' / 40');
+  setText('lTitleC', len(ld.title) + ' / 24');
+  for (var s = 0; s < 3; s++) {
+    setInp('sTab' + s, sc[s] && sc[s].tab, 'tab 标题');
+    setInp('sTxt' + s, sc[s] && sc[s].text, '请输入这一句沟通话术');
+    setInp('aT' + s, ac[s] && ac[s].t, '建议标题');
+    setInp('aD' + s, ac[s] && ac[s].d, '请输入这条建议的说明');
+    setInp('lT' + s, li[s] && li[s].t, '心法标题');
+    setInp('lD' + s, li[s] && li[s].d, '请输入这条心法的说明');
+  }
+
+  /* ---- 锦囊表格（0~N 个，单个走 18 弹窗） ---- */
+  function jnUrl(i) {
+    var u = 'jinnang-form.html?dir=' + cur.id;
+    u += isWave ? '&wave=' + (pi >= 0 ? (pi + 1) : 'new') : '&topic=' + tp.id + '&plan=' + (pi >= 0 ? pi : 'new');
+    if (i >= 0) { u += '&v=' + i; }
+    return u;
+  }
+  var tb = document.getElementById('jnBody');
+  function rowHtml(v, i) {
+    return '<tr><td class="mono">' + no2(i) + '</td><td>' + flat(v.t) + '</td><td>' + flat(v.d) + '</td>' +
+      '<td class="mono nw" style="font-size:11px">▶ jinnang_' + cur.id + '_' + (tp ? tp.id : 'wave') + '_' + no2(i) + '.mp4</td>' +
+      '<td><span class="op" data-goto="' + jnUrl(i) + '">编辑</span><span class="op danger js-del">删除</span></td></tr>';
+  }
+  function render() {
+    tb.innerHTML = vd.length ? vd.map(rowHtml).join('')
+      : '<tr><td colspan="5" style="text-align:center;color:#9aa1a9;padding:14px 0">本套暂未配锦囊（可配 0~N 个），点左上「+ 新增锦囊」去 18 弹窗配</td></tr>';
+    setText('jnCnt', vd.length);
+    setText('jnTip', vd.length
+      ? '本套共 ' + vd.length + ' 个 · 10 页按此顺序展示；0 个 = 10 页不展示「导师给的锦囊」区块'
+      : '0 个 = 10 页不展示「导师给的锦囊」区块');
+  }
+  render();
+
+  /* 从 18 弹窗「新增锦囊」保存回来：演示「加一个，表格多一行」 */
+  if (/[?&]added=1/.test(location.search)) {
+    vd.push({ t: '（演示）刚配好的锦囊', d: '保存后追加到末位；演示不落库' });
+    render();
+  }
+
+  window.__planBack = isWave ? 'repair/plan.html?dir=' + cur.id : 'repair/plan-list.html?dir=' + cur.id + '&topic=' + tp.id;
+  window.__planSave = window.__planBack + (!isWave && pi < 0 ? '&added=1' : '');
+  window.__jnNew = 'repair/' + jnUrl(-1);
+
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('[data-goto]');
+    if (g) { e.preventDefault(); e.stopPropagation(); location.href = g.getAttribute('data-goto'); return; }
+    var del = e.target.closest && e.target.closest('.js-del');
+    if (del) {
+      e.preventDefault(); e.stopPropagation();
+      var tr = del.closest('tr');
+      var idx = Array.prototype.indexOf.call(tb.querySelectorAll('tr'), tr);
+      if (idx >= 0) { vd.splice(idx, 1); render(); }
+    }
+  }, true);
+})();
+</script>
+<script>window.WF_PAGE = { '✕': window.__planBack || 'repair/topic.html', '取消': window.__planBack || 'repair/topic.html', '保存': window.__planSave || window.__planBack || 'repair/topic.html', '新增锦囊': window.__jnNew || 'repair/jinnang-form.html' };</script>
 <script src="../wf.js"></script>
 </body></html>
