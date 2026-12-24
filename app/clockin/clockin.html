@@ -10,6 +10,17 @@
 .actcard .ac-d { margin-top: 3px; font-size: 11px; color: #8a9099; }
 .actcard .ac-go { margin-left: auto; flex: none; height: 26px; padding: 0 11px; border: 1px solid #2b2f36;
   border-radius: 13px; font-size: 11.5px; display: flex; align-items: center; white-space: nowrap; }
+/* 打卡页 · 日进一知-轻读版入口（仅本页） */
+.lcard { margin: 12px 16px 0; display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+  background: #fff; border: 1px solid #e3e6ea; border-radius: 12px; cursor: pointer; }
+.lcard:hover { border-color: #b9bfc7; }
+.lcard .lc-ico { width: 26px; height: 26px; flex: none; border-radius: 7px; background: #f7f8fa;
+  border: 1px solid #dfe3e8; display: flex; align-items: center; justify-content: center; }
+.lcard .lc-ico svg { display: block; }
+.lcard .lc-info { flex: 1; min-width: 0; }
+.lcard .lc-n { display: flex; align-items: center; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.lcard .lc-go { flex: none; height: 26px; padding: 0 10px; border: 1px solid #2b2f36; border-radius: 13px;
+  display: flex; align-items: center; font-size: 11.5px; color: #2b2f36; white-space: nowrap; }
 </style></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
 <div class="page">
@@ -21,6 +32,14 @@
       <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
       <div class="navbar"><span class="back" data-back="mine/mine.html">‹</span>每日打卡<span class="actl revlink" data-go="clockin/clockin-rule.html"><span class="bdg">6</span>打卡规则</span></div>
       <div class="screen flow" style="top:88px;padding-bottom:22px">
+
+        <div class="lcard" data-go="clockin/clockin-card.html">
+          <span class="lc-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.7-1.2-3.8-1.6-5.8-1.4-.7.1-1.2.7-1.2 1.4v9.6c0 .8.7 1.4 1.5 1.3 1.9-.2 3.8.2 5.5 1.3 1.7-1.1 3.6-1.5 5.5-1.3.8.1 1.5-.5 1.5-1.3V7c0-.7-.5-1.3-1.2-1.4-2-.2-4.1.2-5.8 1.4z"/><path d="M12 7v11.2"/></svg></span>
+          <div class="lc-info">
+            <div class="lc-n"><span class="bdg">11</span>日进一知-轻读版 · 12 月 8 日</div>
+          </div>
+          <span class="lc-go">查看 ›</span>
+        </div>
 
         <div class="cal">
           <div class="cal-h"><span class="bdg">1</span>2026 年 12 月<span class="tag dash" style="margin-left:6px;font-weight:400">只看当月</span></div>
@@ -178,6 +197,7 @@
         <li><b>8</b> 打卡前不预告分值，成功后显示本次实际到账（示例 +1，后端返回）。</li>
         <li><b>9</b> 音频悬浮窗：播放中离开收听页浮出小兔子（暂停中离开不浮出）；脸外圈即进度，不显示进度条与时间；左耳暂停 / 继续、右耳关闭（放弃本次，不记进度）、点脸蛋回收听页；3 秒无操作侧躺贴边只露耳朵和眼睛，点一下展开；可拖动并记住位置。</li>
         <li><b>10</b> 积分活动：页底只放「情绪定时追踪」一个入口，进 07 页；时段个数 / 名称 / 时间段 / 积分 / 心情均由后台「积分活动配置」下发；只有到点那一档可点，其余「未到时间」或「已错过」（不补记）；当天无时段或活动下架：卡片保留、副标题「今日未开放，明天再来」、按钮置灰；活动被删除：整块不展示。</li>
+        <li><b>11</b> 日进一知-轻读版：放在首屏最上方（日历之上），入口前面是 UI 图标（书本阅读图标，统一固定），不放配图与副文案；图片取后台「音频配置」当天那条上传的轻读卡图片，独立于打卡状态（未打卡 / 已打卡都展示）；点卡片进轻读卡页看大图，可分享、保存到相册，不额外发积分；当天没上传图片时，本块不展示。</li>
       </ol>
       <div class="block">
         <h3>本页定位</h3>

@@ -37,9 +37,17 @@
           </div>
           <span class="wtip">只收 mp3；没有文件时这里只有上传框，两个状态不同时出现</span>
         </div>
+        <div class="colrow" style="margin-bottom:14px">
+          <span class="lbl">轻读卡详情图片</span>
+          <div class="filebar">
+            <span style="flex:1"><span class="bdg">5</span>qingduka_1212.png</span>
+            <span class="op">预览</span><span class="op">修改</span><span class="op danger">删除</span>
+          </div>
+          <span class="wtip">选填；PNG / JPG；App 轻读卡页整页铺满展示；不上传则当天 App 不展示「日进一知-轻读版」入口</span>
+        </div>
         <div class="frow" style="margin-bottom:14px">
           <span class="lbl req">打卡积分</span>
-          <div class="inp mono" style="flex:none;width:120px;color:#3d444c"><span class="bdg">5</span>1</div>
+          <div class="inp mono" style="flex:none;width:120px;color:#3d444c"><span class="bdg">6</span>1</div>
           <span class="unit">积分</span>
           <span class="wtip">用户听完这条内容实际到账的分值，默认 1，可修改</span>
         </div>
@@ -50,39 +58,40 @@
         <div style="display:flex;gap:22px">
           <div class="colrow">
             <span class="lbl req">封面图</span>
-            <div class="upbox"><span class="bdg">6</span>＋<span>上传封面</span><span class="wtip">PNG / JPG</span></div>
+            <div class="upbox"><span class="bdg">7</span>＋<span>上传封面</span><span class="wtip">PNG / JPG</span></div>
             <span class="wtip">建议 1:1，App 打卡页与播放页共用</span>
           </div>
           <div class="colrow" style="flex:1">
             <span class="lbl req">日签金句</span>
-            <div class="inp" style="height:58px;align-items:flex-start;padding-top:8px;white-space:normal;line-height:1.6"><span class="bdg">7</span>把注意力放回身体，就是回到自己身边。</div>
+            <div class="inp" style="height:58px;align-items:flex-start;padding-top:8px;white-space:normal;line-height:1.6"><span class="bdg">8</span>把注意力放回身体，就是回到自己身边。</div>
             <div style="display:flex;font-size:11.5px;color:#9aa1a9"><span>≤35 字，用户会截图保存，句子要短、要能自己念出来</span><span style="margin-left:auto">17 / 35</span></div>
-            <div class="hintbar" style="margin-top:12px"><span class="bdg">8</span>保存后状态自动为<b>未生效</b>；到打卡日期当天转<b>生效中</b>，次日转<b>已失效</b>，App 当天只播这一条。</div>
+            <div class="hintbar" style="margin-top:12px"><span class="bdg">9</span>保存后状态自动为<b>未生效</b>；到打卡日期当天转<b>生效中</b>，次日转<b>已失效</b>，App 当天只播这一条。</div>
           </div>
         </div>
       </div>
-      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">9</span>确定</div></div>
+      <div class="mf"><div class="btn ghost">取消</div><div class="btn pri"><span class="bdg" style="background:#fff;color:#2b2f36">10</span>确定</div></div>
     </div>
   </div>
   <div class="statebar">
-    <span><span class="bdg">10</span>查看态：全字段只读，底部只剩「关闭」</span>
-    <span><span class="bdg">11</span>校验失败：红字 + 聚焦</span>
-    <span><span class="bdg">12</span>积分非整数 / 超 1000：即时拦截</span>
-    <span><span class="bdg">13</span>金句超 35 字：即时拦截，不出保存</span>
+    <span><span class="bdg">11</span>查看态：全字段只读，底部只剩「关闭」</span>
+    <span><span class="bdg">12</span>校验失败：红字 + 聚焦</span>
+    <span><span class="bdg">13</span>积分非整数 / 超 1000：即时拦截</span>
+    <span><span class="bdg">14</span>金句超 35 字：即时拦截，不出保存</span>
   </div></div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
     <li><b>1</b> 一个弹窗承载新增 / 编辑 / 查看，标题随态变化；点遮罩不关闭。</li>
     <li><b>2</b> 打卡日期必填，只能选今天及以后。</li>
     <li><b>3</b> 内容标题必填，App 直接展示。</li>
     <li><b>4</b> 音频必填，只收 mp3、单文件；无文件显示上传框，有文件显示文件名 + 播放 / 修改 / 删除；删除后不能保存。</li>
-    <li><b>5</b> 打卡积分默认 1，整数 1~1000，听完本条后发放。</li>
+    <li><b>5</b> 轻读卡详情图片选填（png / jpg / jpeg），按天上传；App 轻读卡页整页铺满展示这张图；当天未上传时，App 打卡页不展示「日进一知-轻读版」入口。</li>
+    <li><b>6</b> 打卡积分默认 1，整数 1~1000，听完本条后发放。</li>
   </ol><ol>
-    <li><b>6</b> 封面必填（png / jpg / jpeg），打卡页与收听页共用。</li>
-    <li><b>7</b> 日签金句必填、≤35 字；不写诊断、不喊口号、不设兜底句。</li>
-    <li><b>8</b> 表单不出现状态字段，状态由日期推导。</li>
-    <li><b>9</b> 提交后关弹窗、刷新列表并 toast；编辑无改动提示「未修改无法提交」。</li>
-    <li><b>10</b> 查看态与编辑共用渲染，输入与上传置灰，无「确定」。</li>
-    <li><b>11</b> 校验逐条红字、首个错误聚焦；积分只收 1~1000 整数；金句超 35 字拦截。</li>
+    <li><b>7</b> 封面必填（png / jpg / jpeg），打卡页与收听页共用。</li>
+    <li><b>8</b> 日签金句必填、≤35 字；不写诊断、不喊口号、不设兜底句。</li>
+    <li><b>9</b> 表单不出现状态字段，状态由日期推导。</li>
+    <li><b>10</b> 提交后关弹窗、刷新列表并 toast；编辑无改动提示「未修改无法提交」。</li>
+    <li><b>11</b> 查看态与编辑共用渲染，输入与上传置灰，无「确定」。</li>
+    <li><b>12</b> 校验逐条红字、首个错误聚焦；积分只收 1~1000 整数；金句超 35 字拦截；图片格式不符拦截。</li>
   </ol></div></div>
   <div class="foot"><span>心通通后台管理系统 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>

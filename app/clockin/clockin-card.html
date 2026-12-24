@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>轻读卡 · 每日打卡</title>
+<link rel="stylesheet" href="../wf.css">
+<style>
+/* 轻读卡页（仅本页） */
+.qfull { position: absolute; inset: 0 0 79px 0; background: #fafbfc; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px; padding: 0 24px; text-align: center;
+  font-size: 12px; color: #9aa1a9; line-height: 1.8; cursor: default;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.qfull::before { content: ''; position: absolute; inset: 12px; border: 1px dashed #cfd4da;
+  border-radius: 10px; pointer-events: none; }
+.qfull b { font-size: 14px; font-weight: 700; color: #5a6169; }
+.qfull .sub { font-size: 10.5px; color: #b3b9c0; }
+.qfull .bdg { position: absolute; left: 22px; top: 22px; margin: 0; }
+</style></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">02A / App · 每日打卡</span><h1>每日打卡 · 轻读卡（整页图片 / 分享 / 保存到相册）</h1><span class="size">画布 375 × 812</span></div>
+  <div class="stage">
+    <div>
+      <div class="phone">
+        <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
+        <div class="navbar"><span class="back" data-back="clockin/clockin.html">‹</span>轻读卡<span class="actl shareico"><span class="bdg">1</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span></div>
+        <div class="screen" style="top:88px">
+
+          <div class="qfull" id="qImg">
+            <span class="bdg">2</span>
+            <b>轻读卡图片</b>
+            <span>后台每天添加音频时上传</span>
+            <span class="sub">原型占位 · 实际整页铺满 · 底部按钮保存到相册</span>
+          </div>
+
+        </div>
+
+        <div class="dock"><div class="pbtn" id="qSave"><span class="bdg">3</span>保存到相册</div></div>
+
+        <div class="share-mask"></div>
+        <div class="share-sheet">
+          <div class="sh-h"><span class="bdg">4</span>分享至<span class="x">✕</span></div>
+          <div class="share-row">
+            <div class="share-item" data-k="friend"><span class="ic">微</span><span class="lb">微信好友</span></div>
+            <div class="share-item" data-k="moments"><span class="ic">圈</span><span class="lb">朋友圈</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="wtip" style="width:375px;margin-top:8px;text-align:center">从打卡页「日进一知-轻读版」进入；整页铺满图片，右上分享图标，底部「保存到相册」按钮</div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> 右上分享：与收听页同一个图标；点开「分享至」（微信好友 / 朋友圈），卡片图统一用后台「轻读卡宣传图」；✕ / 遮罩收起。</li>
+        <li><b>2</b> 整页图片：当天轻读卡图片铺满导航栏以下（等比不裁剪）；当天未上传则打卡页入口不展示。</li>
+        <li><b>3</b> 保存到相册：点下方按钮，提示已保存到相册。</li>
+        <li><b>4</b> 标题栏：‹ 返回打卡页，标题「轻读卡」，最右分享。</li>
+      </ol>
+      <div class="block">
+        <h3>与后台的对应</h3>
+        <div class="wtip">
+          轻读卡详情图片 ← 后台「<b>音频配置</b>」每天上传；轻读卡宣传图 ← 后台「<b>分享配置</b>」在「打卡宣传图」下方新增，App 所有分享卡片图统一用它（后台暂未改动）。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 每日打卡线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<script>window.WF_PAGE = {};</script>
+<script>
+(function () {
+  var t;
+  function toast(msg) {
+    var d = document.getElementById('toast');
+    if (!d) { d = document.createElement('div'); d.id = 'toast'; document.body.appendChild(d); }
+    d.textContent = msg; d.className = 'on';
+    clearTimeout(t);
+    t = setTimeout(function () { d.className = ''; }, 2400);
+  }
+  var mask = document.querySelector('.share-mask');
+  var sheet = document.querySelector('.share-sheet');
+  function closeShare() { mask.style.display = 'none'; sheet.style.display = 'none'; }
+  document.querySelector('.shareico').addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    mask.style.display = 'block'; sheet.style.display = 'block';
+  });
+  mask.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeShare(); });
+  sheet.querySelector('.x').addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation(); closeShare();
+  });
+  Array.prototype.forEach.call(sheet.querySelectorAll('.share-item'), function (it) {
+    it.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      closeShare();
+      if (it.getAttribute('data-k') === 'moments') {
+        toast('已选朋友圈：图片 = 轻读卡宣传图（后台分享配置）');
+      } else {
+        toast('已选微信好友 / 群：图片 = 轻读卡宣传图（后台分享配置）');
+      }
+    });
+  });
+  // 底部「保存到相册」按钮
+  document.getElementById('qSave').addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    toast('轻读卡已保存到相册');
+  });
+})();
+</script>
+<script src="../wf.js"></script>
+</body></html>
