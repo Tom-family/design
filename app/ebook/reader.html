@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>13 解忧书屋 · 阅读器</title>
+<link rel="stylesheet" href="../wf.css">
+<link rel="stylesheet" href="ebook.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">13 / App · 电子书</span><h1>解忧书屋 · 翻页阅读器</h1><span class="size">画布 375 × 812 · 彩绘高保真</span></div>
+  <div class="stage">
+    <div class="phone ephone" data-page="reader">
+      <div class="escreen">
+        <div class="ertop">
+          <a class="eback" href="shelf.html" aria-label="返回书架"><span data-ic="back"></span></a>
+          <div class="ett" id="eTitle">第 1 节</div>
+          <div class="epn" id="ePageno">1 / 12</div>
+        </div>
+        <div class="erbar"><i id="eProg" style="width:8.3%"></i></div>
+        <div class="ebook" id="eBook"></div>
+        <div class="etools">
+          <button type="button" class="etool" id="eToc"><span data-ic="list"></span>目录</button>
+          <button type="button" class="etool" id="eEx"><span data-ic="quote"></span>摘录<b id="eExNum"></b></button>
+          <button type="button" class="etool" id="eFs"><span class="ett-aa">Aa</span>字号</button>
+        </div>
+      </div>
+
+      <div class="eflip-tip" id="eFlipTip">滑动或轻点翻页 · 长按句子摘录</div>
+      <div class="emark-tip" id="eMark"></div>
+
+      <div class="emask" id="eMask"></div>
+      <div class="esheet" id="eSheet">
+        <div class="eh"><span id="eSheetT">目录</span><span class="x" id="eSheetX" data-ic="x"></span></div>
+        <div class="elist" id="eSheetList"></div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> <b>顶栏</b>：‹ 回书架（<span class="mono">shelf.html</span>）；中间「第 X 节 · 节标题」；右侧全书页码（12 页正文）。</li>
+        <li><b>2</b> <b>细进度条</b>：12 页正文的阅读进度。</li>
+        <li><b>3</b> <b>翻页</b>：轻点左 / 右半屏，或左右拖动跟手翻页；键盘 ← → 同效。读完一节直接翻进下一节，不再有「读完本节」页；第一页右拖回弹，末节末页右翻 / 点按钮进 14 彩蛋。</li>
+        <li><b>4</b> <b>划线摘录</b>：长按正文句子约 0.4 秒变荧光笔高亮并收入「摘录」，再长按取消；轻点句子为翻页。摘录与进度存 <span class="mono">localStorage.xtt_ebook</span>。</li>
+        <li><b>5</b> <b>章节小互动</b>：每节最后一页有 1 个「选一选」小互动（1 题 3 选），点选即显示一句反馈，可换选；不选也能继续翻页，选择自动记住。</li>
+        <li><b>6</b> <b>最后一节完成</b>：第 6 节末页有「全书读完 · 看彩蛋视频」按钮（继续右翻或点按钮同效）→ 14 全书彩蛋视频页；不按章节发积分。</li>
+        <li><b>7</b> <b>底栏工具</b>：目录（6 节列表，已读 / 在读高亮，点选跳转）、摘录（已收藏句子，空态引导）、Aa 字号（小 / 中 / 大三档，记住选择）。</li>
+      </ol>
+      <div class="block">
+        <h3>数据与状态</h3>
+        <div class="wtip">
+          正文在 <span class="mono">ebook-data.js</span>（6 节 × 2 页 = 12 页，每节末页含 1 个小互动）；<span class="mono">reader.html?s=节号</span> 从该节第 1 页开始，缺省落到第一个未读节；读到该节最后一页即记已读。<br>
+          彩绘高保真纸页：衬线正文 + 书脊内阴影 + 右下折角（到首 / 末页隐藏折角）；已读 / 小互动选择 / 摘录 / 字号存 <span class="mono">localStorage.xtt_ebook</span>。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 解忧书屋（电子书）</span><span>彩绘高保真 · 翻页阅读器</span></div>
+</div>
+<script src="ebook-data.js"></script>
+<script>window.EB_PAGE = 'reader';</script>
+<script src="ebook.js"></script>
+</body></html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>14 解忧书屋 · 全书彩蛋</title>
+<link rel="stylesheet" href="../wf.css">
+<link rel="stylesheet" href="ebook.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">14 / App · 电子书</span><h1>解忧书屋 · 全书彩蛋（视频）</h1><span class="size">画布 375 × 812 · 彩绘高保真</span></div>
+  <div class="stage">
+    <div class="phone ephone" data-page="done">
+      <div class="escreen">
+        <div class="ertop">
+          <a class="eback" href="shelf.html" aria-label="返回书架"><span data-ic="back"></span></a>
+          <div class="ett">全书彩蛋</div>
+          <div class="epn"></div>
+        </div>
+        <div class="eegg">
+          <div class="eegg-badge"><span data-ic="sparkle"></span>你读完了整本书</div>
+          <h2 id="eEggTitle">彩蛋 · 给读完这本书的你</h2>
+          <p class="sub" id="eEggSub"></p>
+          <div class="evideo" id="eVideo" aria-label="彩蛋视频">
+            <div class="ev-art">
+              <div class="ev-tag" id="eEggTag">全书彩蛋</div>
+              <div class="ev-line" id="eEggLine"></div>
+              <button type="button" class="ev-play" id="ePlayBtn" aria-label="播放"></button>
+              <div class="ev-tip" id="eVideoTip">点击播放</div>
+            </div>
+            <div class="ev-prog"><i id="eVideoProg"></i></div>
+            <div class="ev-meta"><span id="eVideoTime">0:00 / 0:48</span><span id="eEggBy"></span></div>
+          </div>
+          <div class="eegg-hint"><span data-ic="sparkle"></span>看完彩蛋，这本书就读完了</div>
+        </div>
+        <div class="edock">
+          <button type="button" class="ebtn" id="eReread">再读一遍<span class="ar"><span data-ic="chev"></span></span></button>
+          <button type="button" class="ebtn ghost" id="eBackShelf">回到书屋</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> <b>读完态</b>：彩蛋页顶部「你读完了整本书」+ 书名说明（来自 <span class="mono">ebook-data.js</span> 的 <span class="mono">egg</span>）。</li>
+        <li><b>2</b> <b>彩蛋视频</b>：视频封面 + 播放键 + 时长（0:48）；点封面播放 / 暂停，底部有进度条与时间，看完标记「已看完」。</li>
+        <li><b>3</b> <b>原型说明</b>：无真实视频文件，先做封面 + 模拟播放（每秒走进度，占位 48 秒）；上线时替换为真实彩蛋视频。</li>
+        <li><b>4</b> <b>底部</b>：主按钮「再读一遍」从第 1 节重新读；次按钮「回到书屋」；不按章节发积分。</li>
+      </ol>
+      <div class="block">
+        <h3>数据与状态</h3>
+        <div class="wtip">
+          从 13 阅读器最后一节末页「全书读完 · 看彩蛋视频」（或继续右翻）进入；不再传 <span class="mono">?s=</span>，整本书只有一个彩蛋。<br>
+          彩蛋文案在 <span class="mono">ebook-data.js</span>（<span class="mono">egg</span>）；已读节 / 小互动选择 / 摘录 / 字号 / 彩蛋已看存 <span class="mono">localStorage.xtt_ebook</span>。
+          书架、阅读器、彩蛋页共用 <span class="mono">ebook.js</span> 与 <span class="mono">ebook.css</span>。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 解忧书屋（电子书）</span><span>彩绘高保真 · 全书彩蛋</span></div>
+</div>
+<script src="ebook-data.js"></script>
+<script>window.EB_PAGE = 'done';</script>
+<script src="ebook.js"></script>
+</body></html>

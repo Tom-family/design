@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>心通通 App 原型索引 · 每日打卡 / 关系维修站</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>心通通 App 原型索引 · 每日打卡 / 关系维修站 / 电子书</title><style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #eceef1; color: #2b2f36;
        -webkit-font-smoothing: antialiased; padding: 44px 32px 72px; }
@@ -37,17 +37,19 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
 <body>
 <div class="wrap">
   <header>
-    <h1>心通通用户端 · 每日打卡 / 关系维修站 · 原型索引</h1>
+    <h1>心通通用户端 · 每日打卡 / 关系维修站 / 电子书 · 原型索引</h1>
     <div class="sub">
       按 <b>2026-12-08 需求纪要</b>做打卡：<b>只做打卡本身</b>——当月日历看打卡状态、当天听完内容即打卡、
       成功后出一张<b>带金句与小程序码的日签</b>；奖励是<b>积分</b>。<br>
       打卡周期按<b>自然月</b>，<b>只有当月</b>内容可复听，跨月关闭。<br>
       App 打卡线共 <b>6 页</b>（含听完弹窗、发朋友圈页面、情绪定时追踪）；
-      <b>关系维修站</b> 彩绘高保真 <b>4 页</b>（首页 → 选择方向 → 选择话题 → 定制方案 → 课程详情）；加 <b>01 我的</b> 与新增 <b>11 首页</b>（关系维修站入口），共 <b>12 页</b>。
+      <b>关系维修站</b> 彩绘高保真 <b>4 页</b>（首页 → 选择方向 → 选择话题 → 定制方案 → 课程详情）；加 <b>01 我的</b> 与新增 <b>11 首页</b>（关系维修站入口）；
+      新增 <b>电子书 · 解忧书屋</b> 彩绘高保真 <b>3 页</b>（12 书架 → 13 翻页阅读器 → 14 全书彩蛋），共 <b>15 页</b>。
     </div>
     <div class="chips">
       <span class="chip">打卡：灰阶线框</span>
       <span class="chip">关系维修站：彩绘高保真</span>
+      <span class="chip">电子书：彩绘高保真</span>
       <span class="chip">画布 375 × 812</span>
       <span class="chip">底部 tab：首页 / 关系维修站 / 关系好物 / 消息 / 我的</span>
       <span class="chip">后台线框：<a href="../web/index.html" style="color:#1b4b7a">web/index.html</a></span>
@@ -59,7 +61,7 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
     <div class="grid">
       <a class="card" href="mine/mine.html">
         <div class="top"><span class="no">01</span><b>我的 · 功能入口</b><span class="kind">入口</span></div>
-        <em>用户卡 + <b>「每日打卡」入口</b>（副文案「本月已打卡 X 天 · 今天还没打卡」）；<b>不放关系维修站入口</b>（入口已移至 11 首页）</em>
+        <em>用户卡 + <b>「每日打卡」入口</b>（副文案「本月已打卡 X 天 · 今天还没打卡」）+ <b>「解忧书屋」入口</b>（电子书，副文案「电子书 · 本周在读《关系解忧工具书》」）；<b>不放关系维修站入口</b>（入口已移至 11 首页）</em>
       </a>
       <a class="card" href="clockin/clockin.html">
         <div class="top"><span class="no">02</span><b>打卡页 · 当月日历 / 今日内容 / 积分活动</b><span class="kind">主页</span></div>
@@ -120,6 +122,24 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
     </div>
   </section>
 
+  <section>
+    <h2>解忧书屋 · 电子书<span>3 页 · 彩绘高保真 · 书架 → 翻页阅读器 → 全书彩蛋</span></h2>
+    <div class="grid">
+      <a class="card" href="ebook/shelf.html">
+        <div class="top"><span class="no">12</span><b>解忧书屋 · 书架</b><span class="kind">入口</span></div>
+        <em>入口在 <b>我的 → 解忧书屋</b>；<b>我的书架</b>横滑 3 本（只写了《关系解忧工具书》一本正文，另两本占位）；<b>本周在读</b>卡带阅读进度与「继续阅读」；<b>今日一页</b>点整卡直达对应节；右上「摘录」打开已收藏金句抽屉</em>
+      </a>
+      <a class="card" href="ebook/reader.html">
+        <div class="top"><span class="no">13</span><b>解忧书屋 · 翻页阅读器</b><span class="kind">核心</span></div>
+        <em>轻点左 / 右半屏或<b>左右拖动跟手翻页</b>（键盘 ← → 同效）；正文<b>长按句子变荧光笔并收入摘录</b>；每节末页有 1 个「<b>选一选</b>」小互动，读完直接翻进下一节（不再有「读完本节」页）；底栏「目录 / 摘录 / Aa 字号（三档）」；最后一节末页「全书读完 · 看彩蛋视频」进 14 页</em>
+      </a>
+      <a class="card" href="ebook/done.html">
+        <div class="top"><span class="no">14</span><b>解忧书屋 · 全书彩蛋（视频）</b><span class="kind">彩蛋</span></div>
+        <em>读完最后一节进入；<b>彩蛋视频</b>（封面 + 播放键 + 时长 0:48，原型模拟播放：进度条 / 暂停 / 看完标记）；底部「再读一遍」与「回到书屋」；不按章节发积分</em>
+      </a>
+    </div>
+  </section>
+
   <div class="flow">
     <b>主线：</b>
     <code>我的 · 每日打卡</code> → <code>打卡页</code> → 「听音频并打卡」→ <code>收听页</code>（进页自动加载并<b>自动播放</b>，播到最后 1 秒<b>自动暂停</b>）→
@@ -139,6 +159,11 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
     <br><b>关系维修站：</b>
     <code>首页 · 关系维修站</code> → <code>08 选择方向</code>（方向数量后台配置，单选，默认不选、下一步置灰）→ <code>09 选择话题</code>（从该方向话题池随机取 6 个，可「刷新标签」换一批并清空已选；默认不预选、单选；「都不太符合，我想说说」原型清空话题直接进 10）→ <code>10 定制方案</code>（主卡 / 沟通话术 / 行动建议 / 导师给的锦囊 / 关系心法 / 更多帮助 / 我力量）：选了话题 → 该话题上架方案池随机 1 套；没选话题 → 当前方向全部话题的所有上架方案随机 1 套（后台仅下发「上架中」且 ≥ 1 套上架方案的话题 / 仅上架方案，方案级上下架新增默认上架）；锦囊 / 心法 / 课程取当前这套所属话题，锦囊 0 个隐藏区块；右上「换个思路」设计三段式不重复轮换（原型现状仅同池轮换），顶部「换个方向」回 08 保留方向，页底「完成定制，进入首页」写 done 回 11 首页。
     <br><b>关系维修站首访弹出：</b>每个用户仅首次进入 App 且未完成首访（<code>done !== true</code>）时，自动拉起 <code>08 选择方向 ?first=1</code>：点击底部「跳过」（或系统返回），或走完 08→09→10 点「完成定制，进入首页」，都会写 <code>done=true</code> 标记首访完成并回首页；之后再次进入 App 不再自动弹出关系维修站，直接进首页，仍可从「首页 → 关系维修站」主动进入编辑模式（不传 first，可点「跳过」回首页、回显上次选择）；首访链内沿 08→09→10 透传 <code>first=1</code>。
+    <br><b>电子书（解忧书屋）：</b>
+    <code>我的 → 解忧书屋</code> → <code>12 书架</code>（<code>ebook/shelf.html</code>；我的书架 / 本周在读 / 今日一页）→ 「继续阅读」或「今日一页」→
+    <code>13 阅读器</code>（<code>ebook/reader.html?s=节号</code>，6 节 × 2 页 = 12 页；轻点左右或左右拖动翻页，长按句子收藏摘录，底栏目录 / 摘录 / Aa）→
+    每节最后一页有 1 个「选一选」小互动（点选出反馈、可跳过），翻页直接进下一节 →
+    最后一节读完 → <code>14 全书彩蛋</code>（<code>ebook/done.html</code>；彩蛋视频 + 看完标记，可「再读一遍」或「回到书屋」）。状态存 <code>localStorage.xtt_ebook</code>。
     <br><b>后台对应：</b>
     <code>web 音频配置</code>（内容 + 金句 + 本条积分）→ 小程序码<b>后端生成</b> → App 听完打卡、本次积分直接到账（后台不再单配「打卡记录」，积分未到账走客服反馈）。
     <br><b>积分活动后台：</b><code>web 积分活动配置</code> → 查看「情绪定时追踪」→ 抽屉里配<b>每天时间段</b>（<b>个数不固定，可增可减</b>；每段带<b>打卡积分</b>，<b>各时段可不同</b>，新增/编辑走后弹窗表单）→ 每行「添加心情」配<b>标题 / 图片 / 排序</b> → 某几天要不一样就加一段<b>例外日期</b> → 保存后 App 07 页即按新配置展示。
@@ -154,17 +179,18 @@ footer { max-width: 1000px; margin: 40px auto 0; font-size: 11.5px; color: #9aa1
       <li><b>日签</b>：模板 + 当天金句（最长 35 字）+ 小程序码（后端生成）；可保存到相册。</li>
       <li><b>发朋友圈</b>：点「发送到朋友圈 / 朋友圈」<b>所有端直接去微信朋友圈页面</b>（06 页：头像昵称 + 海报，<b>无标题与正文</b>）；海报含打卡日期 / 金句 / 当天语音 / 小程序码；<b>不额外发积分</b>。</li>
       <li><b>复听仅当月</b>：只有当月已打卡日期可点进复听，跨月内容不可复听。</li>
-      <li><b>入口</b>：「我的 → 每日打卡」，首页不承载打卡；<b>关系维修站</b>：「首页 → 关系维修站」（我的页不再放关系维修站入口）。</li>
-      <li>目录：<code>clockin/</code> 6 页、<code>home/</code> 1 页、<code>mine/</code> 1 页、<code>repair/</code> 4 页（彩绘高保真：<code>repair.css</code> + <code>repair.js</code> + <code>repair-data.js</code>），根目录只留 <code>index.html</code> + <code>wf.css</code> / <code>wf.js</code>。</li>
+      <li><b>入口</b>：「我的 → 每日打卡」「我的 → 解忧书屋」（电子书），首页不承载打卡；<b>关系维修站</b>：「首页 → 关系维修站」（我的页不再放关系维修站入口）。</li>
+      <li>目录：<code>clockin/</code> 6 页、<code>home/</code> 1 页、<code>mine/</code> 1 页、<code>repair/</code> 4 页（彩绘高保真：<code>repair.css</code> + <code>repair.js</code> + <code>repair-data.js</code>）、<code>ebook/</code> 3 页（彩绘高保真：<code>ebook.css</code> + <code>ebook.js</code> + <code>ebook-data.js</code>），根目录只留 <code>index.html</code> + <code>wf.css</code> / <code>wf.js</code>。</li>
       <li>单页地址（如 <code>clockin/clockin.html</code>）可直接打开。</li>
       <li><b>关系维修站</b>：独立彩绘层，不动打卡线框样式；方向数量后台配置（演示 7 套）；结果页由 08 方向 + 09 所选话题决定：选话题 → 该话题上架方案池随机 1 套，未选 / 直开 → 当前方向全部话题的所有上架方案随机 1 套（方案级上下架：仅「上架中」方案下发，新增默认上架，话题须「上架中」且有 ≥ 1 套上架方案）；锦囊 / 关系心法随方案走；我力量课程由后台方案「关联课程」关联 0~多个（复用已有课程列表，仅上架展示；全下架或未配置时整个模块隐藏；App 10 页课程卡已落地：封面 + 课程标签 + 课程名称 + 课程简介 +「查看学习内容 →」，多个左右滑动查看，点击课程卡进入课程详情页 <code>course.html?id=…&amp;rel=…</code>（10A 简洁原型页：封面 / 标签 / 名称 / 讲师 / 学习人数 / 简介 / 学习目录 / 开始学习，返回保留方向），原型课程池 RP_COURSES 与后台演示一致）；0 个锦囊隐藏区块；「换个思路」设计按 当前话题 → 当前方向 → 其他方向 不重复轮换（其他方向看完后继续轮询其他方向；原型现状仅同池轮换）；选择状态存 <code>localStorage.xtt_repair</code>。</li>
       <li><b>关系维修站首访弹出</b>：每个用户仅首次进入 App 时自动拉起 08→09→10，点「跳过」或完成定制均写完成标记，之后进入 App 不再自动弹出关系维修站；老用户直接进首页，从「首页 → 关系维修站」进为编辑模式。原型以 <code>step1.html?first=1</code> 演示首访态，完成判定存 <code>xtt_repair.done</code>（跳过或 10 页完成都写入）。</li>
+      <li><b>电子书（解忧书屋）</b>：独立彩绘高保真层 <code>ebook/</code>，独立样式 <code>ebook.css</code>，不动打卡线框与维修站样式；入口只放「我的」（与每日打卡并列）。6 节 × 2 页共 12 页，每节末页 1 个「选一选」小互动、不设按节积分；最后一节读完进 14 全书彩蛋（视频）；长按正文句子收藏摘录、Aa 三档字号、目录 / 摘录抽屉；已读节 / 小互动选择 / 摘录 / 字号存 <code>localStorage.xtt_ebook</code>。原型只写了《关系解忧工具书》一本正文，另两本书架占位。</li>
     </ol>
   </div>
 
   <footer>
-    <span>心通通用户端 · 每日打卡线框图 + 关系维修站彩绘高保真</span>
-    <span>打卡为灰阶线框；关系维修站按参考稿 1:1 还原</span>
+    <span>心通通用户端 · 每日打卡线框图 + 关系维修站 / 解忧书屋彩绘高保真</span>
+    <span>打卡为灰阶线框；关系维修站按参考稿 1:1 还原；电子书为彩绘高保真</span>
   </footer>
 </div>
 </body></html>
