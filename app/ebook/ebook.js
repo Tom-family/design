@@ -1,4 +1,4 @@
-/* 解忧书屋（电子书）· 渲染与交互（12 解忧书屋 / 13 翻页阅读器 两页共用） */
+/* 爱商口袋书（电子书）· 渲染与交互（12 爱商口袋书 / 13 翻页阅读器 两页共用） */
 (function () {
   var D = window.EB_DATA || {};
   var SEC = D.sections || [];
@@ -398,7 +398,7 @@
   }
   function pageInner(idx) {
     var f = FLAT[idx], sec = byId(f.s), p = f.data;
-    var foot = '<div class="epfoot"><span>解忧书屋 · ' + esc(D.book.name) + '</span>' +
+    var foot = '<div class="epfoot"><span>' + esc(D.book.name) + '</span>' +
       '<span>' + (idx + 1) + ' / ' + FLAT.length + '</span></div>';
     var html = f.pi === 0
       ? '<div class="ek">第 ' + sec.id + ' 节</div><h2>' + esc(sec.title) + '</h2>'
