@@ -17,6 +17,8 @@
     '关系维修站': 'repair/dir.html',
     '方向配置': 'repair/dir.html',
     '话题配置': 'repair/topic.html',
+    '解忧书屋': 'ebook/book.html',
+    '书籍配置': 'ebook/book.html',
     '返回索引': 'index.html'
   };
 

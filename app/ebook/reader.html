@@ -56,7 +56,8 @@
         <div class="wtip">
           内容：<span class="mono">ebook-data.js</span>，6 节 × 2 页 = 12 页（总页数动态）；<span class="mono">play</span> 按节可缺省；<span class="mono">point</span>（<span class="mono">min</span> / <span class="mono">gain</span> / <span class="mono">demoMin</span>）。<br>
           进入：<span class="mono">?s=节号&amp;pi=页内页序</span>（越界回落该节第 1 页）；不带参数：重温中按 <span class="mono">rr.pos</span>，否则按 <span class="mono">pos</span>，无 <span class="mono">pos</span> 落首个未读节。读到节末页记已读（重温中记 <span class="mono">rr.read</span>），每页记位置（<span class="mono">rr.pos</span> / <span class="mono">pos</span>）。<br>
-          存储：<span class="mono">bk[书 id] = { read, plays, pos, everDone, rr }</span>；读完 6 节写 <span class="mono">everDone</span>；<span class="mono">?reread=1</span> 清空 <span class="mono">rr</span> 从第 1 页开始，读满 6 节清空 <span class="mono">rr</span>、保留 <span class="mono">everDone</span>；积分 <span class="mono">pt = { d, s, done }</span>；原型存 <span class="mono">localStorage.xtt_ebook</span>。
+          存储：<span class="mono">bk[书 id] = { read, plays, pos, everDone, rr }</span>；读完 6 节写 <span class="mono">everDone</span>；<span class="mono">?reread=1</span> 清空 <span class="mono">rr</span> 从第 1 页开始，读满 6 节清空 <span class="mono">rr</span>、保留 <span class="mono">everDone</span>；积分 <span class="mono">pt = { d, s, done }</span>；原型存 <span class="mono">localStorage.xtt_ebook</span>。<br>
+          进度口径（上线，App 计算）：按「节号 + 本节第几个字（字符偏移）」存——翻页时记本页首字偏移上报服务器，打开时按本机分页换算成所在页，越界钳该节末页；页码 / 总页数仅本机展示不落库。本页 <span class="mono">pos { s, pi }</span> 与 <span class="mono">?pi=</span> 仅原型页级演示。
         </div>
       </div>
     </div>

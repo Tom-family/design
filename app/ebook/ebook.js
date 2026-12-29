@@ -221,8 +221,6 @@
   function initAll() {
     var host = $('#eAllList');
     var tabs = $('#eTabs');
-    var cntEl = $('#eAllCnt');
-    if (cntEl) { cntEl.textContent = BOOKS.length + ' 本'; }
     var read = readList();
     var total = SEC.length;
     var done = read.length;
