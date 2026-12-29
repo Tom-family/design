@@ -1,21 +1,22 @@
-/* 解忧书屋（电子书）· 数据：书 / 6 节正文（每节 2 页 + 1 个小互动）/ 全书彩蛋 / 今日一页 */
+/* 解忧书屋（电子书）· 数据：书 / 6 节正文（演示每节 2 页 + 1 个小互动；每节 pages 数组 1~N 页，总页数自动汇总不写死）
+   状态口径：存服务器（按账号同步），原型演示暂以 localStorage.xtt_ebook 模拟：
+   { bk: { [书 id]: { read: 已读节[], plays: 互动选择, pos: 上次所在页 { s, pi },
+       everDone: 是否曾读完（永久保留）, rr: 当前重读轮 { read: 本轮已读节[], pos: 本轮所在页 } | null } },
+     bought: [已购书 id], pt: 阅读时长积分 }
+   多本书按书 id 分桶（bk）：读完 6 节写 everDone；点「重新阅读」清空 rr、从第 1 页开启新一轮重读，重读读满 6 节清空 rr 保留 everDone；
+   原摘录（ex）与字号（fs）均已整体下线，旧数据忽略 */
 window.EB_DATA = {
   book: { name: '关系解忧工具书', tag: '解忧编辑部', sub: '6 个日常场景 · 约 10 分钟' },
+  /* price：单位元，0 = 免费；>0 为付费价格（示例价，上线以实际定价为准）；kind: 'coming' = 新书预告（不可购、不默认拥有，只在 12 全部书展示）；已购来自服务器订单 / 权益（原型演示以 localStorage.xtt_ebook.bought 模拟，购买弹窗模拟支付写入） */
   books: [
-    { id: 'toolbook', name: '关系解忧工具书', sub: '6 节 · 10 分钟', tag: '解忧编辑部', cls: 'cov-green', kind: 'main' },
-    { id: 'sleep', name: '睡前 10 分钟', sub: '和自己聊聊', tag: '读完解锁', cls: 'cov-blue', kind: 'locked' },
-    { id: 'after', name: '吵架之后', sub: '修复对话练习', tag: '新书预告', cls: 'cov-orange', kind: 'coming' }
+    { id: 'toolbook', name: '关系解忧工具书', sub: '6 节 · 10 分钟', tag: '解忧编辑部', cls: 'cov-green', kind: 'main', price: 0 },
+    { id: 'sleep', name: '睡前 10 分钟', sub: '和自己聊聊', tag: '付费解锁', cls: 'cov-blue', kind: 'locked', price: 12 },
+    { id: 'emotion', name: '情绪急救箱', sub: '先稳住自己', tag: '付费解锁', cls: 'cov-plum', kind: 'locked', price: 18 },
+    { id: 'after', name: '吵架之后', sub: '修复对话练习', tag: '新书预告', cls: 'cov-orange', kind: 'coming', price: 12 }
   ],
-  today: { sec: 2, quote: '把「你总是」换成「我有点」', sub: '同样的意思，换一种说法，听起来温柔很多。' },
-  egg: {
-    tag: '全书彩蛋',
-    title: '给读完这本书的你',
-    dur: 48,
-    sub: '你读完了《关系解忧工具书》，收下这段视频再合上书。',
-    line: '读完这本书，你已经带走了 6 个能马上用的小方法。',
-    by: '解忧编辑部 · 心理咨询师',
-    hint: '点击播放'
-  },
+  /* 阅读时长积分：每天累计读满 min 分钟得 gain 积分（每天限 1 次）；demoMin 为原型演示目标分钟（阅读器每秒走 1 秒，倒计时 1 分钟走满即发；上线删掉 demoMin 按 min=10） */
+  point: { min: 10, gain: 1, demoMin: 1 },
+  /* 每节：id / title / pages（1~N 页）/ play（节末小互动，可缺省：不配则该节末页不显示小互动图标） */
   sections: [
     {
       id: 1,

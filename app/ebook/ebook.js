@@ -1,23 +1,25 @@
-/* 解忧书屋（电子书）· 渲染与交互（shelf 书架 / reader 翻页阅读器 / done 全书彩蛋 三页共用） */
+/* 解忧书屋（电子书）· 渲染与交互（12 解忧书屋 / 13 翻页阅读器 两页共用） */
 (function () {
   var D = window.EB_DATA || {};
   var SEC = D.sections || [];
   var BOOKS = D.books || [];
   var PAGE = window.EB_PAGE || '';
   var STORE = 'xtt_ebook';
+  /* 当前阅读的书：正文只有工具书（kind: main）有；其它书正文上线后同样按 bid 分桶存取 */
+  var MAIN_ID = (function () {
+    for (var i = 0; i < BOOKS.length; i++) { if (BOOKS[i].kind === 'main') { return BOOKS[i].id; } }
+    return BOOKS.length ? BOOKS[0].id : 'toolbook';
+  })();
+  var BID = MAIN_ID; /* 13 阅读器当前书 id（默认工具书；?bid= 可指定） */
 
   var GLYPH = {
     back: '<path d="M15 5l-7 7 7 7"/>',
     book: '<path d="M4 5.6c2.8-1 5.4-.6 8 1 2.6-1.6 5.2-2 8-1V18.6c-2.8-1-5.4-.6-8 1-2.6-1.6-5.2-2-8-1z"/><path d="M12 6.6V19.6"/>',
-    quote: '<path d="M9.6 7.4C6.5 8.6 4.8 10.7 4.8 13.4V17h4.5v-4.3H7.1c.1-1.4 1-2.4 2.5-3zM18.8 7.4c-3.1 1.2-4.8 3.3-4.8 6V17h4.5v-4.3h-2.2c.1-1.4 1-2.4 2.5-3z" fill="currentColor" stroke="none"/>',
     list: '<path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.6" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17" r="1" fill="currentColor" stroke="none"/>',
     check: '<path d="M5 12.6l4.6 4.6L19 7.6"/>',
     chev: '<path d="M9 5l7 7-7 7"/>',
     lock: '<rect x="5.5" y="10.5" width="13" height="9" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
     sparkle: '<path d="M10.6 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" fill="currentColor" stroke="none"/><path d="M18.4 14.6l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor" stroke="none"/>',
-    play: '<path d="M9 6.6v10.8l9-5.4z" fill="currentColor" stroke="none"/>',
-    pause: '<rect x="7" y="6" width="3.4" height="12" rx="1" fill="currentColor" stroke="none"/><rect x="13.6" y="6" width="3.4" height="12" rx="1" fill="currentColor" stroke="none"/>',
-    replay: '<path d="M18.6 12a6.6 6.6 0 1 1-1.9-4.7"/><path d="M18.6 4.6v3.9h-3.9"/>',
     moon: '<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>',
     leaf: '<path d="M5 19C4 12 8 6 19 5c1 9-4 14-11 13"/><path d="M5 19c3-4 7-6 11-8"/>',
     heart: '<path d="M12 20.5C7.2 17 4 13.9 4 10.3 4 7.5 6.1 5.5 8.7 5.5 10 5.5 11.2 6.1 12 7.1 12.8 6.1 14 5.5 15.3 5.5 17.9 5.5 20 7.5 20 10.3 20 13.9 16.8 17 12 20.5Z"/>',
@@ -55,38 +57,64 @@
     for (var k in patch) { s[k] = patch[k]; }
     try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
   }
-  function readList() {
-    var r = loadState().read;
+  /* 每本书的状态单独分桶：bk[书 id] = { read: 已读节[], plays: 小互动选择, pos: 上次所在页 { s, pi },
+     everDone: 是否曾读完（旧数据由 read 满推断）, rr: 当前重读轮 { read: 本轮已读节[], pos: 本轮所在页 } | null }
+     （兼容旧版顶层 read / plays：视为工具书的，下次保存时迁到 bk 分桶） */
+  function bkStore(bid) {
+    bid = bid || BID;
+    var s = loadState();
+    if (s.bk && s.bk[bid] && typeof s.bk[bid] === 'object') { return s.bk[bid]; }
+    if (bid === MAIN_ID && (s.read || s.plays)) { return { read: s.read || [], plays: s.plays || {} }; }
+    return {};
+  }
+  function saveBk(bid, patch) {
+    bid = bid || BID;
+    var s = loadState();
+    if (!s.bk || typeof s.bk !== 'object') { s.bk = {}; }
+    var o = s.bk[bid] || bkStore(bid);
+    var next = {};
+    for (var k in o) { next[k] = o[k]; }
+    for (var k2 in patch) { next[k2] = patch[k2]; }
+    s.bk[bid] = next;
+    delete s.read; delete s.plays;
+    try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
+  }
+  function readList(bid) {
+    var r = bkStore(bid).read;
     return r && r.length ? r.slice() : [];
   }
-  function exList() {
-    var r = loadState().ex;
-    return r && r.length ? r.slice() : [];
-  }
-  function playMap() {
-    var p = loadState().plays;
+  function saveRead(list) { saveBk(BID, { read: list }); }
+  function playMap(bid) {
+    var p = bkStore(bid).plays;
     return p && typeof p === 'object' ? p : {};
   }
   function playSel(sid) {
     var v = playMap()[sid];
     return typeof v === 'number' ? v : -1;
   }
+  /* 上次阅读位置（页级）：{ s: 节号, pi: 页内页序 } */
+  function getPos(bid) {
+    var p = bkStore(bid).pos;
+    return p && typeof p.s === 'number' ? { s: p.s, pi: Math.max(0, Number(p.pi) || 0) } : null;
+  }
+  function savePos(s, pi) { saveBk(BID, { pos: { s: s, pi: pi } }); }
+  /* 曾读完（保留「已阅毕」徽章与进度）；老数据无 everDone 时按已读满节推断 */
+  function isEverDone(bid) {
+    var o = bkStore(bid);
+    return !!o.everDone || readList(bid).length >= (SEC.length || 1);
+  }
+  /* 当前重读轮（rr 存在且未完成）；没有 / 已结束返回 null */
+  function roundOf(bid) {
+    var r = bkStore(bid).rr;
+    if (!r || typeof r !== 'object' || !r.pos || typeof r.pos.s !== 'number') { return null; }
+    return {
+      read: r.read && r.read.length ? r.read.slice() : [],
+      pos: { s: r.pos.s, pi: Math.max(0, Number(r.pos.pi) || 0) }
+    };
+  }
   function byId(id) {
     for (var i = 0; i < SEC.length; i++) { if (SEC[i].id === id) { return SEC[i]; } }
     return null;
-  }
-  function hasEx(sid, text) {
-    var ex = exList();
-    for (var i = 0; i < ex.length; i++) { if (ex[i].s === sid && ex[i].t === text) { return true; } }
-    return false;
-  }
-  function syncExCount() {
-    var n = exList().length;
-    $$('#eExNum').forEach(function (el) { el.textContent = n; });
-  }
-  function dateStr() {
-    var d = new Date();
-    return ('0' + (d.getMonth() + 1)).slice(-2) + ' · ' + ('0' + d.getDate()).slice(-2);
   }
 
   var toastTimer = null;
@@ -99,7 +127,7 @@
     toastTimer = setTimeout(function () { d.className = ''; }, 1800);
   }
 
-  /* ---------- 抽屉（目录 / 摘录） ---------- */
+  /* ---------- 抽屉（目录） ---------- */
   function openSheet(title, html) {
     $('#eSheetT').textContent = title;
     $('#eSheetList').innerHTML = html;
@@ -116,109 +144,198 @@
     if (mask) { mask.addEventListener('click', closeSheet); }
     if (x) { x.addEventListener('click', closeSheet); }
   }
-  function exSheetHtml() {
-    var ex = exList();
-    if (!ex.length) {
-      return '<div class="eempty"><div class="eempty-ic">' + ico('quote') + '</div>' +
-        '读到喜欢的句子，<br>长按正文就能收藏到这里。</div>';
-    }
-    return ex.map(function (it, i) {
-      var sec = byId(it.s) || SEC[0];
-      return '<button type="button" class="elrow ex" data-ex="' + i + '">' +
-        '<span class="qm">“</span>' +
-        '<span class="tx"><b>' + esc(it.t) + '</b><em>第 ' + sec.id + ' 节 · ' + esc(sec.title) + '</em></span>' +
-        '</button>';
-    }).join('');
+  /* ---------- 12 全部书（全部 / 我的 tabs）· 数据与状态 ---------- */
+  function isPaid(b) { return (Number(b.price) || 0) > 0; }
+  /* 可售的付费书：单价 > 0 且不是「新书预告」占位 */
+  function isSold(b) { return isPaid(b) && b.kind !== 'coming'; }
+  function boughtList() {
+    var r = loadState().bought;
+    return r && r.length ? r.slice() : [];
   }
-
-  /* ---------- 12 书架 ---------- */
+  function isBought(id) { return boughtList().indexOf(id) >= 0; }
+  /* 我的书架只放「我能看的」：免费书 + 已购书；新书预告不可购、不默认拥有 */
+  function onShelf(b) { return !isPaid(b) || isBought(b.id); }
+  /* 状态徽标四态：免费 / 未购买(¥X) / 已购买 / 预告 */
+  function priceHtml(b) {
+    if (!isPaid(b)) { return '<span class="eprice free">免费</span>'; }
+    if (b.kind === 'coming') { return '<span class="eprice soon">预告</span>'; }
+    if (isBought(b.id)) { return '<span class="eprice owned">已购买</span>'; }
+    return '<span class="eprice paid">¥' + (Number(b.price) || 0) + '</span>';
+  }
   function coverHtml(b) {
-    var deco = b.cls === 'cov-blue' ? 'moon' : (b.cls === 'cov-orange' ? 'heart' : 'leaf');
-    var lock = b.kind === 'locked' ? '<span class="elock">' + ico('lock') + '</span>' : '';
+    var deco = b.cls === 'cov-blue' ? 'moon' : (b.cls === 'cov-orange' ? 'heart' : (b.cls === 'cov-plum' ? 'sparkle' : 'leaf'));
+    /* 未购买的付费书在封面右下角挂锁；购买后锁消失 */
+    var lock = isSold(b) && !isBought(b.id) ? '<span class="elock">' + ico('lock') + '</span>' : '';
     return '<div class="ecover ' + (b.cls || '') + '">' +
       '<div class="ck">' + esc(b.tag || '') + '</div>' +
       '<div class="edeco">' + ico(deco) + '</div>' +
       '<div class="cn">' + esc(b.name) + '</div>' +
-      '<div class="cs">' + esc(b.sub || '') + '</div>' + lock +
+      '<div class="cs">' + esc(b.sub || '') + '</div>' + priceHtml(b) + lock +
       '</div>';
   }
+  /* 购买弹层（原型模拟支付） */
+  var buyId = '';
+  var buyRefresh = null;
+  var mainHref = 'reader.html'; /* 工具书阅读入口（all 页按 pos / 已读情况算好后写入） */
+  function bookById(id) {
+    for (var i = 0; i < BOOKS.length; i++) { if (BOOKS[i].id === id) { return BOOKS[i]; } }
+    return null;
+  }
+  /* 打开一本书：正文书进阅读器；已购筹备中 / 新书预告给提示；未购付费书弹购买 */
+  function openBook(id, nextSec) {
+    var b = bookById(id);
+    if (!b) { return; }
+    if (b.kind === 'main') { location.href = mainHref; return; }
+    if (b.kind === 'coming') { toast('新书筹备中，敬请期待'); return; }
+    if (isBought(id)) { toast('已购买 · 正文筹备中，敬请期待'); return; }
+    if (isSold(b)) { openBuy(b); return; }
+    toast('新书筹备中，敬请期待');
+  }
+  function openBuy(b) {
+    buyId = b.id;
+    $('#eBuyName').textContent = '《' + b.name + '》';
+    $('#eBuySub').textContent = b.sub || '';
+    $('#eBuyPrice').textContent = '¥' + (Number(b.price) || 0);
+    var go = $('#eBuyGo');
+    if (go) { go.textContent = '立即支付 ¥' + (Number(b.price) || 0); }
+    $('#eBuyMask').classList.add('on');
+    $('#eBuy').classList.add('on');
+  }
+  function closeBuy() {
+    var m = $('#eBuyMask'), p = $('#eBuy');
+    if (m) { m.classList.remove('on'); }
+    if (p) { p.classList.remove('on'); }
+  }
+  function confirmBuy() {
+    var b = bookById(buyId);
+    if (!b) { return; }
+    var arr = boughtList();
+    if (arr.indexOf(buyId) < 0) { arr.push(buyId); }
+    saveState({ bought: arr });
+    closeBuy();
+    if (buyRefresh) { buyRefresh(); }
+    toast('购买成功 · 已加入我的书架');
+  }
 
-  function initShelf() {
+  /* ---------- 12 全部书（全部 / 我的 tabs） ---------- */
+  function initAll() {
+    var host = $('#eAllList');
+    var tabs = $('#eTabs');
+    var cntEl = $('#eAllCnt');
+    if (cntEl) { cntEl.textContent = BOOKS.length + ' 本'; }
     var read = readList();
     var total = SEC.length;
     var done = read.length;
     var nextSec = SEC.filter(function (s) { return read.indexOf(s.id) < 0; })[0] || SEC[0];
     var pct = total ? Math.round(done / total * 100) : 0;
-
-    // 我的书架（横滑 3 本）
-    var row = $('#eShelf');
-    row.innerHTML = BOOKS.map(function (b) {
-      var stt = b.kind === 'main'
-        ? (done >= total ? '已读完' : (done ? '在读 · ' + done + '/' + total + ' 节' : '未开始'))
-        : (b.kind === 'locked' ? '读完解锁' : '新书预告');
-      return '<button type="button" class="ebk ' + b.kind + '" data-bk="' + b.id + '">' +
+    var everDone = isEverDone();
+    var rr = roundOf();
+    var pos = getPos();
+    var totalPages = FLAT.length;
+    var rrPage = rr ? Math.min(totalPages, flatIndex(rr.pos.s, rr.pos.pi) + 1) : 0;
+    /* 卡片右上状态标签 + 底部按钮：
+       - 重温中（有未完成的重读轮 rr）→ 继续阅读，按钮副文案「重温中 N / 12 页」，续到 rr.pos
+       - 曾读完且未在重读（everDone）→ 重新阅读，进 ?reread=1 开启新一轮重读（清空 rr，保留 everDone）
+       - 品读中 / 待启卷 → 继续阅读（按 pos 页级续读）/ 开始阅读 */
+    var resumeHref, btnMain, btnSub, stateKey, stateName;
+    if (rr) {
+      stateKey = 'reread'; stateName = '重温中';
+      resumeHref = 'reader.html?s=' + rr.pos.s + '&pi=' + rr.pos.pi;
+      btnMain = '继续阅读'; btnSub = '重温中 ' + rrPage + ' / ' + totalPages + ' 页';
+    } else if (everDone) {
+      stateKey = 'done'; stateName = '已阅毕';
+      resumeHref = 'reader.html?reread=1';
+      btnMain = '重新阅读'; btnSub = '';
+    } else if (done > 0 || pos) {
+      stateKey = 'reading'; stateName = '品读中';
+      resumeHref = pos ? ('reader.html?s=' + pos.s + '&pi=' + pos.pi) : ('reader.html?s=' + nextSec.id);
+      btnMain = '继续阅读'; btnSub = '';
+    } else {
+      stateKey = 'idle'; stateName = '待启卷';
+      resumeHref = 'reader.html?s=' + nextSec.id;
+      btnMain = '开始阅读'; btnSub = '';
+    }
+    mainHref = resumeHref;
+    /* 默认「全部」；阅读器返回带 ?tab=mine 时落「我的」tab，直接看到更新后的阅读状态 */
+    var curTab = qs('tab') === 'mine' ? 'mine' : 'all';
+    if (tabs) {
+      $$('.etab', tabs).forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-tab') === curTab); });
+    }
+    function actHtml(b) {
+      /* 工具书在「全部」里的按钮文案跟大卡一致：开始阅读 / 继续阅读 / 重新阅读 */
+      if (b.kind === 'main') { return '<button type="button" class="ebtn sm" data-go="' + b.id + '">' + btnMain + '</button>'; }
+      if (!isPaid(b)) { return '<button type="button" class="ebtn sm" data-go="' + b.id + '">开始阅读</button>'; }
+      if (b.kind === 'coming') { return '<button type="button" class="ebtn sm off" data-go="' + b.id + '">敬请期待</button>'; }
+      if (isBought(b.id)) { return '<button type="button" class="ebtn sm off" data-go="' + b.id + '">已购买</button>'; }
+      return '<button type="button" class="ebtn sm" data-buy="' + b.id + '">立即购买 ¥' + (Number(b.price) || 0) + '</button>';
+    }
+    function rowHtml(b) {
+      return '<div class="ebrow" data-bid="' + b.id + '">' +
         coverHtml(b) +
-        '<span class="nm">' + esc(b.name) + '</span>' +
-        '<span class="st">' + stt + '</span>' +
-        '</button>';
-    }).join('');
-    row.addEventListener('click', function (e) {
-      var btn = e.target.closest('.ebk');
-      if (!btn) { return; }
-      var id = btn.getAttribute('data-bk');
-      if (id === 'toolbook') { location.href = 'reader.html?s=' + nextSec.id; return; }
-      if (id === 'sleep') { toast('读完《关系解忧工具书》后解锁'); return; }
-      toast('新书筹备中，敬请期待');
-    });
-
-    // 本周在读
-    var mainBook = BOOKS[0] || { name: D.book.name, cls: 'cov-green', tag: D.book.tag, sub: D.book.sub };
-    $('#eHero').innerHTML =
-      '<div class="ehero">' +
-        '<div class="ehero-cov">' + coverHtml(mainBook) + '</div>' +
+        '<div class="ebrow-info">' +
+          '<div class="nm">' + esc(b.name) + '</div>' +
+          '<div class="meta">' + esc(b.tag || '') + ' · ' + esc(b.sub || '') + '</div>' +
+          (b.kind === 'main' ? '<div class="sub">6 个日常场景，把关系里的结慢慢解开。</div>' : '') +
+          '<div class="act">' + actHtml(b) + '</div>' +
+        '</div>' +
+        '</div>';
+    }
+    /* 「我的」：本周在读大卡（工具书，带阅读进度） + 其余已购书 */
+    function heroHtml(b) {
+      return '<div class="ehero">' +
+        '<div class="ehero-cov">' + coverHtml(b) + '</div>' +
         '<div class="einfo">' +
-          '<div class="ek">' + ico('sparkle') + '本周在读</div>' +
+          '<div class="ek">' + ico('sparkle') + '本周在读<span class="estate ' + stateKey + '">' + stateName + '</span></div>' +
           '<h2>' + esc(D.book.name) + '</h2>' +
           '<p>6 个日常场景，把关系里的结慢慢解开。</p>' +
           '<div class="eprog">' +
-            '<div class="t"><span>阅读进度</span><span>已读 <b>' + done + '</b> / ' + total + ' 节</span></div>' +
+            '<div class="t"><span>阅读进度</span><span>已读完 <b>' + done + '</b> / ' + total + ' 节</span></div>' +
             '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
           '</div>' +
-          '<a class="ebtn" href="reader.html?s=' + nextSec.id + '">' +
-            (done >= total ? '重新阅读' : (done ? '继续阅读' : '开始阅读')) +
+          '<a class="ebtn' + (btnSub ? ' has-sub' : '') + '" href="' + resumeHref + '">' +
+            (btnSub ? '<span class="ebtn-l">' + btnMain + '<em>' + btnSub + '</em></span>' : btnMain) +
             '<span class="ar">' + ico('chev') + '</span></a>' +
         '</div>' +
       '</div>';
-
-    // 今日一页
-    var T = D.today || { sec: 1, quote: '', sub: '' };
-    var today = $('#eToday');
-    today.innerHTML =
-      '<div class="etoday">' +
-        '<div class="ek"><span class="eqi">“</span>今日一页<span class="ed">' + dateStr() + '</span></div>' +
-        '<div class="q">' + esc(T.quote) + '</div>' +
-        '<div class="s">' + esc(T.sub) + '</div>' +
-        '<div class="go">来自 第 ' + T.sec + ' 节 · 读这一页<span class="ar">' + ico('chev') + '</span></div>' +
-      '</div>';
-    today.addEventListener('click', function () { location.href = 'reader.html?s=' + T.sec; });
-
-    syncExCount();
-    var exBtn = $('#eExBtn');
-    if (exBtn) {
-      exBtn.addEventListener('click', function () {
-        openSheet('我的摘录', exSheetHtml());
+    }
+    function renderAll() {
+      if (curTab === 'mine') {
+        var mine = BOOKS.filter(onShelf);
+        var mainB = mine.filter(function (b) { return b.kind === 'main'; })[0] || null;
+        host.innerHTML = (mainB ? heroHtml(mainB) : '') +
+          mine.filter(function (b) { return b !== mainB; }).map(rowHtml).join('');
+        return;
+      }
+      host.innerHTML = BOOKS.map(rowHtml).join('');
+    }
+    renderAll();
+    buyRefresh = renderAll;
+    if (tabs) {
+      tabs.addEventListener('click', function (e) {
+        var t = e.target.closest('.etab');
+        if (!t) { return; }
+        var name = t.getAttribute('data-tab');
+        if (name === curTab) { return; }
+        curTab = name;
+        $$('.etab', tabs).forEach(function (el) { el.classList.toggle('on', el === t); });
+        host.scrollTop = 0;
+        renderAll();
       });
     }
-    var list = $('#eSheetList');
-    if (list) {
-      list.addEventListener('click', function (e) {
-        var r = e.target.closest('.elrow.ex');
-        if (!r) { return; }
-        var it = exList()[Number(r.getAttribute('data-ex'))];
-        if (it) { location.href = 'reader.html?s=' + it.s; }
-      });
-    }
-    bindSheet();
+    host.addEventListener('click', function (e) {
+      var buy = e.target.closest('[data-buy]');
+      if (buy) {
+        var b = bookById(buy.getAttribute('data-buy'));
+        if (b) { openBuy(b); }
+        return;
+      }
+      var go = e.target.closest('[data-go]');
+      if (go) { openBook(go.getAttribute('data-go'), nextSec); }
+    });
+    var buyMask = $('#eBuyMask'), buyCancel = $('#eBuyCancel'), buyGo = $('#eBuyGo');
+    if (buyMask) { buyMask.addEventListener('click', closeBuy); }
+    if (buyCancel) { buyCancel.addEventListener('click', closeBuy); }
+    if (buyGo) { buyGo.addEventListener('click', confirmBuy); }
     fillIcons();
   }
 
@@ -229,9 +346,8 @@
   });
 
   var cur = 0, flipping = false;
-  var ebook, eTitle, ePageno, eProg;
+  var ebook, eTitle, ePageno, eProg, eStat;
   var drag = { on: false, x: 0, y: 0, dx: 0, axis: '', moved: false, t: 0 };
-  var pressTimer = null;
 
   function flatIndex(sid, pi) {
     for (var i = 0; i < FLAT.length; i++) {
@@ -265,6 +381,23 @@
       '</div>' +
       '</div>';
   }
+  /* 小互动弹层：节末页悬浮图标点击后在居中弹层内展示（仅该节配了 play 才有） */
+  function hasPlay(sec) { return !!(sec && sec.play && sec.play.opts && sec.play.opts.length); }
+  function openPlay(sid) {
+    var sec = byId(Number(sid));
+    if (!hasPlay(sec)) { return; }
+    var body = $('#ePlayBody'), mask = $('#ePlayMask'), box = $('#ePlayM');
+    if (!body || !mask || !box) { return; }
+    body.innerHTML = playInner(sec);
+    fillIcons(body);
+    mask.classList.add('on');
+    box.classList.add('on');
+  }
+  function closePlay() {
+    var mask = $('#ePlayMask'), box = $('#ePlayM');
+    if (mask) { mask.classList.remove('on'); }
+    if (box) { box.classList.remove('on'); }
+  }
   function pageInner(idx) {
     var f = FLAT[idx], sec = byId(f.s), p = f.data;
     var foot = '<div class="epfoot"><span>解忧书屋 · ' + esc(D.book.name) + '</span>' +
@@ -273,13 +406,13 @@
       ? '<div class="ek">第 ' + sec.id + ' 节</div><h2>' + esc(sec.title) + '</h2>'
       : '<div class="ek">第 ' + sec.id + ' 节 · ' + esc(sec.title) + '</div>';
     (p.ps || []).forEach(function (t) {
-      html += '<p class="ep' + (hasEx(sec.id, t) ? ' marked' : '') + '">' + esc(t) + '</p>';
+      html += '<p class="ep">' + esc(t) + '</p>';
     });
     if (isSecLast(idx)) {
-      html += playInner(sec);
-      if (idx === FLAT.length - 1) {
-        html += '<div class="eegg-cta"><button type="button" class="ebtn" data-egg="1">' +
-          ico('play') + '全书读完 · 看彩蛋视频<span class="ar">' + ico('chev') + '</span></button></div>';
+      /* 不占位悬浮小图标：后台给该节配了互动（section.play）才显示，没配则不显示 */
+      if (hasPlay(sec)) {
+        html += '<button type="button" class="eplay-fab" data-play-open="' + sec.id + '" aria-label="小互动">' +
+          ico('sparkle') + '</button>';
       }
     }
     return html + foot;
@@ -319,7 +452,13 @@
     ebook.classList.remove('noanim');
     drawTop();
     markRead();
-    syncExCount();
+    /* 重读轮进行中：记录本轮当前位置（页级），返回列表显示「重温中 N / 12 页」 */
+    var rrNow = roundOf();
+    if (rrNow) {
+      rrNow.pos = { s: FLAT[cur].s, pi: FLAT[cur].pi };
+      saveBk(BID, { rr: rrNow });
+    }
+    savePos(FLAT[cur].s, FLAT[cur].pi);
   }
   var wobTimer = null;
   function wobble(msg) {
@@ -370,54 +509,39 @@
       if (el) { el.style.transform = ''; el.style.opacity = ''; }
     });
   }
-  function goEgg() {
-    if (flipping) { return; }
-    location.href = 'done.html';
-  }
   function flipNext() {
     if (flipping) { return; }
-    if (cur >= FLAT.length - 1) { goEgg(); return; }
+    if ($('#ePlayM.on')) { return; }
+    if (cur >= FLAT.length - 1) { wobble('已经是最后一页了'); return; }
     commitNext();
   }
   function flipPrev() {
     if (flipping) { return; }
+    if ($('#ePlayM.on')) { return; }
     if (cur <= 0) { wobble('已经是第一页了'); return; }
     commitPrev();
   }
-  function toggleEx(el) {
-    var sec = byId(FLAT[cur].s);
-    var text = el.textContent;
-    var ex = exList();
-    var idx = -1;
-    ex.forEach(function (it, i) { if (it.s === sec.id && it.t === text) { idx = i; } });
-    if (idx >= 0) {
-      ex.splice(idx, 1);
-      el.classList.remove('marked');
-      markTip('已取消收藏');
-    } else {
-      ex.push({ s: sec.id, t: text });
-      el.classList.add('marked');
-      markTip('已收藏到摘录');
-    }
-    saveState({ ex: ex });
-    syncExCount();
-  }
-  var markTimer = null;
-  function markTip(msg) {
-    var d = $('#eMark');
-    if (!d) { return; }
-    d.innerHTML = ico('check') + msg;
-    d.classList.add('on');
-    clearTimeout(markTimer);
-    markTimer = setTimeout(function () { d.classList.remove('on'); }, 1500);
-  }
+  /* ---------- 翻页（轻点 / 拖动；原「长按划选摘录」已整体下线） ---------- */
   function markRead() {
     if (!isSecLast(cur)) { return; }
     var sid = FLAT[cur].s;
+    var rr = roundOf();
+    if (rr) {
+      if (rr.read.indexOf(sid) < 0) { rr.read.push(sid); }
+      if (rr.read.length >= SEC.length) {
+        /* 重读再次读完：本轮结束，rr 清空，everDone 保留，卡片回「已阅毕 / 重新阅读」 */
+        saveBk(BID, { rr: null, everDone: true });
+      } else {
+        saveBk(BID, { rr: rr, everDone: true });
+      }
+      return;
+    }
     var read = readList();
-    if (read.indexOf(sid) < 0) {
-      read.push(sid);
-      saveState({ read: read });
+    var changed = false;
+    if (read.indexOf(sid) < 0) { read.push(sid); changed = true; }
+    var full = read.length >= SEC.length;
+    if (changed || full) {
+      saveBk(BID, full ? { read: read, everDone: true } : { read: read });
     }
   }
   function choosePlay(btn) {
@@ -429,7 +553,7 @@
     if (!sec || !sec.play || !sec.play.opts[idx]) { return; }
     var plays = playMap();
     plays[sid] = idx;
-    saveState({ plays: plays });
+    saveBk(BID, { plays: plays });
     $$('.eplay-opt', box).forEach(function (b) { b.classList.toggle('on', b === btn); });
     var fb = $('.eplay-fb', box);
     if (fb) {
@@ -447,7 +571,8 @@
       var cls = isCur ? ' cur' : (isRead ? ' done' : '');
       return '<button type="button" class="elrow" data-sec="' + s.id + '">' +
         '<span class="no">0' + s.id + '</span>' +
-        '<span class="tx"><b>' + esc(s.title) + '</b><em>' + s.pages.length + ' 页 · 含 1 个小互动</em></span>' +
+        '<span class="tx"><b>' + esc(s.title) + '</b><em>' + s.pages.length + ' 页' +
+          (hasPlay(s) ? ' · 含 1 个小互动' : '') + '</em></span>' +
         (st ? '<span class="st' + cls + '">' + st + '</span>' : '') +
         '</button>';
     }).join('');
@@ -458,37 +583,12 @@
     cur = target;
     paint();
   }
-  var FS = ['fs-s', 'fs-m', 'fs-l'];
-  var FSNAME = ['小', '中', '大'];
-  function applyFont(n) {
-    n = Math.max(0, Math.min(2, Number(n) || 0));
-    FS.forEach(function (c) { ebook.classList.remove(c); });
-    ebook.classList.add(FS[n]);
-  }
-  function cycleFont() {
-    var st = loadState();
-    var n = (st.fs == null ? 1 : st.fs) + 1;
-    if (n > 2) { n = 0; }
-    saveState({ fs: n });
-    applyFont(n);
-    toast('字号：' + FSNAME[n]);
-  }
   function bindFlip() {
     ebook.addEventListener('pointerdown', function (e) {
       if (flipping) { return; }
       if (e.target.closest('button, a')) { return; }
       drag.on = true; drag.x = e.clientX; drag.y = e.clientY; drag.dx = 0;
       drag.axis = ''; drag.moved = false; drag.t = Date.now();
-      /* 长按正文句子 → 划线摘录；轻点仍为翻页 */
-      clearTimeout(pressTimer);
-      var ep = e.target.closest('.ep');
-      if (ep) {
-        pressTimer = setTimeout(function () {
-          if (!drag.on || drag.moved || drag.axis) { return; }
-          drag.moved = true;
-          toggleEx(ep);
-        }, 420);
-      }
     });
     window.addEventListener('pointermove', function (e) {
       if (!drag.on) { return; }
@@ -496,7 +596,6 @@
       if (!drag.axis) {
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) { return; }
         drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-        clearTimeout(pressTimer);
         if (drag.axis !== 'x') { return; }
         if ((dx > 0 && cur === 0) || (dx < 0 && cur === FLAT.length - 1)) { drag.axis = 'y'; return; }
         $('.epage.cur', ebook).classList.add('dragging');
@@ -529,7 +628,7 @@
     window.addEventListener('pointerup', function () {
       if (!drag.on) { return; }
       drag.on = false;
-      clearTimeout(pressTimer);
+      setTimeout(function () { drag.moved = false; }, 80);
       if (drag.axis === 'x' && drag.moved) {
         var w = ebook.clientWidth || 375;
         var passed = Math.abs(drag.dx) > w * 0.22 ||
@@ -546,7 +645,7 @@
     window.addEventListener('pointercancel', function () {
       if (!drag.on) { return; }
       drag.on = false;
-      clearTimeout(pressTimer);
+      setTimeout(function () { drag.moved = false; }, 80);
       ['.epage.cur', '.epage.next', '.epage.prev'].forEach(function (sel) {
         var el = $(sel, ebook);
         if (el) { el.classList.remove('dragging'); }
@@ -557,7 +656,8 @@
       if (drag.moved) { drag.moved = false; return; }
       var opt = e.target.closest('.eplay-opt');
       if (opt) { choosePlay(opt); return; }
-      if (e.target.closest('[data-egg]')) { goEgg(); return; }
+      var fab = e.target.closest('[data-play-open]');
+      if (fab) { openPlay(fab.getAttribute('data-play-open')); return; }
       var r = ebook.getBoundingClientRect();
       var x = e.clientX - r.left;
       if (x > r.width * 0.5) { flipNext(); } else { flipPrev(); }
@@ -566,133 +666,143 @@
   function bindTools() {
     $('#eToc').addEventListener('click', function () {
       var list = $('#eSheetList');
-      list.setAttribute('data-mode', 'toc');
       openSheet('目录', tocHtml());
       fillIcons(list);
     });
-    $('#eEx').addEventListener('click', function () {
-      var list = $('#eSheetList');
-      list.setAttribute('data-mode', 'ex');
-      openSheet('我的摘录', exSheetHtml());
-      fillIcons(list);
-    });
-    $('#eFs').addEventListener('click', cycleFont);
     $('#eSheetList').addEventListener('click', function (e) {
       var row = e.target.closest('.elrow');
       if (!row) { return; }
-      var mode = this.getAttribute('data-mode');
-      var sid = 0;
-      if (mode === 'toc') { sid = Number(row.getAttribute('data-sec')); }
-      else {
-        var it = exList()[Number(row.getAttribute('data-ex'))];
-        sid = it ? it.s : 0;
-      }
+      var sid = Number(row.getAttribute('data-sec'));
       if (!sid) { return; }
       closeSheet();
       jumpSec(sid);
     });
     bindSheet();
   }
+  /* ---------- 阅读时长积分（每天累计读满 N 分钟得 1 积分，每天限 1 次） ---------- */
+  var PT = D.point || { min: 10, gain: 1, demoMin: 1 };
+  /* 原型演示用 demoMin（倒计时 1 分钟走满），否则按真实 min */
+  function ptMin() { return Math.max(1, Number(PT.demoMin || PT.min) || 10); }
+  function ptGoal() { return ptMin() * 60; }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function ptState() {
+    var p = loadState().pt;
+    if (!p || p.d !== todayKey()) {
+      /* 跨天：昨天已发分（done）→ 清零，今天从 0 计时；昨天未发分 → 已读秒数顺延带入今天继续累计 */
+      var carry = (p && !p.done) ? Math.min(ptGoal(), Math.max(0, Number(p.s) || 0)) : 0;
+      return { d: todayKey(), s: carry, done: false };
+    }
+    return { d: p.d, s: Math.max(0, Number(p.s) || 0), done: !!p.done };
+  }
+  function drawPt(st) {
+    if (!eStat) { return; }
+    if (st.done) {
+      eStat.classList.add('off');
+      return;
+    }
+    eStat.classList.remove('off');
+    var goal = ptGoal();
+    var s = Math.min(goal, Math.max(0, Math.floor(st.s)));
+    var left = goal - s;
+    eStat.textContent = ('0' + Math.floor(left / 60)).slice(-2) + ':' + ('0' + (left % 60)).slice(-2) + '得积分';
+  }
+  var ptTimer = null;
+  function stopPt() {
+    if (ptTimer) { clearInterval(ptTimer); ptTimer = null; }
+  }
+  function openPt() {
+    var m = $('#ePtM'), k = $('#ePtMask'), t = $('#ePtT');
+    if (!m || !k) { return; }
+    if (t) { t.textContent = '阅读满 ' + ptMin() + ' 分钟'; }
+    k.classList.add('on');
+    m.classList.add('on');
+  }
+  function closePt() {
+    var m = $('#ePtM'), k = $('#ePtMask');
+    if (m) { m.classList.remove('on'); }
+    if (k) { k.classList.remove('on'); }
+  }
+  function ptTick() {
+    var st = ptState();
+    if (st.done) { drawPt(st); stopPt(); return; }
+    st.s += 1;
+    if (st.s >= ptGoal()) {
+      st.s = ptGoal();
+      st.done = true;
+      saveState({ pt: st });
+      drawPt(st);
+      stopPt();
+      openPt();
+      return;
+    }
+    saveState({ pt: st });
+    drawPt(st);
+  }
+  function startPt() {
+    drawPt(ptState());
+    stopPt();
+    if (ptState().done || document.hidden) { return; }
+    ptTimer = setInterval(ptTick, 1000);
+  }
+
   function initReader() {
-    ebook = $('#eBook'); eTitle = $('#eTitle'); ePageno = $('#ePageno'); eProg = $('#eProg');
-    var st = loadState();
-    applyFont(st.fs == null ? 1 : st.fs);
-    var sId = Number(qs('s')) || firstUnread();
-    if (!byId(sId)) { sId = SEC[0].id; }
-    cur = flatIndex(sId, 0);
+    ebook = $('#eBook'); eTitle = $('#eTitle'); ePageno = $('#ePageno'); eProg = $('#eProg'); eStat = $('#eStat');
+    var bq = qs('bid');
+    if (bq && bq === MAIN_ID) { BID = bq; }
+    var sQ = Number(qs('s'));
+    var piQ = qs('pi');
+    if (qs('reread') === '1' && SEC.length) {
+      /* 点「重新阅读」：开启新一轮重读（清空本轮重读进度；everDone 保留，卡片保持已阅毕） */
+      saveBk(BID, { everDone: true, rr: { read: [], pos: { s: SEC[0].id, pi: 0 } } });
+      cur = flatIndex(SEC[0].id, 0);
+    } else if (sQ) {
+      var sId = byId(sQ) ? sQ : firstUnread();
+      var idxQ = flatIndex(sId, piQ === '' ? 0 : Math.max(0, Number(piQ) || 0));
+      /* 页内页序超出该节页数时回落到该节第 1 页（flatIndex 未命中会返回 0） */
+      if (!FLAT[idxQ] || FLAT[idxQ].s !== sId) { idxQ = flatIndex(sId, 0); }
+      cur = idxQ;
+    } else {
+      /* 没带节号（直接打开阅读器 / 从书目页返回）：重温中按本轮 rr.pos 续，否则按上次停的那一页 */
+      var rr0 = roundOf();
+      var lastPos = rr0 ? rr0.pos : getPos();
+      cur = (lastPos && byId(lastPos.s)) ? flatIndex(lastPos.s, lastPos.pi) : flatIndex(firstUnread(), 0);
+    }
     ebook.innerHTML = '<div class="epage prev"></div><div class="epage next"></div><div class="epage cur"></div>';
     fillIcons();
     paint();
+    startPt();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stopPt(); } else { startPt(); }
+    });
     bindFlip();
     bindTools();
-    var tip = $('#eFlipTip');
-    if (tip) {
-      tip.classList.add('on');
-      setTimeout(function () { tip.classList.remove('on'); }, 2600);
+    /* 小互动弹层：点遮罩 / 右上关 / Esc 关闭；选项点击与正文内同一套 choosePlay */
+    var pMask = $('#ePlayMask'), pX = $('#ePlayX'), pBody = $('#ePlayBody');
+    if (pMask) { pMask.addEventListener('click', closePlay); }
+    if (pX) { pX.addEventListener('click', closePlay); }
+    if (pBody) {
+      pBody.addEventListener('click', function (e) {
+        var opt = e.target.closest('.eplay-opt');
+        if (opt) { choosePlay(opt); }
+      });
     }
+    var ptMask = $('#ePtMask'), ptOk = $('#ePtOk');
+    if (ptMask) { ptMask.addEventListener('click', closePt); }
+    if (ptOk) { ptOk.addEventListener('click', closePt); }
     window.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { flipNext(); }
       else if (e.key === 'ArrowLeft') { flipPrev(); }
+      else if (e.key === 'Escape') { closePt(); closePlay(); }
     });
-  }
-
-  /* ---------- 14 全书彩蛋 · 视频 ---------- */
-  function initEgg() {
-    var egg = D.egg || {};
-    var dur = Math.max(1, Number(egg.dur) || 48);
-    function fmt(s) {
-      s = Math.max(0, Math.floor(s));
-      return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
-    }
-    var subEl = $('#eEggSub'), lineEl = $('#eEggLine'), byEl = $('#eEggBy'),
-      tagEl = $('#eEggTag'), timeEl = $('#eVideoTime'), titleEl = $('#eEggTitle');
-    if (titleEl) { titleEl.textContent = '彩蛋 · ' + (egg.title || '给读完这本书的你'); }
-    if (subEl) { subEl.textContent = egg.sub || ''; }
-    if (lineEl) { lineEl.textContent = egg.line || ''; }
-    if (byEl) { byEl.textContent = egg.by || ''; }
-    if (tagEl) { tagEl.textContent = (egg.tag || '全书彩蛋') + ' · ' + fmt(dur); }
-
-    var video = $('#eVideo'), prog = $('#eVideoProg'), playBtn = $('#ePlayBtn'), tipEl = $('#eVideoTip');
-    var t = 0, timer = null, playing = false;
-    if (playBtn) { playBtn.innerHTML = ico('play'); }
-    function draw() {
-      if (prog) { prog.style.width = (t / dur * 100).toFixed(1) + '%'; }
-      if (timeEl) { timeEl.textContent = fmt(t) + ' / ' + fmt(dur); }
-    }
-    function stop(finished) {
-      playing = false;
-      clearInterval(timer); timer = null;
-      if (!video) { return; }
-      video.classList.remove('playing');
-      if (playBtn) { playBtn.innerHTML = ico(finished ? 'replay' : 'play'); }
-      if (finished) {
-        video.classList.add('done');
-        if (tipEl) { tipEl.textContent = '已看完 · 这本书读完了'; }
-        saveState({ egg: true });
-      } else if (tipEl) {
-        tipEl.textContent = t > 0 ? '已暂停 · 点击继续播放' : (egg.hint || '点击播放');
-      }
-    }
-    function start() {
-      if (!video) { return; }
-      if (t >= dur) { t = 0; }
-      playing = true;
-      video.classList.remove('done');
-      video.classList.add('playing');
-      if (playBtn) { playBtn.innerHTML = ico('pause'); }
-      if (tipEl) { tipEl.textContent = '播放中…'; }
-      clearInterval(timer);
-      timer = setInterval(function () {
-        t++;
-        if (t >= dur) { t = dur; draw(); stop(true); return; }
-        draw();
-      }, 1000);
-    }
-    draw();
-    if (video) {
-      if (loadState().egg) {
-        video.classList.add('done');
-        if (playBtn) { playBtn.innerHTML = ico('replay'); }
-        if (tipEl) { tipEl.textContent = '已看完 · 这本书读完了'; }
-      } else if (tipEl) {
-        tipEl.textContent = egg.hint || '点击播放';
-      }
-      video.addEventListener('click', function () {
-        if (playing) { stop(false); } else { start(); }
-      });
-    }
-    var reread = $('#eReread');
-    if (reread) { reread.addEventListener('click', function () { location.href = 'reader.html?s=' + SEC[0].id; }); }
-    var backShelf = $('#eBackShelf');
-    if (backShelf) { backShelf.addEventListener('click', function () { location.href = 'shelf.html'; }); }
-    fillIcons();
   }
 
   function boot() {
     mountGlyphs();
-    if (PAGE === 'shelf') { initShelf(); }
+    if (PAGE === 'all') { initAll(); }
     else if (PAGE === 'reader') { initReader(); }
-    else if (PAGE === 'done') { initEgg(); }
   }
   boot();
 })();

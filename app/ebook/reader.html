@@ -9,45 +9,54 @@
     <div class="phone ephone" data-page="reader">
       <div class="escreen">
         <div class="ertop">
-          <a class="eback" href="shelf.html" aria-label="返回书架"><span data-ic="back"></span></a>
+          <a class="eback" href="all.html?tab=mine" aria-label="返回解忧书屋"><span data-ic="back"></span></a>
           <div class="ett" id="eTitle">第 1 节</div>
-          <div class="epn" id="ePageno">1 / 12</div>
+          <div class="epn" id="ePageno">– / –</div>
+          <button type="button" class="etoc" id="eToc" aria-label="目录" title="目录"><span data-ic="list"></span></button>
         </div>
         <div class="erbar"><i id="eProg" style="width:8.3%"></i></div>
+        <div class="erstat"><span id="eStat">01:00得积分</span></div>
         <div class="ebook" id="eBook"></div>
-        <div class="etools">
-          <button type="button" class="etool" id="eToc"><span data-ic="list"></span>目录</button>
-          <button type="button" class="etool" id="eEx"><span data-ic="quote"></span>摘录<b id="eExNum"></b></button>
-          <button type="button" class="etool" id="eFs"><span class="ett-aa">Aa</span>字号</button>
-        </div>
       </div>
 
-      <div class="eflip-tip" id="eFlipTip">滑动或轻点翻页 · 长按句子摘录</div>
-      <div class="emark-tip" id="eMark"></div>
+      <div class="eflip-tip" id="eFlipTip"></div>
 
       <div class="emask" id="eMask"></div>
       <div class="esheet" id="eSheet">
         <div class="eh"><span id="eSheetT">目录</span><span class="x" id="eSheetX" data-ic="x"></span></div>
         <div class="elist" id="eSheetList"></div>
       </div>
+
+      <div class="emask" id="ePlayMask"></div>
+      <div class="eplay-m" id="ePlayM">
+        <span class="x" id="ePlayX" data-ic="x"></span>
+        <div id="ePlayBody"></div>
+      </div>
+
+      <div class="epmask" id="ePtMask"></div>
+      <div class="epm" id="ePtM" role="dialog" aria-modal="true" aria-labelledby="ePtT">
+        <div class="epm-ic"><span data-ic="sparkle"></span></div>
+        <div class="epm-t" id="ePtT">阅读满 1 分钟</div>
+        <div class="epm-s">积分已到账</div>
+        <button type="button" class="epm-btn" id="ePtOk">知道了</button>
+      </div>
     </div>
 
     <div class="notes">
       <h2>标注</h2>
       <ol>
-        <li><b>1</b> <b>顶栏</b>：‹ 回书架（<span class="mono">shelf.html</span>）；中间「第 X 节 · 节标题」；右侧全书页码（12 页正文）。</li>
-        <li><b>2</b> <b>细进度条</b>：12 页正文的阅读进度。</li>
-        <li><b>3</b> <b>翻页</b>：轻点左 / 右半屏，或左右拖动跟手翻页；键盘 ← → 同效。读完一节直接翻进下一节，不再有「读完本节」页；第一页右拖回弹，末节末页右翻 / 点按钮进 14 彩蛋。</li>
-        <li><b>4</b> <b>划线摘录</b>：长按正文句子约 0.4 秒变荧光笔高亮并收入「摘录」，再长按取消；轻点句子为翻页。摘录与进度存 <span class="mono">localStorage.xtt_ebook</span>。</li>
-        <li><b>5</b> <b>章节小互动</b>：每节最后一页有 1 个「选一选」小互动（1 题 3 选），点选即显示一句反馈，可换选；不选也能继续翻页，选择自动记住。</li>
-        <li><b>6</b> <b>最后一节完成</b>：第 6 节末页有「全书读完 · 看彩蛋视频」按钮（继续右翻或点按钮同效）→ 14 全书彩蛋视频页；不按章节发积分。</li>
-        <li><b>7</b> <b>底栏工具</b>：目录（6 节列表，已读 / 在读高亮，点选跳转）、摘录（已收藏句子，空态引导）、Aa 字号（小 / 中 / 大三档，记住选择）。</li>
+        <li><b>1</b> <b>顶栏</b>：‹ 回 <span class="mono">all.html?tab=mine</span>；中「第 X 节 · 节标题」；右「当前 / 总页数」+ 目录（6 节，已读 / 在读高亮，点选跳转）。</li>
+        <li><b>2</b> <b>细进度条</b>：全书进度（当前页 / 总页数）。</li>
+        <li><b>3</b> <b>翻页</b>：点左 / 右半屏或左右拖动；读完一节进下一节；首末页回弹并提示。</li>
+        <li><b>4</b> <b>节末小互动</b>：末页右下悬浮图标；后台没配置不显示（仅配置了 <span class="mono">section.play</span> 的节显示）。点开「小互动 · 选一选」（1 题 3 选），点选即反馈、可改选，遮罩 / × / Esc 关闭；选择自动记住。</li>
+        <li><b>5</b> <b>阅读时长积分</b>：页面可见时计时；右上悬浮胶囊「MM:SS得积分」，到 0 胶囊隐藏并弹窗「阅读满 X 分钟 / 积分已到账」（知道了 / 遮罩 / Esc）；<b>每天限 1 次</b>，满额后当天不再计时。<b>跨零点</b>：昨天已发分 → 清零；昨天未发分 → 秒数带入今天。原型 <span class="mono">point.demoMin=1</span>，上线 <span class="mono">min=10</span>。</li>
       </ol>
       <div class="block">
         <h3>数据与状态</h3>
         <div class="wtip">
-          正文在 <span class="mono">ebook-data.js</span>（6 节 × 2 页 = 12 页，每节末页含 1 个小互动）；<span class="mono">reader.html?s=节号</span> 从该节第 1 页开始，缺省落到第一个未读节；读到该节最后一页即记已读。<br>
-          彩绘高保真纸页：衬线正文 + 书脊内阴影 + 右下折角（到首 / 末页隐藏折角）；已读 / 小互动选择 / 摘录 / 字号存 <span class="mono">localStorage.xtt_ebook</span>。
+          内容：<span class="mono">ebook-data.js</span>，6 节 × 2 页 = 12 页（总页数动态）；<span class="mono">play</span> 按节可缺省；<span class="mono">point</span>（<span class="mono">min</span> / <span class="mono">gain</span> / <span class="mono">demoMin</span>）。<br>
+          进入：<span class="mono">?s=节号&amp;pi=页内页序</span>（越界回落该节第 1 页）；不带参数：重温中按 <span class="mono">rr.pos</span>，否则按 <span class="mono">pos</span>，无 <span class="mono">pos</span> 落首个未读节。读到节末页记已读（重温中记 <span class="mono">rr.read</span>），每页记位置（<span class="mono">rr.pos</span> / <span class="mono">pos</span>）。<br>
+          存储：<span class="mono">bk[书 id] = { read, plays, pos, everDone, rr }</span>；读完 6 节写 <span class="mono">everDone</span>；<span class="mono">?reread=1</span> 清空 <span class="mono">rr</span> 从第 1 页开始，读满 6 节清空 <span class="mono">rr</span>、保留 <span class="mono">everDone</span>；积分 <span class="mono">pt = { d, s, done }</span>；原型存 <span class="mono">localStorage.xtt_ebook</span>。
         </div>
       </div>
     </div>
