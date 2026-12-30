@@ -42,31 +42,32 @@
             <th style="width:52px">章节</th>
             <th style="width:86px">小互动</th>
             <th style="width:66px">状态</th>
+            <th style="width:70px">入口展示</th>
             <th style="width:150px">操作</th>
           </tr></thead>
           <tbody>
             <tr>
               <td class="mono">4</td><td><span class="cellcover">封</span></td><td><b>爱商口袋书</b></td><td>解忧编辑部</td><td>6 节 · 10 分钟</td>
               <td><span class="tag">免费</span></td><td class="mono">—</td><td class="mono">6</td>
-              <td>6 节添加</td><td><span class="tag dark">上架中</span></td>
+              <td>6 节添加</td><td><span class="tag dark">上架中</span></td><td><span class="tag dark">是</span></td>
               <td><span class="op" data-act="chapter">章节</span><span class="op" data-act="edit-book">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td>
             </tr>
             <tr>
               <td class="mono">3</td><td><span class="cellcover">封</span></td><td><b>睡前 10 分钟</b></td><td>付费解锁</td><td>和自己聊聊</td>
               <td><span class="tag">付费</span></td><td class="mono">¥12</td><td class="mono">6</td>
-              <td>6 节添加</td><td><span class="tag dark">上架中</span></td>
+              <td>6 节添加</td><td><span class="tag dark">上架中</span></td><td><span class="tag dark">是</span></td>
               <td><span class="op" data-act="chapter">章节</span><span class="op" data-act="edit-book">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td>
             </tr>
             <tr>
               <td class="mono">2</td><td><span class="cellcover">封</span></td><td><b>情绪急救箱</b></td><td>付费解锁</td><td>先稳住自己</td>
               <td><span class="tag">付费</span></td><td class="mono">¥18</td><td class="mono">6</td>
-              <td>6 节添加</td><td><span class="tag dark">上架中</span></td>
+              <td>6 节添加</td><td><span class="tag dark">上架中</span></td><td><span class="tag dark">是</span></td>
               <td><span class="op" data-act="chapter">章节</span><span class="op" data-act="edit-book">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td>
             </tr>
             <tr>
               <td class="mono">1</td><td><span class="cellcover">封</span></td><td><b>吵架之后</b></td><td>新书预告</td><td>修复对话练习</td>
               <td><span class="tag dash">预告</span></td><td class="mono">¥12</td><td class="mono">0</td>
-              <td><span class="wtip">0 节</span></td><td><span class="tag dark">上架中</span></td>
+              <td><span class="wtip">0 节</span></td><td><span class="tag dark">上架中</span></td><td><span class="tag dark">是</span></td>
               <td><span class="op" data-act="chapter">章节</span><span class="op" data-act="edit-book">编辑</span><span class="op">下架</span><span class="op danger">删除</span></td>
             </tr>
           </tbody>
@@ -109,8 +110,9 @@
               <div class="frow"><span class="lbl req">类型</span><span class="sel" id="bType" data-opts="免费,付费,预告">免费</span></div>
               <div class="frow"><span class="lbl">价格</span><span class="inp" id="bPrice"></span></div>
               <div class="frow"><span class="lbl">排序</span><span class="inp" id="bSort"></span></div>
+              <div class="frow"><span class="lbl">入口展示</span><div class="radios"><span class="rd" id="rdEntryYes" data-act="entry-yes"><span class="dot"></span>是</span><span class="rd on" id="rdEntryNo" data-act="entry-no"><span class="dot"></span>否</span></div></div>
             </div>
-            <div class="wtip" style="margin-top:10px">价格单位元，免费填 0；排序数字越大越靠前；类型选「预告」不配章节，App 显示预告态；副标题对应 App 书卡小字。</div>
+            <div class="wtip" style="margin-top:10px">价格单位元，免费填 0；排序数字越大越靠前；类型选「预告」不配章节，App 显示预告态；副标题对应 App 书卡小字；入口展示：App 我的页入口卡取「入口展示 = 是」的书按排序降序展示（最多 6 本），不足 3 本用排序靠前且上架的书补位，超过 3 本入口卡可横向滑动。</div>
           </div>
           <div class="mf"><div class="btn ghost" data-act="close-m">取消</div><div class="btn pri" data-act="submit-book">保存</div></div>
         </div>
@@ -141,15 +143,16 @@
     </div>
   </div>
   <div class="notes"><h2>标注</h2><div class="notecols"><ol>
-    <li><b>1</b> 「+ 新增书籍」/ 行内「编辑」：弹窗填写书封 / 书名 / 标签 / 副标题 / 类型（免费 · 付费 · 预告）/ 价格（免费填 0）/ 排序，保存即生效。</li>
+    <li><b>1</b> 「+ 新增书籍」/ 行内「编辑」：弹窗填写书封 / 书名 / 标签 / 副标题 / 类型（免费 · 付费 · 预告）/ 价格（免费填 0）/ 排序 / 入口展示（是 · 否，新增默认否，最多 6 本），保存即生效。</li>
     <li><b>2</b> 「积分配置」弹窗：每天读满 min 分钟得 gain 积分，每天限 1 次，满额当天不再计时。</li>
     <li><b>3</b> 状态：上架中 / 已下架；下架 App 不展示（数据保留）；保存即生效。</li>
   </ol><ol start="4">
     <li><b>4</b> 行内「章节」：打开该书的章节抽屉（右侧，从右往左滑出）；「+ 新增章节」/ 行内「编辑」弹窗配节标题、整段正文（回车分段，段数不限）、小互动单选「添加 / 不添加」（默认添加；不添加则隐藏题目与选项，App 该节末页不显示图标）；添加 = 1 题 3 选，每选项配一条选择反馈（App 选中后显示）。后台不填页数：App 拿到整节正文按屏幕高度任意断行自动分页，总页数为运行时结果。演示：章节表固定为爱商口袋书 6 节。</li>
     <li><b>5</b> 进度定位（设计口径，App 原型未实现）：按「节号 + 本节第几个字（字符偏移）」存——App 翻页时算出本页首字偏移并上报服务器，打开时按本机分页换算成该偏移所在页；越界钳到该节末页；页码 / 总页数仅本机展示不落库；后台只存整段正文。</li>
     <li><b>6</b> 不配项：阅读状态（待启卷 / 品读中 / 已阅毕 / 重温中）、重读规则、跨零点积分规则、购买流程为 App 固定；阅读进度 / 已购按账号存服务器，后台不配。</li>
+    <li><b>7</b> 入口展示（新增 / 编辑书籍弹窗「入口展示」+ 19 列表「入口展示」列）：每本书配是 / 否（新增默认否），最多 6 本（已 6 本再选是 → 拦截 toast「入口展示最多 6 本，请先取消其它书」）；App 我的页入口卡取「上架中 且 入口展示 = 是」按排序降序展示（付费未购 / 预告都可勾）；不足 3 本 → 用排序靠前且上架的其它书补位到 3 本；上架不足 3 本有几本显几张；0 本 / 全部下架 → 缩略区隐藏；超过 3 本 → 入口卡缩略区横向滑动（一屏 3 张、右侧露半张下一本、不加圆点，拖动不触发整卡跳页）；不随已购变化。演示：4 本全部「是」，入口卡 4 本可滑动。</li>
   </ol></div>
-  <div class="wtip" style="margin-top:6px">口径：对应 App <span class="mono">ebook-data.js</span> 的 <span class="mono">books[]</span> / <span class="mono">sections[]</span> / <span class="mono">point</span>；删除为逻辑删除。</div>
+  <div class="wtip" style="margin-top:6px">口径：对应 App <span class="mono">ebook-data.js</span> 的 <span class="mono">books[]</span>（含 <span class="mono">entry</span> 入口展示） / <span class="mono">sections[]</span> / <span class="mono">point</span>；删除为逻辑删除。</div>
   </div>
   <div class="foot"><span>心通通后台管理系统 · 爱商口袋书线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
 </div>
@@ -166,7 +169,7 @@
 (function () {
   function $(id) { return document.getElementById(id); }
   var mask = $('ebMask'), dw = $('dw'), mBook = $('mBook'), mCh = $('mCh'), mPt = $('mPt');
-  var tt = null;
+  var tt = null, curRow = null;
   function toast(msg) {
     var d = $('demo-toast');
     if (!d) { d = document.createElement('div'); d.id = 'demo-toast'; document.body.appendChild(d); }
@@ -209,20 +212,30 @@
     if (act === 'close-m') { var m = t.closest('.modal'); if (m) { m.style.display = 'none'; } syncMask(); return; }
     if (act === 'close-dw') { closeDw(); return; }
     if (act === 'add-book') {
+      curRow = null;
       $('mBookT').textContent = '新增书籍';
       setVal('bTitle', '', '请输入书名'); setVal('bTag', '', '如：付费解锁 · 和自己聊聊'); setVal('bSub', '', '如：和自己聊聊');
       $('bType').textContent = '免费'; setVal('bPrice', '', '免费填 0'); setVal('bSort', '', '如：5');
+      $('rdEntryYes').classList.remove('on'); $('rdEntryNo').classList.add('on');
       openM(mBook); return;
     }
     if (act === 'edit-book') {
-      var td = t.closest('tr').children;
+      curRow = t.closest('tr');
+      var td = curRow.children;
       $('mBookT').textContent = '编辑书籍';
       setVal('bTitle', td[2].textContent.trim()); setVal('bTag', td[3].textContent.trim());
       setVal('bSub', td[4].textContent.trim());
       $('bType').textContent = td[5].textContent.trim();
       var p = td[6].textContent.trim();
       setVal('bPrice', p === '—' ? '0' : p.replace('¥', '')); setVal('bSort', td[0].textContent.trim());
+      var ey = td[10].textContent.trim() === '是';
+      $('rdEntryYes').classList.toggle('on', ey); $('rdEntryNo').classList.toggle('on', !ey);
       openM(mBook); return;
+    }
+    if (act === 'entry-yes' || act === 'entry-no') {
+      var ey2 = act === 'entry-yes';
+      $('rdEntryYes').classList.toggle('on', ey2); $('rdEntryNo').classList.toggle('on', !ey2);
+      return;
     }
     if (act === 'pt') { openM(mPt); return; }
     if (act === 'chapter') { openDw(t.closest('tr').children[2].textContent.trim()); return; }
@@ -250,7 +263,17 @@
       chDefaults('小互动题目', '选项');
       openM(mCh); return;
     }
-    if (act === 'submit-book' || act === 'submit-ch' || act === 'submit-pt') {
+    if (act === 'submit-book') {
+      if ($('rdEntryYes').classList.contains('on')) {
+        var rows = document.querySelector('table.wf.mini').querySelectorAll('tbody tr'), cnt = 0;
+        for (var i = 0; i < rows.length; i++) {
+          if (rows[i] !== curRow && rows[i].children[10].textContent.trim() === '是') { cnt++; }
+        }
+        if (cnt >= 6) { toast('入口展示最多 6 本，请先取消其它书'); return; }
+      }
+      closeModals(); toast('演示环境：已保存（不写库）'); return;
+    }
+    if (act === 'submit-ch' || act === 'submit-pt') {
       closeModals(); toast('演示环境：已保存（不写库）'); return;
     }
   }, true);

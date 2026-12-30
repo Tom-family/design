@@ -7,12 +7,13 @@
    原摘录（ex）与字号（fs）均已整体下线，旧数据忽略 */
 window.EB_DATA = {
   book: { name: '爱商口袋书', tag: '解忧编辑部', sub: '6 个日常场景 · 约 10 分钟' },
-  /* price：单位元，0 = 免费；>0 为付费价格（示例价，上线以实际定价为准）；kind: 'coming' = 新书预告（不可购、不默认拥有，只在 12 全部书展示）；已购来自服务器订单 / 权益（原型演示以 localStorage.xtt_ebook.bought 模拟，购买弹窗模拟支付写入） */
+  /* price：单位元，0 = 免费；>0 为付费价格（示例价，上线以实际定价为准）；kind: 'coming' = 新书预告（不可购、不默认拥有，只在 12 全部书展示）；已购来自服务器订单 / 权益（原型演示以 localStorage.xtt_ebook.bought 模拟，购买弹窗模拟支付写入）
+     entry：后台「入口展示」是 / 否（最多 6 本），我的页入口卡取 entry=true 的书按排序（即本数组顺序）降序展示；不足 3 本用排序靠前且上架的其它书补位；超过 3 本入口卡横向滑动；全无隐藏缩略区 */
   books: [
-    { id: 'toolbook', name: '爱商口袋书', sub: '6 节 · 10 分钟', tag: '解忧编辑部', cls: 'cov-green', kind: 'main', price: 0 },
-    { id: 'sleep', name: '睡前 10 分钟', sub: '和自己聊聊', tag: '付费解锁', cls: 'cov-blue', kind: 'locked', price: 12 },
-    { id: 'emotion', name: '情绪急救箱', sub: '先稳住自己', tag: '付费解锁', cls: 'cov-plum', kind: 'locked', price: 18 },
-    { id: 'after', name: '吵架之后', sub: '修复对话练习', tag: '新书预告', cls: 'cov-orange', kind: 'coming', price: 12 }
+    { id: 'toolbook', name: '爱商口袋书', sub: '6 节 · 10 分钟', tag: '解忧编辑部', cls: 'cov-green', kind: 'main', price: 0, entry: true },
+    { id: 'sleep', name: '睡前 10 分钟', sub: '和自己聊聊', tag: '付费解锁', cls: 'cov-blue', kind: 'locked', price: 12, entry: true },
+    { id: 'emotion', name: '情绪急救箱', sub: '先稳住自己', tag: '付费解锁', cls: 'cov-plum', kind: 'locked', price: 18, entry: true },
+    { id: 'after', name: '吵架之后', sub: '修复对话练习', tag: '新书预告', cls: 'cov-orange', kind: 'coming', price: 12, entry: true }
   ],
   /* 阅读时长积分：每天累计读满 min 分钟得 gain 积分（每天限 1 次）；demoMin 为原型演示目标分钟（阅读器每秒走 1 秒，倒计时 1 分钟走满即发；上线删掉 demoMin 按 min=10） */
   point: { min: 10, gain: 1, demoMin: 1 },
