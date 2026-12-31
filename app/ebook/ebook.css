@@ -311,6 +311,29 @@
 .ephone .ebtn.off { background: #efe6d6; color: var(--mut) !important; box-shadow: none; }
 .ephone .ehint.eall-hint { margin: 12px 18px 22px; }
 
+/* ---------- 12 全部书 · 顶栏「我的」胶囊 + 主题标签栏 ---------- */
+.etop .emine { margin-left: auto; height: 28px; padding: 0 14px; border-radius: 14px; display: inline-flex;
+  align-items: center; font-size: 12px; font-weight: 600; color: var(--green-d); background: #e6f0ea;
+  transition: background .18s; }
+.etop .emine:active { background: #d7e7dc; }
+.etags { flex: none; display: flex; gap: 6px; margin: 4px 14px 0; padding-bottom: 2px; overflow-x: auto;
+  scrollbar-width: none; }
+.etags::-webkit-scrollbar { display: none; }
+.ephone .etag { flex: none; height: 28px; padding: 0 11px; border-radius: 14px; display: inline-flex;
+  align-items: center; font-size: 11.5px; font-weight: 600; color: var(--ink-2); background: #f3ead9;
+  white-space: nowrap; transition: background .18s, color .18s; }
+.ephone .etag:active { background: #ece0c9; }
+.ephone .etag.on { background: var(--green); color: #fbf6ea; box-shadow: 0 4px 10px -4px rgba(50,96,79,.4); }
+/* 书卡信息区里的主题标签 chip */
+.ebrow-info .etopic { margin-top: 4px; align-self: flex-start; display: inline-flex; align-items: center;
+  height: 18px; padding: 0 8px; border-radius: 9px; background: #eef3ee; color: var(--green);
+  font-size: 9.5px; font-weight: 600; letter-spacing: .4px; }
+/* 行内书卡的阅读进度（覆盖 hero 场景的 margin-top:auto） */
+.ebrow-info .eprog { margin-top: 8px; padding-top: 0; }
+.ebrow-info .eprog .t { font-size: 9.5px; }
+/* 某主题下暂无书 */
+.eall .eempty { margin-top: 44px; text-align: center; font-size: 12px; color: var(--mut); line-height: 1.7; }
+
 /* ---------- 动效 ---------- */
 @keyframes eFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes eWob { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); }

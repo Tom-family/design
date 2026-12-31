@@ -4,20 +4,17 @@
 <link rel="stylesheet" href="ebook.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
 <div class="page">
-  <div class="pghead"><span class="idx">12 / App · 电子书</span><h1>关系解忧工具书 · 全部书 / 我的</h1><span class="size">画布 375 × 812 · 彩绘高保真</span></div>
+  <div class="pghead"><span class="idx">12 / App · 电子书</span><h1>关系解忧工具书 · 全部书（主题筛选）</h1><span class="size">画布 375 × 812 · 彩绘高保真</span></div>
   <div class="stage">
     <div class="phone ephone" data-page="all">
       <div class="escreen">
         <div class="etop">
           <a class="eback" href="../mine/mine.html" aria-label="返回我的"><span data-ic="back"></span></a>
           <h1><span class="elogo" data-ic="book"></span>关系解忧工具书</h1>
+          <a class="emine" href="mine.html">我的</a>
         </div>
-        <div class="etabs" id="eTabs">
-          <button type="button" class="etab on" data-tab="all">全部</button>
-          <button type="button" class="etab" data-tab="mine">我的</button>
-        </div>
+        <div class="etags" id="eTags"></div>
         <div class="eall" id="eAllList"></div>
-        <div class="ehint eall-hint"><span data-ic="sparkle"></span>买下的书会出现在「我的」里</div>
       </div>
 
       <div class="emask" id="eBuyMask"></div>
@@ -33,22 +30,18 @@
     <div class="notes">
       <h2>标注</h2>
       <ol>
-        <li><b>1</b> <b>顶栏</b>：‹ 回「我的」（<span class="mono">../mine/mine.html</span>）；标题「关系解忧工具书」。</li>
-        <li><b>2</b> <b>Tabs（全部 / 我的）</b>：默认「全部」；「我的」= 书架，只列免费 + 已购；工具书为「本周在读」大卡（书封、简介、「已读完 N / 6 节」、状态标签、按钮）：
-          <br>· 状态四态：<b>待启卷</b> / <b>品读中</b> / <b>已阅毕</b> / <b>重温中</b>（进度仍 6 / 6）。
-          <br>· 按钮：待启卷「开始阅读」；品读中「继续阅读」（按 <span class="mono">pos</span> 续读）；已阅毕「重新阅读」→ <span class="mono">reader.html?reread=1</span>（从第 1 页开始）；重温中「继续阅读 · 重温中 N / 12 页」（按 <span class="mono">rr.pos</span> 续读），读满 6 节回「已阅毕」。
-          <br>· 「全部」里工具书按钮同大卡；已购的其他书为书单卡（正文筹备中，点按钮 toast）。
-          <br>· 大卡进度按节，阅读器页码按页。</li>
-        <li><b>3</b> <b>书单卡</b>：书封（免费 / ¥X / 已购买 / 预告）+ 书名 + 标签 / 节数 + 简介 + 按钮；数据取 <span class="mono">books</span>。</li>
-        <li><b>4</b> <b>状态与操作</b>：免费 →「开始阅读」进 13 阅读器；未购付费 → 挂锁 +「立即购买 ¥X」→ 购买弹窗（模拟支付）→ 已购买（去锁）+ toast；已购买 → 点按钮 toast「正文筹备中，敬请期待」；预告 → 不可购，按钮「敬请期待」。</li>
+        <li><b>1</b> <b>顶栏</b>：‹ 回「我的」（<span class="mono">../mine/mine.html</span>）；标题「关系解忧工具书」；右侧「我的」胶囊 → <span class="mono">mine.html</span>（书架）。</li>
+        <li><b>2</b> <b>主题标签栏</b>：「全部」 + <span class="mono">tags[]</span>（伴侣沟通 / 关系修复 / 亲子关系 / 自我成长）；点标签按 <span class="mono">books[].topic</span> 筛选，该主题暂无书时显空态。</li>
+        <li><b>3</b> <b>书卡</b>：书封（免费 / ¥X / 已购买 / 预告）+ 书名 + 主题标签 chip + 标签 / 节数 + 按钮；数据取 <span class="mono">books</span>。</li>
+        <li><b>4</b> <b>状态与操作</b>：工具书按钮随阅读四态（开始阅读 / 继续阅读 / 重新阅读）；免费 →「开始阅读」进 13 阅读器；未购付费 → 挂锁 +「立即购买 ¥X」→ 购买弹窗（模拟支付）→ 已购买（去锁）+「开始阅读」；预告 → 不可购，按钮「敬请期待」。</li>
         <li><b>5</b> <b>价格</b>：示例 ¥12 / ¥18（<span class="mono">books[].price</span>）。</li>
       </ol>
       <div class="block">
         <h3>数据与状态</h3>
         <div class="wtip">
-          数据：<span class="mono">ebook-data.js</span> 的 <span class="mono">books[]</span>；<span class="mono">price</span> 0 = 免费、&gt;0 付费；<span class="mono">kind: 'coming'</span> = 预告、不可购；购买为模拟支付，已购存 <span class="mono">localStorage.xtt_ebook.bought</span>。<br>
+          数据：<span class="mono">ebook-data.js</span> 的 <span class="mono">books[]</span> 与 <span class="mono">tags[]</span>；<span class="mono">books[].topic</span> 取 <span class="mono">tags[].id</span>；<span class="mono">price</span> 0 = 免费、&gt;0 付费；<span class="mono">kind: 'coming'</span> = 预告、不可购；购买为模拟支付，已购存 <span class="mono">localStorage.xtt_ebook.bought</span>。<br>
           状态按书分桶：<span class="mono">bk[书 id] = { read, plays, pos: { s, pi }, everDone, rr: { read, pos } | null }</span>；<span class="mono">pos</span> 首次阅读位置；<span class="mono">everDone</span> 读完永久保留；<span class="mono">rr</span> 重读轮，读满 6 节清空。<br>
-          跳转：我的 → 本页；默认「全部」，<span class="mono">?tab=mine</span> 落「我的」；「开始阅读 / 继续阅读」→ <span class="mono">reader.html?s=&amp;pi=</span>（按 <span class="mono">pos</span>，重读按 <span class="mono">rr.pos</span>）；「重新阅读」→ <span class="mono">reader.html?reread=1</span>；阅读器 ‹ → <span class="mono">all.html?tab=mine</span>。
+          跳转：顶栏「我的」胶囊 → <span class="mono">mine.html</span>；「开始阅读 / 继续阅读」→ <span class="mono">reader.html?s=&amp;pi=</span>（按 <span class="mono">pos</span>，重读按 <span class="mono">rr.pos</span>）；「重新阅读」→ <span class="mono">reader.html?reread=1</span>。
         </div>
       </div>
     </div>

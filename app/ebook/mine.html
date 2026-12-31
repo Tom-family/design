@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>12 我的 · 关系解忧工具书</title>
+<link rel="stylesheet" href="../wf.css">
+<link rel="stylesheet" href="ebook.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a>
+<div class="page">
+  <div class="pghead"><span class="idx">12 / App · 电子书</span><h1>关系解忧工具书 · 我的（书架）</h1><span class="size">画布 375 × 812 · 彩绘高保真</span></div>
+  <div class="stage">
+    <div class="phone ephone" data-page="mine">
+      <div class="escreen">
+        <div class="etop">
+          <a class="eback" href="all.html" aria-label="返回全部书"><span data-ic="back"></span></a>
+          <h1><span class="elogo" data-ic="book"></span>我的</h1>
+        </div>
+        <div class="eall" id="eMineList"></div>
+        <div class="ehint eall-hint"><span data-ic="sparkle"></span>书架只收免费与已购的书，读过的进度会一直留着</div>
+      </div>
+
+      <div class="emask" id="eBuyMask"></div>
+      <div class="ebuy" id="eBuy">
+        <div class="ebuy-name" id="eBuyName">《睡前 10 分钟》</div>
+        <div class="ebuy-sub" id="eBuySub"></div>
+        <div class="ebuy-price"><b id="eBuyPrice">¥12</b><span>一次购买 · 永久阅读</span></div>
+        <button type="button" class="ebtn" id="eBuyGo">立即支付 ¥12</button>
+        <button type="button" class="ebtn ghost" id="eBuyCancel">再想想</button>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>标注</h2>
+      <ol>
+        <li><b>1</b> <b>顶栏</b>：‹ 回「全部书」（<span class="mono">all.html</span>）；标题「我的」。</li>
+        <li><b>2</b> <b>书架</b>：只列「能看的」——免费书 + 已购书（<span class="mono">onShelf</span>）；新书预告不进书架。</li>
+        <li><b>3</b> <b>统一书卡</b>：书封 + 书名 + 主题标签 chip + 标签 / 节数 + <b>阅读进度</b>（已读完 N / 6 节 + 进度条）+ 按钮；所有书同一样式、都带进度。</li>
+        <li><b>4</b> <b>状态与操作</b>：工具书按钮随阅读四态（开始阅读 / 继续阅读 / 重新阅读）；免费 →「开始阅读」进 13 阅读器；已购 →「开始阅读」（正文筹备中，原型共用工具书正文）。</li>
+        <li><b>5</b> <b>进度</b>：按节统计（<span class="mono">readList(书 id).length / sections.length</span>）；分桶存 <span class="mono">localStorage.xtt_ebook.bk[书 id]</span>。</li>
+      </ol>
+      <div class="block">
+        <h3>数据与状态</h3>
+        <div class="wtip">
+          数据：<span class="mono">ebook-data.js</span> 的 <span class="mono">books[]</span> 与 <span class="mono">tags[]</span>；已购存 <span class="mono">localStorage.xtt_ebook.bought</span>。<br>
+          状态按书分桶：<span class="mono">bk[书 id] = { read, plays, pos: { s, pi }, everDone, rr: { read, pos } | null }</span>；进度按 <span class="mono">read</span> 已读节数计。<br>
+          跳转：顶栏 ‹ → <span class="mono">all.html</span>；「开始阅读 / 继续阅读」→ <span class="mono">reader.html?s=&amp;pi=</span>；「重新阅读」→ <span class="mono">reader.html?reread=1</span>。
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>心通通用户端 · 关系解忧工具书（电子书）</span><span>彩绘高保真 · 画布 375 × 812</span></div>
+</div>
+<script src="ebook-data.js"></script>
+<script>window.EB_PAGE = 'mine';</script>
+<script src="ebook.js"></script>
+</body></html>

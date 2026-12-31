@@ -3,6 +3,7 @@
   var D = window.EB_DATA || {};
   var SEC = D.sections || [];
   var BOOKS = D.books || [];
+  var TAGS = D.tags || [];
   var PAGE = window.EB_PAGE || '';
   var STORE = 'xtt_ebook';
   /* 当前阅读的书：正文只有工具书（kind: main）有；其它书正文上线后同样按 bid 分桶存取 */
@@ -34,6 +35,16 @@
   }
   function qs(n) { try { return new URLSearchParams(location.search).get(n) || ''; } catch (e) { return ''; } }
   function ico(n) { return '<svg class="rg" aria-hidden="true"><use href="#ebg-' + n + '"/></svg>'; }
+  /* 主题标签名（按 books[].topic 取 tags[].name） */
+  function topicName(id) {
+    for (var i = 0; i < TAGS.length; i++) { if (TAGS[i].id === id) { return TAGS[i].name; } }
+    return '';
+  }
+  /* 书卡信息区里的归属主题标签 chip（无 topic / 未命中则不显） */
+  function topicHtml(b) {
+    var n = topicName(b && b.topic);
+    return n ? '<div class="etopic">' + esc(n) + '</div>' : '';
+  }
 
   function mountGlyphs() {
     if ($('#ebGlyphs')) { return; }
@@ -177,6 +188,7 @@
   var buyId = '';
   var buyRefresh = null;
   var mainHref = 'reader.html'; /* 工具书阅读入口（all 页按 pos / 已读情况算好后写入） */
+  var btnMain = '开始阅读'; /* 工具书按钮文案（随阅读四态变化：开始 / 继续 / 重新阅读） */
   function bookById(id) {
     for (var i = 0; i < BOOKS.length; i++) { if (BOOKS[i].id === id) { return BOOKS[i]; } }
     return null;
@@ -187,7 +199,8 @@
     if (!b) { return; }
     if (b.kind === 'main') { location.href = mainHref; return; }
     if (b.kind === 'coming') { toast('新书筹备中，敬请期待'); return; }
-    if (isBought(id)) { toast('已购买 · 正文筹备中，敬请期待'); return; }
+    /* 已购付费书：正文未上线，原型演示共用工具书正文（进 13 阅读器） */
+    if (isBought(id)) { location.href = mainHref; return; }
     if (isSold(b)) { openBuy(b); return; }
     toast('新书筹备中，敬请期待');
   }
@@ -217,54 +230,49 @@
     toast('购买成功 · 已加入我的书架');
   }
 
-  /* ---------- 12 全部书（全部 / 我的 tabs） ---------- */
+  /* ---------- 12 全部书（主题标签筛选） ---------- */
   function initAll() {
     var host = $('#eAllList');
-    var tabs = $('#eTabs');
+    var tags = $('#eTags');
     var read = readList();
-    var total = SEC.length;
     var done = read.length;
     var nextSec = SEC.filter(function (s) { return read.indexOf(s.id) < 0; })[0] || SEC[0];
-    var pct = total ? Math.round(done / total * 100) : 0;
     var everDone = isEverDone();
     var rr = roundOf();
     var pos = getPos();
-    var totalPages = FLAT.length;
-    var rrPage = rr ? Math.min(totalPages, flatIndex(rr.pos.s, rr.pos.pi) + 1) : 0;
-    /* 卡片右上状态标签 + 底部按钮：
-       - 重温中（有未完成的重读轮 rr）→ 继续阅读，按钮副文案「重温中 N / 12 页」，续到 rr.pos
-       - 曾读完且未在重读（everDone）→ 重新阅读，进 ?reread=1 开启新一轮重读（清空 rr，保留 everDone）
-       - 品读中 / 待启卷 → 继续阅读（按 pos 页级续读）/ 开始阅读 */
-    var resumeHref, btnMain, btnSub, stateKey, stateName;
+    /* 工具书按钮四态：重温中/已阅毕/品读中/待启卷 → 继续阅读/重新阅读/继续阅读/开始阅读 */
+    var resumeHref;
     if (rr) {
-      stateKey = 'reread'; stateName = '重温中';
       resumeHref = 'reader.html?s=' + rr.pos.s + '&pi=' + rr.pos.pi;
-      btnMain = '继续阅读'; btnSub = '重温中 ' + rrPage + ' / ' + totalPages + ' 页';
+      btnMain = '继续阅读';
     } else if (everDone) {
-      stateKey = 'done'; stateName = '已阅毕';
       resumeHref = 'reader.html?reread=1';
-      btnMain = '重新阅读'; btnSub = '';
+      btnMain = '重新阅读';
     } else if (done > 0 || pos) {
-      stateKey = 'reading'; stateName = '品读中';
       resumeHref = pos ? ('reader.html?s=' + pos.s + '&pi=' + pos.pi) : ('reader.html?s=' + nextSec.id);
-      btnMain = '继续阅读'; btnSub = '';
+      btnMain = '继续阅读';
     } else {
-      stateKey = 'idle'; stateName = '待启卷';
       resumeHref = 'reader.html?s=' + nextSec.id;
-      btnMain = '开始阅读'; btnSub = '';
+      btnMain = '开始阅读';
     }
     mainHref = resumeHref;
-    /* 默认「全部」；阅读器返回带 ?tab=mine 时落「我的」tab，直接看到更新后的阅读状态 */
-    var curTab = qs('tab') === 'mine' ? 'mine' : 'all';
-    if (tabs) {
-      $$('.etab', tabs).forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-tab') === curTab); });
+
+    /* 顶部主题标签栏：第一个固定「全部」，后接 tags[]；点标签按 topic 筛选 */
+    var curTag = '';
+    function renderTags() {
+      if (!tags) { return; }
+      var html = '<button type="button" class="etag on" data-tag="">全部</button>';
+      html += TAGS.map(function (t) {
+        return '<button type="button" class="etag" data-tag="' + t.id + '">' + esc(t.name) + '</button>';
+      }).join('');
+      tags.innerHTML = html;
     }
     function actHtml(b) {
-      /* 工具书在「全部」里的按钮文案跟大卡一致：开始阅读 / 继续阅读 / 重新阅读 */
+      /* 工具书按钮文案跟阅读状态一致：开始阅读 / 继续阅读 / 重新阅读 */
       if (b.kind === 'main') { return '<button type="button" class="ebtn sm" data-go="' + b.id + '">' + btnMain + '</button>'; }
       if (!isPaid(b)) { return '<button type="button" class="ebtn sm" data-go="' + b.id + '">开始阅读</button>'; }
       if (b.kind === 'coming') { return '<button type="button" class="ebtn sm off" data-go="' + b.id + '">敬请期待</button>'; }
-      if (isBought(b.id)) { return '<button type="button" class="ebtn sm off" data-go="' + b.id + '">已购买</button>'; }
+      if (isBought(b.id)) { return '<button type="button" class="ebtn sm" data-go="' + b.id + '">开始阅读</button>'; }
       return '<button type="button" class="ebtn sm" data-buy="' + b.id + '">立即购买 ¥' + (Number(b.price) || 0) + '</button>';
     }
     function rowHtml(b) {
@@ -272,54 +280,112 @@
         coverHtml(b) +
         '<div class="ebrow-info">' +
           '<div class="nm">' + esc(b.name) + '</div>' +
+          topicHtml(b) +
           '<div class="meta">' + esc(b.tag || '') + ' · ' + esc(b.sub || '') + '</div>' +
           (b.kind === 'main' ? '<div class="sub">6 个日常场景，把关系里的结慢慢解开。</div>' : '') +
           '<div class="act">' + actHtml(b) + '</div>' +
         '</div>' +
         '</div>';
     }
-    /* 「我的」：本周在读大卡（工具书，带阅读进度） + 其余已购书 */
-    function heroHtml(b) {
-      return '<div class="ehero">' +
-        '<div class="ehero-cov">' + coverHtml(b) + '</div>' +
-        '<div class="einfo">' +
-          '<div class="ek">' + ico('sparkle') + '本周在读<span class="estate ' + stateKey + '">' + stateName + '</span></div>' +
-          '<h2>' + esc(D.book.name) + '</h2>' +
-          '<p>6 个日常场景，把关系里的结慢慢解开。</p>' +
-          '<div class="eprog">' +
-            '<div class="t"><span>阅读进度</span><span>已读完 <b>' + done + '</b> / ' + total + ' 节</span></div>' +
-            '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-          '</div>' +
-          '<a class="ebtn' + (btnSub ? ' has-sub' : '') + '" href="' + resumeHref + '">' +
-            (btnSub ? '<span class="ebtn-l">' + btnMain + '<em>' + btnSub + '</em></span>' : btnMain) +
-            '<span class="ar">' + ico('chev') + '</span></a>' +
-        '</div>' +
-      '</div>';
-    }
     function renderAll() {
-      if (curTab === 'mine') {
-        var mine = BOOKS.filter(onShelf);
-        var mainB = mine.filter(function (b) { return b.kind === 'main'; })[0] || null;
-        host.innerHTML = (mainB ? heroHtml(mainB) : '') +
-          mine.filter(function (b) { return b !== mainB; }).map(rowHtml).join('');
+      /* 按选中标签的 topic 筛选；「全部」不筛；该主题暂无书时给空态提示 */
+      var list = curTag ? BOOKS.filter(function (b) { return b.topic === curTag; }) : BOOKS;
+      if (!list.length) {
+        host.innerHTML = '<div class="eempty">该主题下还没有书籍，敬请期待</div>';
         return;
       }
-      host.innerHTML = BOOKS.map(rowHtml).join('');
+      host.innerHTML = list.map(rowHtml).join('');
     }
+    renderTags();
     renderAll();
     buyRefresh = renderAll;
-    if (tabs) {
-      tabs.addEventListener('click', function (e) {
-        var t = e.target.closest('.etab');
+    if (tags) {
+      tags.addEventListener('click', function (e) {
+        var t = e.target.closest('.etag');
         if (!t) { return; }
-        var name = t.getAttribute('data-tab');
-        if (name === curTab) { return; }
-        curTab = name;
-        $$('.etab', tabs).forEach(function (el) { el.classList.toggle('on', el === t); });
+        var name = t.getAttribute('data-tag');
+        if (name === curTag) { return; }
+        curTag = name;
+        $$('.etag', tags).forEach(function (el) { el.classList.toggle('on', el === t); });
         host.scrollTop = 0;
         renderAll();
       });
     }
+    host.addEventListener('click', function (e) {
+      var buy = e.target.closest('[data-buy]');
+      if (buy) {
+        var b = bookById(buy.getAttribute('data-buy'));
+        if (b) { openBuy(b); }
+        return;
+      }
+      var go = e.target.closest('[data-go]');
+      if (go) { openBook(go.getAttribute('data-go'), nextSec); }
+    });
+    var buyMask = $('#eBuyMask'), buyCancel = $('#eBuyCancel'), buyGo = $('#eBuyGo');
+    if (buyMask) { buyMask.addEventListener('click', closeBuy); }
+    if (buyCancel) { buyCancel.addEventListener('click', closeBuy); }
+    if (buyGo) { buyGo.addEventListener('click', confirmBuy); }
+    fillIcons();
+  }
+
+  /* ---------- 12 我的（书架）：免费 + 已购；所有书统一书卡、都带阅读进度 ---------- */
+  function initMine() {
+    var host = $('#eMineList');
+    if (!host) { return; }
+    var read = readList();
+    var done = read.length;
+    var nextSec = SEC.filter(function (s) { return read.indexOf(s.id) < 0; })[0] || SEC[0];
+    var everDone = isEverDone();
+    var rr = roundOf();
+    var pos = getPos();
+    /* 工具书按钮四态（与 12「全部」同口径） */
+    var resumeHref;
+    if (rr) {
+      resumeHref = 'reader.html?s=' + rr.pos.s + '&pi=' + rr.pos.pi;
+      btnMain = '继续阅读';
+    } else if (everDone) {
+      resumeHref = 'reader.html?reread=1';
+      btnMain = '重新阅读';
+    } else if (done > 0 || pos) {
+      resumeHref = pos ? ('reader.html?s=' + pos.s + '&pi=' + pos.pi) : ('reader.html?s=' + nextSec.id);
+      btnMain = '继续阅读';
+    } else {
+      resumeHref = 'reader.html?s=' + nextSec.id;
+      btnMain = '开始阅读';
+    }
+    mainHref = resumeHref;
+    function actHtml(b) {
+      if (b.kind === 'main') { return '<button type="button" class="ebtn sm" data-go="' + b.id + '">' + btnMain + '</button>'; }
+      if (!isPaid(b)) { return '<button type="button" class="ebtn sm" data-go="' + b.id + '">开始阅读</button>'; }
+      if (b.kind === 'coming') { return '<button type="button" class="ebtn sm off" data-go="' + b.id + '">敬请期待</button>'; }
+      if (isBought(b.id)) { return '<button type="button" class="ebtn sm" data-go="' + b.id + '">开始阅读</button>'; }
+      return '<button type="button" class="ebtn sm" data-buy="' + b.id + '">立即购买 ¥' + (Number(b.price) || 0) + '</button>';
+    }
+    /* 统一书卡：书封 + 书名 + 主题标签 + meta + 阅读进度 + 按钮（所有书同一样式、都带进度） */
+    function progOf(bid) {
+      var d = readList(bid).length;
+      var t = SEC.length;
+      return { done: d, total: t, pct: t ? Math.round(d / t * 100) : 0 };
+    }
+    function rowMine(b) {
+      var pg = progOf(b.id);
+      return '<div class="ebrow" data-bid="' + b.id + '">' +
+        coverHtml(b) +
+        '<div class="ebrow-info">' +
+          '<div class="nm">' + esc(b.name) + '</div>' +
+          topicHtml(b) +
+          '<div class="meta">' + esc(b.tag || '') + ' · ' + esc(b.sub || '') + '</div>' +
+          '<div class="eprog"><div class="t"><span>阅读进度</span><span>已读完 <b>' + pg.done + '</b> / ' + pg.total + ' 节</span></div>' +
+            '<div class="bar"><i style="width:' + pg.pct + '%"></i></div></div>' +
+          '<div class="act">' + actHtml(b) + '</div>' +
+        '</div>' +
+        '</div>';
+    }
+    function renderMine() {
+      host.innerHTML = BOOKS.filter(onShelf).map(rowMine).join('');
+    }
+    renderMine();
+    buyRefresh = renderMine;
     host.addEventListener('click', function (e) {
       var buy = e.target.closest('[data-buy]');
       if (buy) {
@@ -800,6 +866,7 @@
   function boot() {
     mountGlyphs();
     if (PAGE === 'all') { initAll(); }
+    else if (PAGE === 'mine') { initMine(); }
     else if (PAGE === 'reader') { initReader(); }
   }
   boot();

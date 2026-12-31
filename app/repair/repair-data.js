@@ -28,7 +28,9 @@
     clarify: '<circle cx="5" cy="7" r="2"/><path d="M10 7h10M15.5 4l3 3-3 3"/><circle cx="5" cy="17" r="2"/><path d="M10 17h6M13.5 14.3l3 2.7-3 2.7"/>',
     consult: '<circle cx="9.5" cy="7.5" r="3"/><path d="M3.8 19.5c.6-3.3 2.8-5 5.7-5s5.1 1.7 5.7 5"/><path d="M17.5 6.5v5M15 9h5"/>',
     check: '<path d="M5 12.6l4.6 4.6L19 7.6"/>',
-    chev: '<path d="M9 5l7 7-7 7"/>'
+    chev: '<path d="M9 5l7 7-7 7"/>',
+    expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'
   };
 
   /* ---------- 房间插画（三页复用） ---------- */
