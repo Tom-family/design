@@ -18,7 +18,7 @@
     '方向配置': 'repair/dir.html',
     '话题配置': 'repair/topic.html',
     '服务管理': 'ebook/book.html',
-    '爱商口袋书配置': 'ebook/book.html',
+    '关系解忧工具书配置': 'ebook/book.html',
     '返回索引': 'index.html'
   };
 

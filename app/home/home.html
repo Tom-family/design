@@ -1,48 +1,159 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><title>首页 · 关系维修站入口</title>
-<link rel="stylesheet" href="../wf.css"></head>
+<link rel="stylesheet" href="../wf.css">
+<link rel="stylesheet" href="home.css"></head>
 <body><a class="idxlink" href="../index.html">← 返回索引</a>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+  <symbol id="hg-bookmark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z"/></symbol>
+  <symbol id="hg-play" viewBox="0 0 24 24"><path d="M9 7.2l8.5 4.8L9 16.8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="hg-headphone" viewBox="0 0 24 24"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3" y="13.4" width="4.2" height="6.4" rx="2.1"/><rect x="16.8" y="13.4" width="4.2" height="6.4" rx="2.1"/></symbol>
+  <symbol id="hg-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6.5l6 5.5-6 5.5"/></symbol>
+  <symbol id="hg-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="hg-book" viewBox="0 0 24 24"><path d="M4 5.6c2.8-1 5.4-.6 8 1 2.6-1.6 5.2-2 8-1V18.6c-2.8-1-5.4-.6-8 1-2.6-1.6-5.2-2-8-1z"/><path d="M12 6.6V19.6"/></symbol>
+  <symbol id="hg-shield" viewBox="0 0 24 24"><path d="M12 3.6l6.5 2.3v5.4c0 4.2-2.6 7.2-6.5 9.2-3.9-2-6.5-5-6.5-9.2V5.9z"/><path d="M12 15c-1.9-1.3-3.1-2.5-3.1-4 0-1.1.8-1.9 1.8-1.9.5 0 .9.3 1.3.7.4-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 1.5-1.2 2.7-3.1 4z"/></symbol>
+  <symbol id="hg-handheart" viewBox="0 0 24 24"><path d="M12 13.8c-2.6-1.7-4.1-3.4-4.1-5.4 0-1.5 1-2.5 2.3-2.5.7 0 1.3.4 1.8.9.5-.5 1.1-.9 1.8-.9 1.3 0 2.3 1 2.3 2.5 0 2-1.5 3.7-4.1 5.4z"/><path d="M5.4 15.2c1.4 2.6 3.9 4.4 6.6 5.3 2.7-.9 5.2-2.7 6.6-5.3"/></symbol>
+  <symbol id="hg-kids" viewBox="0 0 24 24"><circle cx="8" cy="7" r="2.8"/><circle cx="16.2" cy="12" r="2.1"/><path d="M3.3 18.5c.5-3.1 2.3-4.8 4.7-4.8s4.2 1.7 4.7 4.8"/><path d="M13.5 19c.3-1.9 1.4-2.9 2.8-2.9 1.3 0 2.4 1 2.7 2.9"/><path d="M10.8 13.4l3.5-.7"/></symbol>
+  <symbol id="hg-sprout" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12c0-3.4-2.6-5.4-6-5 0 3.6 2.4 5.6 6 5z"/><path d="M12 11c0-3 2.2-5 5.5-4.8 0 3.2-2.2 5.2-5.5 4.8z"/></symbol>
+  <symbol id="hg-clarify" viewBox="0 0 24 24"><circle cx="5" cy="7" r="2"/><path d="M10 7h10M15.5 4l3 3-3 3"/><circle cx="5" cy="17" r="2"/><path d="M10 17h6M13.5 14.3l3 2.7-3 2.7"/></symbol>
+  <symbol id="hg-chat" viewBox="0 0 24 24"><path d="M4.5 7A2.5 2.5 0 0 1 7 4.5h8A2.5 2.5 0 0 1 17.5 7v5A2.5 2.5 0 0 1 15 14.5H9.2L5.6 17.3v-2.9A2.5 2.5 0 0 1 4.5 12z"/><path d="M19.2 9.6a2 2 0 0 1 1.3 1.9v4.6a2.5 2.5 0 0 1-2.5 2.4h-3.1l-2.4 2v-2"/></symbol>
+  <symbol id="hg-diary" viewBox="0 0 24 24"><rect x="5.5" y="4.6" width="13" height="15.4" rx="2.6"/><path d="M9.4 4.6V3.4h5.2v1.2"/><path d="M9 10.2h6M9 13.8h4"/></symbol>
+  <symbol id="hg-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></symbol>
+  <symbol id="hg-home" viewBox="0 0 24 24"><path d="M4 11.2L12 4l8 7.2"/><path d="M6 10v9.4h12V10"/></symbol>
+  <symbol id="hg-heart" viewBox="0 0 24 24"><path d="M12 20.5C7.2 17 4 13.9 4 10.3 4 7.5 6.1 5.5 8.7 5.5 10 5.5 11.2 6.1 12 7.1 12.8 6.1 14 5.5 15.3 5.5 17.9 5.5 20 7.5 20 10.3 20 13.9 16.8 17 12 20.5Z"/><path d="M7.6 12.6h2.3l1.1-2.2 1.6 4.3 1.1-2.1h2.7"/></symbol>
+  <symbol id="hg-shop" viewBox="0 0 24 24"><path d="M5.4 8h13.2l1 11.4a1.9 1.9 0 0 1-1.9 2.1H6.3a1.9 1.9 0 0 1-1.9-2.1z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M9.2 13.4c.8.9 1.8 1.4 2.8 1.4s2-.5 2.8-1.4"/></symbol>
+  <symbol id="hg-msg" viewBox="0 0 24 24"><path d="M20 11.5c0 4.2-3.6 7.5-8 7.5-1 0-2-.2-2.9-.5L5 20l1.1-3.3C4.8 15.5 4 13.6 4 11.5 4 7.3 7.6 4 12 4s8 3.3 8 7.5z"/></symbol>
+  <symbol id="hg-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 19.5c.8-3.4 3.5-5.2 7-5.2s6.2 1.8 7 5.2"/></symbol>
+</defs></svg>
 <div class="page">
   <div class="pghead"><span class="idx">11 / App · 首页</span><h1>首页 · 关系维修站入口</h1><span class="size">画布 375 × 812</span></div>
   <div class="stage">
-    <div class="phone">
-      <div class="status">9:41<span class="r">●●● ⌁ ▮</span></div>
-      <div class="screen flow" style="padding-bottom:74px">
+    <div class="phone hphone">
+      <div class="hstatus">9:41<span class="r">
+        <svg width="54" height="14" viewBox="0 0 54 14" aria-hidden="true">
+          <rect x="0" y="8" width="3" height="5" rx="1" fill="currentColor"/>
+          <rect x="5" y="6" width="3" height="7" rx="1" fill="currentColor"/>
+          <rect x="10" y="4" width="3" height="9" rx="1" fill="currentColor"/>
+          <rect x="15" y="2" width="3" height="11" rx="1" fill="currentColor"/>
+          <path d="M25 5.4a8.5 8.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M27.6 8.4a5 5 0 0 1 5.8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="30.5" cy="11.4" r="1.4" fill="currentColor"/>
+          <rect x="40" y="3" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <rect x="41.6" y="4.6" width="7" height="4.8" rx="1" fill="currentColor"/>
+          <rect x="52" y="5.4" width="1.6" height="3.2" rx=".8" fill="currentColor"/>
+        </svg>
+      </span></div>
 
-        <div class="hph">
-          <span>首页其它内容 · 占位</span>
-          <span class="wtip">仅占位，不在本次绘制范围</span>
-          <b class="bdg">4</b>
+      <div class="hscroll">
+        <div class="hhead">
+          <h1>心通通<b class="bdg">4</b></h1>
+          <span class="hsub">看清关系，找到方法<b class="bdg">3</b></span>
         </div>
 
-        <div class="hsec"><b class="bdg">1</b>为你准备的入口</div>
-        <a class="hentry" href="../repair/step1.html">
-          <span class="hic">修</span>
-          <span class="htx">
-            <span class="n">关系维修站</span>
-            <span class="sub">为此刻的你定制 · 选方向 / 选话题 / 看方案</span>
-          </span>
-          <span class="har">›</span>
-        </a>
-
-        <div class="pointline" style="text-align:left;margin-top:14px">
-          <span class="bdg">2</span>关系维修站入口已从「我的」移到本页；我的页只保留「每日打卡」，不再放关系维修站入口。
+        <div class="hrow1">
+          <div class="hcard heval">
+            <svg class="hg"><use href="#hg-bookmark"/></svg>
+            <h2>测评</h2>
+            <p>解锁关系的秘密</p>
+            <span class="hpbtn"><svg class="hg"><use href="#hg-play"/></svg>马上测评</span>
+          </div>
+          <div class="hcard hschool">
+            <div class="hh"><svg class="hg"><use href="#hg-headphone"/></svg><b>在线学堂</b></div>
+            <h3>关系难题?</h3>
+            <p>快速通关的<br>基地</p>
+            <span class="hgo"><svg class="hg"><use href="#hg-arrow"/></svg></span>
+          </div>
         </div>
 
-        <div class="pointline" style="text-align:left;margin-top:10px">
-          <span class="bdg">3</span>每个用户仅首次进入 App 时不经过本页：由 App 自动拉起 08 选择方向（<span class="mono">?first=1</span>）；点「跳过」或 10 页完成定制均写 <span class="mono">done=true</span> 回本页，之后进入 App 不再自动弹出，从本卡进入为编辑模式。
+        <div class="hcard htools">
+          <div class="htools-h">
+            <svg class="hg"><use href="#hg-book"/></svg><b>关系解忧工具书</b>
+            <svg class="hg hchev"><use href="#hg-chev"/></svg>
+          </div>
+          <p class="htools-sub">遇到关系难题，按主题找方法</p>
+          <div class="htools-g">
+            <div class="htool"><svg class="hg"><use href="#hg-shield"/></svg><span>伴侣沟通</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
+            <div class="htool"><svg class="hg"><use href="#hg-handheart"/></svg><span>关系修复</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
+            <div class="htool"><svg class="hg"><use href="#hg-kids"/></svg><span>亲子关系</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
+            <div class="htool"><svg class="hg"><use href="#hg-sprout"/></svg><span>自我成长</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
+          </div>
         </div>
 
-        <div class="pointline" style="text-align:left;margin-top:10px">
-          <span class="bdg">5</span>底部 tab：「首页 / 我的」可互相切换；关系维修站 / 关系好物 / 消息点开为提示。
+        <div class="hrow3">
+          <div class="hcard harticle">
+            <b class="harticle-t">文章更新</b>
+            <p class="harticle-s">关系成长的灵感补给站</p>
+            <i class="hdiv"></i>
+            <p class="harticle-b">看懂两套功能系统，找到关系修复的起点</p>
+            <svg class="hg harrow"><use href="#hg-arrow"/></svg>
+          </div>
+          <div class="hcard hdaily">
+            <div class="hh"><svg class="hg"><use href="#hg-headphone"/></svg><b>日进一知</b></div>
+            <p>学会课题分离，<br>允许自己做自己</p>
+            <div class="hdaily-go"><span class="hplay"><svg class="hg"><use href="#hg-play"/></svg></span>去打卡</div>
+          </div>
+        </div>
+
+        <div class="hsalon">
+          <div class="hsalon-tx">
+            <b>线下活动沙龙</b>
+            <span class="hsalon-btn">立即预约<svg class="hg"><use href="#hg-chev"/></svg></span>
+          </div>
+          <div class="hsalon-art">
+            <svg viewBox="0 0 140 88" aria-hidden="true">
+              <ellipse cx="72" cy="72" rx="60" ry="14" fill="#fdf0eb"/>
+              <path d="M90 10h30a8 8 0 0 1 8 8v9a8 8 0 0 1-8 8h-13l-6 6v-6h-11a8 8 0 0 1-8-8v-9a8 8 0 0 1 8-8z" fill="#fff" stroke="#eaddd6" stroke-width="1.4"/>
+              <circle cx="97" cy="22.5" r="1.9" fill="#b9a9c9"/>
+              <circle cx="105" cy="22.5" r="1.9" fill="#b9a9c9"/>
+              <circle cx="113" cy="22.5" r="1.9" fill="#b9a9c9"/>
+              <circle cx="44" cy="31" r="10.5" fill="#f4cbb2"/>
+              <path d="M33.5 29c1-7.4 5.2-10.8 10.5-10.8S53.5 21.6 54.5 29c-3.1-3.1-6.4-4.3-10.5-4.3S36.6 25.9 33.5 29z" fill="#40365a"/>
+              <path d="M27 72c0-17 7.6-26 17-26s17 9 17 26z" fill="#8d7cc3"/>
+              <circle cx="97" cy="37" r="9.8" fill="#f6d0b8"/>
+              <path d="M87 35c1-6.8 4.8-10 10-10s9 3.2 10 10c-2.9-2.8-6.1-3.9-10-3.9S89.9 32.2 87 35z" fill="#5a4a52"/>
+              <path d="M80 72c0-16 7.2-24 17-24s17 8 17 24z" fill="#e8b4b4"/>
+              <rect x="30" y="58" width="82" height="7.5" rx="3.7" fill="#d9b79b"/>
+              <rect x="38" y="64" width="4.5" height="12" rx="2.2" fill="#c7a184"/>
+              <rect x="99" y="64" width="4.5" height="12" rx="2.2" fill="#c7a184"/>
+              <rect x="56" y="52" width="7" height="7" rx="2" fill="#f2e6d8"/>
+              <rect x="78" y="52.5" width="6" height="6.5" rx="2" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hcard hhelp">
+          <div class="hhelp-h"><b>找到适合你的帮助</b><span>从这里开始</span></div>
+          <div class="hhelp-g">
+            <div class="hhelpc">
+              <svg class="hg hhelpc-ic"><use href="#hg-clarify"/></svg>
+              <div class="hhelpc-t"><b>关系梳理</b><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
+              <p>梳理关系现状<br>看见问题卡点</p>
+            </div>
+            <div class="hhelpc">
+              <svg class="hg hhelpc-ic"><use href="#hg-chat"/></svg>
+              <div class="hhelpc-t"><b>关系咨询</b><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
+              <p>与咨询师对话<br>找到下一步</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hrow6">
+          <div class="hcard hsmall">
+            <div class="hsmall-h"><svg class="hg"><use href="#hg-diary"/></svg><b>情绪日记</b></div>
+            <p>记下此刻的感受</p>
+          </div>
+          <div class="hcard hsmall">
+            <div class="hsmall-h"><svg class="hg"><use href="#hg-mail"/></svg><b>心事邮局</b></div>
+            <p>写一封心事来信</p>
+          </div>
         </div>
       </div>
-      <div class="tabbar">
-        <div class="t on"><span class="ic"></span>首页</div>
-        <div class="t"><span class="ic"></span>关系维修站</div>
-        <div class="t"><span class="ic"></span>关系好物</div>
-        <div class="t"><span class="ic"></span>消息</div>
-        <div class="t"><span class="ic"></span>我的</div>
+
+      <div class="htabs">
+        <a class="hb on" href="home.html"><svg class="hg"><use href="#hg-home"/></svg>首页</a>
+        <a class="hb" href="../repair/step1.html"><svg class="hg"><use href="#hg-heart"/></svg>关系维修站<b class="bdg">1</b></a>
+        <div class="hb" data-tip="关系好物"><svg class="hg"><use href="#hg-shop"/></svg>关系好物<b class="bdg">5</b></div>
+        <div class="hb" data-tip="消息"><svg class="hg"><use href="#hg-msg"/></svg>消息</div>
+        <a class="hb" href="../mine/mine.html"><svg class="hg"><use href="#hg-person"/></svg>我的<b class="bdg">2</b></a>
       </div>
     </div>
 
@@ -64,25 +175,27 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>心通通用户端 · 首页（关系维修站入口）</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+  <div class="foot"><span>心通通用户端 · 首页（关系维修站入口）</span><span>彩绘高保真 · 按参考稿 1:1 还原</span></div>
 </div>
-<style>
-.hentry { display: flex; align-items: center; gap: 12px; margin: 0 16px; padding: 14px; background: #fff;
-  border: 1px solid #2b2f36; border-radius: 12px; color: inherit; text-decoration: none; cursor: pointer; }
-.hentry:hover { box-shadow: 0 4px 12px rgba(28,32,38,.08); }
-.hentry .hic { width: 34px; height: 34px; border: 1px solid #cfd4da; border-radius: 9px; background: #f7f8fa;
-  display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4a5158; flex: none; }
-.hentry .htx { flex: 1; min-width: 0; }
-.hentry .n { display: flex; align-items: center; font-size: 14px; font-weight: 700; color: #2b2f36; }
-.hentry .sub { display: block; margin-top: 4px; font-size: 10.5px; color: #9aa1a9; }
-.hentry .har { margin-left: auto; color: #b3b9c0; font-size: 16px; flex: none; }
-.hph { margin: 14px 16px 0; height: 168px; border: 1px dashed #c3c9d0; border-radius: 10px; background: #fafbfc;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  font-size: 12px; color: #9aa1a9; position: relative; }
-.hph .wtip { font-size: 10.5px; }
-.hsec { margin: 18px 16px 10px; font-size: 14px; font-weight: 700; color: #2b2f36; display: flex; align-items: center; }
-.pointline .bdg { margin-right: 4px; }
-</style>
 <script>window.WF_PAGE = {};</script>
 <script src="../wf.js"></script>
+<script>
+(function () {
+  var timer = null;
+  function toast(name) {
+    var d = document.getElementById('toast');
+    if (!d) { d = document.createElement('div'); d.id = 'toast'; document.body.appendChild(d); }
+    d.textContent = '线框演示：「' + name + '」不在本模块绘制范围';
+    d.className = 'on';
+    clearTimeout(timer);
+    timer = setTimeout(function () { d.className = ''; }, 1800);
+  }
+  var tips = document.querySelectorAll('[data-tip]');
+  for (var i = 0; i < tips.length; i++) {
+    (function (el) {
+      el.addEventListener('click', function () { toast(el.getAttribute('data-tip')); });
+    })(tips[i]);
+  }
+})();
+</script>
 </body></html>
