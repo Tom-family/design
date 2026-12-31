@@ -67,7 +67,7 @@
   align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(30,20,8,.16); }
 .ecover .elock .rg { width: 12px; height: 12px; stroke-width: 1.9; }
 
-/* ---------- 12 全部书 · tabs（全部 / 我的） ---------- */
+/* ---------- 旧版 12 页内 tabs（全部 / 我的）残留样式（已下线，现为独立页 all / mine） ---------- */
 .etabs { flex: none; display: flex; gap: 5px; margin: 2px 18px 0; padding: 4px; border-radius: 15px;
   background: #f3ead9; }
 .ephone .etab { flex: 1; height: 30px; border-radius: 12px; display: flex; align-items: center;
@@ -88,7 +88,7 @@
 .einfo .ek { display: flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700;
   color: var(--green); letter-spacing: .8px; }
 .einfo .ek .rg { width: 13px; height: 13px; }
-/* 本周在读大卡右上角阅读状态标签 */
+/* 旧版书架大卡阅读状态标签（已下线：现为统一书卡，状态只体现按钮文案） */
 .einfo .ek .estate { margin-left: auto; height: 18px; padding: 0 8px; border-radius: 9px; display: inline-flex;
   align-items: center; font-size: 9px; font-weight: 600; letter-spacing: .4px; white-space: nowrap; }
 .einfo .ek .estate.idle { background: #f3ead9; color: var(--mut); }
@@ -285,7 +285,7 @@
 .ebuy .ebtn { height: 42px; border-radius: 21px; font-size: 14px; }
 .ebuy .ebtn.ghost { margin-top: 9px; height: 38px; border-radius: 19px; font-size: 13px; }
 
-/* ---------- 12 全部书 · tabs 内容 ---------- */
+/* ---------- 12 全部书列表容器（旧注释：原 tabs 内容；现为独立页） ---------- */
 .eall { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 18px 24px; scrollbar-width: none; }
 .eall::-webkit-scrollbar { display: none; }
 .eall .ehero { margin: 0; }

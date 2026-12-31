@@ -517,7 +517,7 @@
     ebook.classList.remove('noanim');
     drawTop();
     markRead();
-    /* 重读轮进行中：记录本轮当前位置（页级），返回列表显示「重温中 N / 12 页」 */
+    /* 重读轮进行中：记录本轮当前位置（页级），列表续读按 rr.pos */
     var rrNow = roundOf();
     if (rrNow) {
       rrNow.pos = { s: FLAT[cur].s, pi: FLAT[cur].pi };
