@@ -16,12 +16,13 @@ window.EB_DATA = {
     { id: 'emotion', name: '情绪急救箱', desc: '情绪上头时先稳住自己，几个简单的小方法，陪你熬过难熬的时刻。', cls: 'cov-plum', kind: 'locked', price: 18, entry: true, topic: 'grow' },
     { id: 'after', name: '吵架之后', desc: '吵完架不知怎么开口？这里有几招修复对话的练习，慢慢来就好。', cls: 'cov-orange', kind: 'coming', price: 12, entry: true, topic: 'couple' }
   ],
-  /* 主题标签：12 全部书页顶部标签栏（第一个固定「全部」不在此，JS 里补）；books[].topic 取这里的 id */
+  /* 主题标签：12 全部书页顶部标签栏（第一个固定「全部」不在此，JS 里补）；books[].topic 取这里的 id
+     sort：排序值越大越靠前（原型 4 / 3 / 2 / 1）；11 首页工具书卡标签区按 sort 降序取前 4 个（候选 = 上架 + 有书 + 不止预告书；不足 4 个取前 2 个、不足 2 个隐藏）；原型 tags 均为上架，无下架字段 */
   tags: [
-    { id: 'couple', name: '伴侣沟通' },
-    { id: 'repair', name: '关系修复' },
-    { id: 'kids', name: '亲子关系' },
-    { id: 'grow', name: '自我成长' }
+    { id: 'couple', name: '伴侣沟通', sort: 4 },
+    { id: 'repair', name: '关系修复', sort: 3 },
+    { id: 'kids', name: '亲子关系', sort: 2 },
+    { id: 'grow', name: '自我成长', sort: 1 }
   ],
   /* 阅读时长积分：每天累计读满 min 分钟得 gain 积分（每天限 1 次）；demoMin 为原型演示目标分钟（阅读器每秒走 1 秒，倒计时 1 分钟走满即发；上线删掉 demoMin 按 min=10） */
   point: { min: 10, gain: 1, demoMin: 1 },

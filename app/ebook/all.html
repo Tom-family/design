@@ -31,7 +31,7 @@
       <h2>标注</h2>
       <ol>
         <li><b>1</b> <b>顶栏</b>：‹ 回「我的」（<span class="mono">../mine/mine.html</span>）；标题「关系解忧工具书」；右侧「我的」胶囊 → <span class="mono">mine.html</span>（书架）。</li>
-        <li><b>2</b> <b>主题标签栏</b>：「全部」 + <span class="mono">tags[]</span>（伴侣沟通 / 关系修复 / 亲子关系 / 自我成长）；点标签按 <span class="mono">books[].topic</span> 筛选，该主题暂无书时显空态。</li>
+        <li><b>2</b> <b>主题标签栏</b>：「全部」 + <span class="mono">tags[]</span>（伴侣沟通 / 关系修复 / 亲子关系 / 自我成长）；点标签按 <span class="mono">books[].topic</span> 筛选，该主题暂无书时显空态；支持 <span class="mono">all.html?topic=&lt;标签 id&gt;</span> 预选主题（11 首页标签跳入），未带 / 未命中则选「全部」；标签图标直接用后台 20 上传的图标（原型标签栏只显标签名，未绘图标）。</li>
         <li><b>3</b> <b>书卡</b>：书封（免费 / ¥X / 已购买 / 预告）+ 书名 + 主题标签 chip + 共 N 节 + 简介（后台 19 填，每本都有，2 行内，超出省略）+ 按钮；App 不显副标题；节数按章节数自动统计，免费 / 付费 / 已购 / 预告都显；数据取 <span class="mono">books</span>。</li>
         <li><b>4</b> <b>状态与操作</b>：工具书按钮随阅读进度变化（开始阅读 / 继续阅读 / 重新阅读）；免费 →「开始阅读」进 13 阅读器；未购付费 → 挂锁 +「立即购买 ¥X」→ 购买弹窗（模拟支付）→ 已购买（去锁）+「开始阅读」；预告 → 不可购，徽标「预告」（不显价格），按钮「敬请期待」。</li>
         <li><b>5</b> <b>价格</b>：示例 ¥12 / ¥18（<span class="mono">books[].price</span>）。</li>
@@ -41,7 +41,7 @@
         <div class="wtip">
           数据：<span class="mono">ebook-data.js</span> 的 <span class="mono">books[]</span> 与 <span class="mono">tags[]</span>；<span class="mono">books[].topic</span> 取 <span class="mono">tags[].id</span>；<span class="mono">price</span> 0 = 免费、&gt;0 付费（预告不显价格，徽标「预告」）；书卡节数取 <span class="mono">sections.length</span>（原型 4 本共用 6 节演示正文，均显「共 6 节」）；书卡简介取 <span class="mono">books[].desc</span>（后台 19「简介」，每本都有，2 行内）；<span class="mono">kind: 'coming'</span> = 预告、不可购；购买为模拟支付，已购存 <span class="mono">localStorage.xtt_ebook.bought</span>。<br>
           状态按书分桶：<span class="mono">bk[书 id] = { read, plays, pos: { s, pi }, everDone, rr: { read, pos } | null }</span>；<span class="mono">pos</span> 首次阅读位置；<span class="mono">everDone</span> 读完永久保留；<span class="mono">rr</span> 重读轮，读满 6 节清空。<br>
-          跳转：顶栏「我的」胶囊 → <span class="mono">mine.html</span>；「开始阅读 / 继续阅读」→ <span class="mono">reader.html?s=&amp;pi=</span>（按 <span class="mono">pos</span>，重读按 <span class="mono">rr.pos</span>）；「重新阅读」→ <span class="mono">reader.html?reread=1</span>。
+          跳转：顶栏「我的」胶囊 → <span class="mono">mine.html</span>；「开始阅读 / 继续阅读」→ <span class="mono">reader.html?s=&amp;pi=</span>（按 <span class="mono">pos</span>，重读按 <span class="mono">rr.pos</span>）；「重新阅读」→ <span class="mono">reader.html?reread=1</span>；11 首页标签带入 <span class="mono">?topic=</span> 时自动选中该主题筛选。
         </div>
       </div>
     </div>

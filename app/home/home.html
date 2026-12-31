@@ -70,12 +70,7 @@
             <svg class="hg hchev"><use href="#hg-chev"/></svg>
           </div>
           <p class="htools-sub">遇到关系难题，按主题找方法</p>
-          <div class="htools-g">
-            <div class="htool"><svg class="hg"><use href="#hg-shield"/></svg><span>伴侣沟通</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
-            <div class="htool"><svg class="hg"><use href="#hg-handheart"/></svg><span>关系修复</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
-            <div class="htool"><svg class="hg"><use href="#hg-kids"/></svg><span>亲子关系</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
-            <div class="htool"><svg class="hg"><use href="#hg-sprout"/></svg><span>自我成长</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>
-          </div>
+          <div class="htools-g" id="hTopics"></div>
         </div>
 
         <div class="hrow3">
@@ -165,12 +160,15 @@
         <li><b>3</b> 每个用户仅首次进入 App 时不经过本页：App 自动拉起 <span class="mono">step1.html?first=1</span>；点「跳过」或 10 页完成定制都会写 <span class="mono">done=true</span> 回本页；之后进入 App 不再自动弹出关系维修站，从本页入口主动进入为编辑模式。</li>
         <li><b>4</b> 首页其它模块仅占位，不在本次范围；打卡入口仍在「我的」。</li>
         <li><b>5</b> 底部 tab 仅「首页 / 我的」可用（可互相切换），关系维修站 / 关系好物 / 消息点开为提示。</li>
+        <li><b>6</b> <b>关系解忧工具书卡的主题标签区</b>：按后台 20 标签排序（值越大越靠前）取前 4 个，只取同时满足「标签上架 + 该标签下有书 + 不能只有预告书（至少 1 本非预告书）」的标签，候选不足 4 个取前 2 个；不足 2 个整个标签区隐藏（只留标题行 + 副标题）；每次进首页按最新数据重新算，标签下架 / 删除即时生效。点标签进 12 全部书并自动选中该主题筛选（<span class="mono">../ebook/all.html?topic=标签 id</span>）；否则进 12 选中「全部」。原型书无下架数据，现有书都按上架算。</li>
+        <li><b>7</b> <b>标签图标</b>：每格图标直接用后台 20 标签上传的图标（1:1 图片）；原型暂用占位 SVG 示意，未接入上传图。</li>
       </ol>
       <div class="block">
         <h3>跳转口径</h3>
         <div class="wtip">
           「关系维修站」卡 = <span class="mono">../repair/step1.html</span>（08 选择方向）；08 页底部「跳过」回本页；10 页「完成定制，进入首页」也回本页。<br>
-          底部 tab「我的」→ <span class="mono">../mine/mine.html</span>（01 我的，仅「每日打卡」入口）。
+          底部 tab「我的」→ <span class="mono">../mine/mine.html</span>（01 我的，仅「每日打卡」入口）。<br>
+          「关系解忧工具书」卡的主题标签（每格）→ <span class="mono">../ebook/all.html?topic=标签 id</span>（12 自动选中该主题筛选）；参数无效 / 无参数 → <span class="mono">../ebook/all.html</span>（选中「全部」）；标题行 / 副标题不跳转。
         </div>
       </div>
     </div>
@@ -179,8 +177,36 @@
 </div>
 <script>window.WF_PAGE = {};</script>
 <script src="../wf.js"></script>
+<script src="../ebook/ebook-data.js"></script>
 <script>
 (function () {
+  /* 关系解忧工具书卡主题标签区：候选 = 标签上架 + 有书 + 不止预告书；按排序降序取前 4 个，不足 4 个取前 2 个，不足 2 个隐藏（原型 tags 全上架、书无下架字段全按上架算） */
+  var host = document.getElementById('hTopics');
+  if (host) {
+    var D = window.EB_DATA || {};
+    var books = D.books || [];
+    var tags = (D.tags || []).slice().sort(function (a, b) { return (Number(b.sort) || 0) - (Number(a.sort) || 0); });
+    var icons = { couple: 'hg-shield', repair: 'hg-handheart', kids: 'hg-kids', grow: 'hg-sprout' };
+    var ok = tags.filter(function (t) {
+      var bs = books.filter(function (b) { return b.topic === t.id; });
+      if (!bs.length) { return false; }
+      return bs.some(function (b) { return b.kind !== 'coming'; });
+    });
+    var n = ok.length >= 4 ? 4 : (ok.length >= 2 ? 2 : 0);
+    if (!n) {
+      host.style.display = 'none';
+    } else {
+      host.innerHTML = ok.slice(0, n).map(function (t) {
+        var nm = String(t.name || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return '<div class="htool" data-topic="' + t.id + '"><svg class="hg"><use href="#' + (icons[t.id] || 'hg-book') + '"/></svg><span>' + nm + '</span><svg class="hg hchev"><use href="#hg-chev"/></svg></div>';
+      }).join('');
+      host.addEventListener('click', function (e) {
+        var el = e.target.closest('.htool');
+        if (!el) { return; }
+        location.href = '../ebook/all.html?topic=' + encodeURIComponent(el.getAttribute('data-topic'));
+      });
+    }
+  }
   var timer = null;
   function toast(name) {
     var d = document.getElementById('toast');

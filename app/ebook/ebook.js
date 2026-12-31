@@ -259,13 +259,14 @@
     }
     mainHref = resumeHref;
 
-    /* 顶部主题标签栏：第一个固定「全部」，后接 tags[]；点标签按 topic 筛选 */
-    var curTag = '';
+    /* 顶部主题标签栏：第一个固定「全部」，后接 tags[]；点标签按 topic 筛选；支持 ?topic= 预选（11 首页标签跳入，未命中回「全部」） */
+    var curTag = qs('topic');
+    if (curTag && !TAGS.some(function (t) { return t.id === curTag; })) { curTag = ''; }
     function renderTags() {
       if (!tags) { return; }
-      var html = '<button type="button" class="etag on" data-tag="">全部</button>';
+      var html = '<button type="button" class="etag' + (curTag ? '' : ' on') + '" data-tag="">全部</button>';
       html += TAGS.map(function (t) {
-        return '<button type="button" class="etag" data-tag="' + t.id + '">' + esc(t.name) + '</button>';
+        return '<button type="button" class="etag' + (t.id === curTag ? ' on' : '') + '" data-tag="' + t.id + '">' + esc(t.name) + '</button>';
       }).join('');
       tags.innerHTML = html;
     }
