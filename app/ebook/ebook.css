@@ -51,8 +51,6 @@
 .ecover .cn { position: absolute; right: 12px; top: 30px; z-index: 1; writing-mode: vertical-rl;
   font-family: var(--serif); font-size: 14px; font-weight: 700; letter-spacing: 2px; line-height: 1.2;
   text-shadow: 0 1px 2px rgba(0,0,0,.18); }
-.ecover .cs { position: absolute; left: 18px; bottom: 11px; z-index: 1; font-size: 8px; opacity: .68;
-  letter-spacing: .6px; line-height: 1.5; }
 .ecover .edeco { position: absolute; left: 19px; top: 42px; z-index: 1; opacity: .42; color: #fff; }
 .ecover .edeco .rg { width: 22px; height: 22px; }
 .ecover .eprice { position: absolute; top: 6px; right: 6px; z-index: 2; height: 18px; padding: 0 6px;
@@ -279,7 +277,7 @@
   transition: transform .3s cubic-bezier(.2,.8,.2,1); }
 .ebuy.on { transform: none; }
 .ebuy-name { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); text-align: center; }
-.ebuy-sub { margin-top: 4px; font-size: 10.5px; color: var(--mut); text-align: center; }
+.ebuy-sub { margin-top: 4px; padding: 0 24px; font-size: 10.5px; line-height: 1.6; color: var(--mut); text-align: center; }
 .ebuy-price { margin: 14px 0 16px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
 .ebuy-price b { font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 700;
   color: var(--orange-d); letter-spacing: .3px; }
@@ -297,11 +295,9 @@
 .ebrow + .ebrow { margin-top: 11px; }
 .ebrow .ecover { width: 96px; height: 130px; }
 .ebrow .ecover .cn { font-size: 11.5px; top: 26px; right: 11px; letter-spacing: 1.2px; }
-.ebrow .ecover .cs { left: 17px; bottom: 9px; font-size: 7.5px; }
 .ebrow .ecover .edeco { left: 18px; top: 36px; }
 .ebrow-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .ebrow-info .nm { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: .3px; }
-.ebrow-info .meta { margin-top: 3px; font-size: 10px; color: var(--mut); }
 .ebrow-info .sub { margin-top: 5px; font-size: 11px; line-height: 1.7; color: var(--ink-2); letter-spacing: .2px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ebrow-info .act { margin-top: auto; padding-top: 8px; display: flex; align-items: center; }

@@ -158,7 +158,7 @@
     if (mask) { mask.addEventListener('click', closeSheet); }
     if (x) { x.addEventListener('click', closeSheet); }
   }
-  /* ---------- 12 全部书（全部 / 我的 tabs）· 数据与状态 ---------- */
+  /* ---------- 12 全部书 · 数据与状态 ---------- */
   function isPaid(b) { return (Number(b.price) || 0) > 0; }
   /* 可售的付费书：单价 > 0 且不是「新书预告」占位 */
   function isSold(b) { return isPaid(b) && b.kind !== 'coming'; }
@@ -169,10 +169,10 @@
   function isBought(id) { return boughtList().indexOf(id) >= 0; }
   /* 我的书架只放「我能看的」：免费书 + 已购书；新书预告不可购、不默认拥有 */
   function onShelf(b) { return !isPaid(b) || isBought(b.id); }
-  /* 状态徽标四态：免费 / 未购买(¥X) / 已购买 / 预告 */
+  /* 状态徽标四态：免费 / 未购买(¥X) / 已购买 / 预告（预告不显价格） */
   function priceHtml(b) {
-    if (!isPaid(b)) { return '<span class="eprice free">免费</span>'; }
     if (b.kind === 'coming') { return '<span class="eprice soon">预告</span>'; }
+    if (!isPaid(b)) { return '<span class="eprice free">免费</span>'; }
     if (isBought(b.id)) { return '<span class="eprice owned">已购买</span>'; }
     return '<span class="eprice paid">¥' + (Number(b.price) || 0) + '</span>';
   }
@@ -183,7 +183,7 @@
     return '<div class="ecover ' + (b.cls || '') + '">' +
       '<div class="edeco">' + ico(deco) + '</div>' +
       '<div class="cn">' + esc(b.name) + '</div>' +
-      '<div class="cs">' + esc(b.sub || '') + '</div>' + priceHtml(b) + lock +
+      priceHtml(b) + lock +
       '</div>';
   }
   /* 购买弹层（原型模拟支付） */
@@ -209,7 +209,7 @@
   function openBuy(b) {
     buyId = b.id;
     $('#eBuyName').textContent = '《' + b.name + '》';
-    $('#eBuySub').textContent = b.sub || '';
+    $('#eBuySub').textContent = b.desc || '';
     $('#eBuyPrice').textContent = '¥' + (Number(b.price) || 0);
     var go = $('#eBuyGo');
     if (go) { go.textContent = '立即支付 ¥' + (Number(b.price) || 0); }
@@ -283,7 +283,6 @@
         '<div class="ebrow-info">' +
           '<div class="nm">' + esc(b.name) + '</div>' +
           topicHtml(b) +
-          (b.sub ? '<div class="meta">' + esc(b.sub) + '</div>' : '') +
           (b.desc ? '<div class="sub">' + esc(b.desc) + '</div>' : '') +
           '<div class="act">' + actHtml(b) + '</div>' +
         '</div>' +
@@ -376,7 +375,6 @@
         '<div class="ebrow-info">' +
           '<div class="nm">' + esc(b.name) + '</div>' +
           topicHtml(b) +
-          (b.sub ? '<div class="meta">' + esc(b.sub) + '</div>' : '') +
           (b.desc ? '<div class="sub">' + esc(b.desc) + '</div>' : '') +
           '<div class="eprog"><div class="t"><span>阅读进度</span><span>已读完 <b>' + pg.done + '</b> / ' + pg.total + ' 节</span></div>' +
             '<div class="bar"><i style="width:' + pg.pct + '%"></i></div></div>' +
