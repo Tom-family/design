@@ -6,14 +6,15 @@
    多本书按书 id 分桶（bk）：读完 6 节写 everDone；点「重新阅读」清空 rr、从第 1 页开启新一轮重读，重读读满 6 节清空 rr 保留 everDone；
    原摘录（ex）与字号（fs）均已整体下线，旧数据忽略 */
 window.EB_DATA = {
-  book: { name: '关系解忧工具书', tag: '解忧编辑部', sub: '6 个日常场景 · 约 10 分钟' },
+  book: { name: '关系解忧工具书', sub: '6 个日常场景' },
   /* price：单位元，0 = 免费；>0 为付费价格（示例价，上线以实际定价为准）；kind: 'coming' = 新书预告（不可购、不默认拥有，只在 12 全部书展示）；已购来自服务器订单 / 权益（原型演示以 localStorage.xtt_ebook.bought 模拟，购买弹窗模拟支付写入）
      entry：后台「入口展示」是 / 否（最多 6 本），我的页入口卡取 entry=true 的书按排序（即本数组顺序）降序展示；不足 3 本用排序靠前且上架的其它书补位；超过 3 本入口卡横向滑动；全无隐藏缩略区 */
+  /* sub：副标题（选填，留空书卡不显）；desc：书卡简介（每本都有，2 行内，超出省略）；书卡「共 N 节」由 sections.length 自动算，不写进副标题 */
   books: [
-    { id: 'toolbook', name: '关系解忧工具书', sub: '6 节 · 10 分钟', tag: '解忧编辑部', cls: 'cov-green', kind: 'main', price: 0, entry: true, topic: 'repair' },
-    { id: 'sleep', name: '睡前 10 分钟', sub: '和自己聊聊', tag: '付费解锁', cls: 'cov-blue', kind: 'locked', price: 12, entry: true, topic: 'grow' },
-    { id: 'emotion', name: '情绪急救箱', sub: '先稳住自己', tag: '付费解锁', cls: 'cov-plum', kind: 'locked', price: 18, entry: true, topic: 'grow' },
-    { id: 'after', name: '吵架之后', sub: '修复对话练习', tag: '新书预告', cls: 'cov-orange', kind: 'coming', price: 12, entry: true, topic: 'couple' }
+    { id: 'toolbook', name: '关系解忧工具书', sub: '', desc: '6 个日常场景，把关系里的结慢慢解开，每节还配一道小练习。', cls: 'cov-green', kind: 'main', price: 0, entry: true, topic: 'repair' },
+    { id: 'sleep', name: '睡前 10 分钟', sub: '和自己聊聊', desc: '睡前 10 分钟，和自己安安静静聊一会儿，把今天的心事放下。', cls: 'cov-blue', kind: 'locked', price: 12, entry: true, topic: 'grow' },
+    { id: 'emotion', name: '情绪急救箱', sub: '先稳住自己', desc: '情绪上头时先稳住自己，几个简单的小方法，陪你熬过难熬的时刻。', cls: 'cov-plum', kind: 'locked', price: 18, entry: true, topic: 'grow' },
+    { id: 'after', name: '吵架之后', sub: '修复对话练习', desc: '吵完架不知怎么开口？这里有几招修复对话的练习，慢慢来就好。', cls: 'cov-orange', kind: 'coming', price: 12, entry: true, topic: 'couple' }
   ],
   /* 主题标签：12 全部书页顶部标签栏（第一个固定「全部」不在此，JS 里补）；books[].topic 取这里的 id */
   tags: [

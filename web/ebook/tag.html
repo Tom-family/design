@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>标签配置 · 服务管理</title>
+<link rel="stylesheet" href="../wf.css"></head>
+<body><a class="idxlink" href="../index.html">← 返回索引</a><div class="page">
+  <div class="pghead"><span class="idx">20 / 服务管理 · 标签配置</span><h1>服务管理 · 标签配置（电子书工具书主题标签）</h1><span class="size">画布 1440 × 900</span></div>
+  <div class="frame">
+    <div class="topbar">
+      <div class="logo">心通通 · 后台管理</div>
+      <div class="navline">服务管理 / 工具书管理 / 标签配置</div>
+      <div class="topright">
+        <div class="navline" style="width:78px;justify-content:center">消息</div>
+        <div class="me"><div class="avatar">张</div><span class="wtip" style="color:#4a5158">张若彤</span><span class="wtip">▾</span></div>
+      </div>
+    </div>
+    <div class="shell">
+      <div class="side">
+        <div class="nav">关系维修站</div>
+        <div class="nav sub">方向配置</div>
+        <div class="nav sub">话题配置</div>
+        <div class="nav">服务管理</div>
+        <div class="nav grp">每日打卡</div>
+        <div class="nav sub2">音频配置</div>
+        <div class="nav sub2">积分活动配置</div>
+        <div class="nav grp">工具书管理</div>
+        <div class="nav sub2">工具书配置</div>
+        <div class="nav sub2 on">标签配置</div>
+      </div>
+      <div class="main">
+        <div class="crumb">服务管理 / 工具书管理 / 标签配置</div>
+        <div class="toolbar">
+          <div class="btn pri" data-act="add-tag"><span class="bdg" style="background:#fff;color:#2b2f36">1</span>+ 新增标签</div>
+          <div class="right"><div class="wtip"><span class="bdg">2</span>保存即生效，App 不用发版；下架的标签 App 不展示</div></div>
+        </div>
+        <table class="wf mini">
+          <thead><tr>
+            <th style="width:56px">排序</th>
+            <th style="width:64px">图标</th>
+            <th style="width:150px">标签名</th>
+            <th style="width:84px">关联书</th>
+            <th style="width:84px">状态</th>
+            <th>操作</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="mono">4</td><td><span class="cellcover">图</span></td><td><b>伴侣沟通</b></td><td class="mono" data-count="1">1 本</td><td><span class="tag dark">上架中</span></td><td><span class="op" data-act="edit-tag">编辑</span><span class="op" data-act="toggle-tag">下架</span><span class="op danger" data-act="del-tag">删除</span></td></tr>
+            <tr><td class="mono">3</td><td><span class="cellcover">图</span></td><td><b>关系修复</b></td><td class="mono" data-count="1">1 本</td><td><span class="tag dark">上架中</span></td><td><span class="op" data-act="edit-tag">编辑</span><span class="op" data-act="toggle-tag">下架</span><span class="op danger" data-act="del-tag">删除</span></td></tr>
+            <tr><td class="mono">2</td><td><span class="cellcover">图</span></td><td><b>亲子关系</b></td><td class="mono" data-count="0">0 本</td><td><span class="tag dark">上架中</span></td><td><span class="op" data-act="edit-tag">编辑</span><span class="op" data-act="toggle-tag">下架</span><span class="op danger" data-act="del-tag">删除</span></td></tr>
+            <tr><td class="mono">1</td><td><span class="cellcover">图</span></td><td><b>自我成长</b></td><td class="mono" data-count="2">2 本</td><td><span class="tag dark">上架中</span></td><td><span class="op" data-act="edit-tag">编辑</span><span class="op" data-act="toggle-tag">下架</span><span class="op danger" data-act="del-tag">删除</span></td></tr>
+          </tbody>
+        </table>
+        <div class="pager"><span>共 4 条</span><span class="sel" style="height:26px;width:92px">10 条/页</span><span class="pg">‹</span><span class="pg on">1</span><span class="pg">›</span></div>
+        <div class="mask" id="ebMask" style="display:none;z-index:50"></div>
+        <div class="modal" id="mTag" style="display:none;width:560px;top:110px;z-index:70">
+          <div class="mh"><span id="mTagT">新增标签</span><span class="x" data-act="close-m">×</span></div>
+          <div class="mb">
+            <div class="grid2">
+              <div class="frow" style="grid-column:1 / span 2"><span class="lbl req">图标</span><span class="upbox" style="width:64px;height:64px">点击上传</span><span class="txt">建议 1:1，PNG / JPG / WEBP / SVG，大小不限</span></div>
+              <div class="frow"><span class="lbl req">标签名</span><span class="inp" id="tName"></span></div>
+              <div class="frow"><span class="lbl">排序</span><span class="inp" id="tSort"></span></div>
+            </div>
+          </div>
+          <div class="mf"><div class="btn ghost" data-act="close-m">取消</div><div class="btn pri" data-act="submit-tag">保存</div></div>
+        </div>
+        <div class="modal" id="mBlock" style="display:none;width:460px;top:170px;z-index:80">
+          <div class="mh"><span id="mBlockT">提示</span><span class="x" data-act="close-m">×</span></div>
+          <div class="mb"><div id="mBlockMsg" style="font-size:12.5px;line-height:1.9;color:#3d444c"></div></div>
+          <div class="mf"><div class="btn ghost" data-act="close-m">取消</div><div class="btn pri" data-act="close-m">确定</div></div>
+        </div>
+        <div class="modal" id="mDel" style="display:none;width:420px;top:170px;z-index:80">
+          <div class="mh"><span>删除标签</span><span class="x" data-act="close-m">×</span></div>
+          <div class="mb"><div id="mDelMsg" style="font-size:12.5px;line-height:1.9;color:#3d444c"></div></div>
+          <div class="mf"><div class="btn ghost" data-act="close-m">取消</div><div class="btn pri" data-act="confirm-del">确定删除</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="statebar">
+      <span><span class="bdg">9</span>下架：有关联书时拦截，提示先去 19 取消关联</span>
+      <span><span class="bdg">10</span>删除：有关联书时拦截；无关联二次确认后逻辑删除</span>
+    </div>
+  </div>
+  <div class="notes"><h2>标注</h2><div class="notecols"><ol>
+    <li><b>1</b> 新增 / 编辑弹窗：图标 / 标签名 / 排序，保存即生效。</li>
+    <li><b>2</b> 保存即生效、App 不用发版；仅「上架中」标签在 App 12 顶部标签栏展示，按排序从大到小。</li>
+    <li><b>3</b> 列表列：排序 / 图标 / 标签名 / 关联书 / 状态 / 操作；「全部」固定最前、不占配置项。</li>
+    <li><b>4</b> 图标：必填，建议 1:1，PNG / JPG / WEBP / SVG，大小不限。</li>
+    <li><b>5</b> 标签名：必填，显示在 App 12 顶部标签栏与书卡 chip。</li>
+    <li><b>6</b> 排序：选填，不填默认 0，值越大越靠前。</li>
+  </ol><ol start="7">
+    <li><b>7</b> 关联书：选了该主题标签的书数（19 工具书配置维护）。</li>
+    <li><b>8</b> 状态 / 上下架：上架中 / 已下架；下架 App 不展示（数据保留），重新上架即恢复。</li>
+    <li><b>9</b> 下架拦截：有关联书时不能下架，提示先去 19 取消关联（把书的主题标签改选为其它）。</li>
+    <li><b>10</b> 删除：二次确认、逻辑删除；有关联书时同样拦截，提示先去 19 取消关联。</li>
+    <li><b>11</b> 分页：10 条/页。</li>
+    <li><b>12</b> 不配项：「全部」、筛选与空态文案由 App 固定。</li>
+  </ol></div>
+  <div class="wtip" style="margin-top:6px">口径：对应 App <span class="mono">ebook-data.js</span> 的 <span class="mono">tags[]</span>（id / name / 图标）与 <span class="mono">books[].topic</span>；关联书 = <span class="mono">topic</span> 取该标签 id 的书；删除为逻辑删除。</div>
+  </div>
+  <div class="foot"><span>心通通后台管理系统 · 关系解忧工具书线框图</span><span>灰阶线框，仅表达结构与层级，不代表视觉样式</span></div>
+</div>
+<style>.idxlink { position: fixed; right: 18px; top: 16px; z-index: 99; font-size: 12px; color: #2b2f36;
+  background: #fff; border: 1px solid #cfd4da; border-radius: 14px; padding: 6px 12px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(28,32,38,.08); }</style>
+<script>window.WF_PAGE = {};</script>
+<script src="../wf.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var mask = $('ebMask'), mTag = $('mTag'), mBlock = $('mBlock'), mDel = $('mDel');
+  var tt = null, curRow = null;
+  function toast(msg) {
+    var d = $('demo-toast');
+    if (!d) { d = document.createElement('div'); d.id = 'demo-toast'; document.body.appendChild(d); }
+    d.textContent = msg; d.className = 'show';
+    clearTimeout(tt); tt = setTimeout(function () { d.className = ''; }, 1800);
+  }
+  function setVal(id, v, ph) {
+    var el = $(id); if (!el) { return; }
+    el.textContent = v || ph || '';
+    el.style.color = v ? '#2b2f36' : '#9aa1a9';
+  }
+  function openM(el) { el.style.display = 'block'; mask.style.display = 'block'; }
+  function closeM() {
+    mTag.style.display = 'none'; mBlock.style.display = 'none'; mDel.style.display = 'none';
+    mask.style.display = 'none';
+  }
+  function rowInfo(row) {
+    var td = row.children;
+    return { name: td[2].textContent.trim(), count: +td[3].getAttribute('data-count') || 0 };
+  }
+  function blockTip(act, info) {
+    $('mBlockT').textContent = '提示';
+    $('mBlockMsg').innerHTML = '标签「<b>' + info.name + '</b>」已关联 <b>' + info.count +
+      '</b> 本书，请先到「工具书配置」把对应书的主题标签改选为其它标签（取消关联）后再' + act + '。';
+    openM(mBlock);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) { return; }
+    var act = t.getAttribute('data-act');
+    e.preventDefault(); e.stopPropagation();
+    if (act === 'close-m') { closeM(); return; }
+    if (act === 'add-tag') {
+      curRow = null;
+      $('mTagT').textContent = '新增标签';
+      setVal('tName', '', '请输入标签名'); setVal('tSort', '', '不填默认 0');
+      openM(mTag); return;
+    }
+    if (act === 'edit-tag') {
+      curRow = t.closest('tr');
+      var td = curRow.children;
+      $('mTagT').textContent = '编辑标签';
+      setVal('tName', td[2].textContent.trim()); setVal('tSort', td[0].textContent.trim());
+      openM(mTag); return;
+    }
+    if (act === 'submit-tag') {
+      closeM(); toast('演示环境：已保存（不写库）'); return;
+    }
+    if (act === 'toggle-tag') {
+      var r = t.closest('tr'), st = r.children[4], info = rowInfo(r);
+      if (st.textContent.trim() === '上架中') {
+        if (info.count) { blockTip('下架', info); return; }
+        st.innerHTML = '<span class="tag">已下架</span>';
+        t.textContent = '上架';
+        toast('已下架，App 不再展示该标签');
+      } else {
+        st.innerHTML = '<span class="tag dark">上架中</span>';
+        t.textContent = '下架';
+        toast('已上架，App 立即展示该标签');
+      }
+      return;
+    }
+    if (act === 'del-tag') {
+      curRow = t.closest('tr');
+      var dInfo = rowInfo(curRow);
+      if (dInfo.count) { blockTip('删除', dInfo); return; }
+      $('mDelMsg').innerHTML = '确定删除标签「<b>' + dInfo.name + '</b>」吗？删除后 App 不再展示该标签（逻辑删除）。';
+      openM(mDel); return;
+    }
+    if (act === 'confirm-del') {
+      closeM(); toast('演示环境：已删除（不写库）'); return;
+    }
+  }, true);
+  mask.addEventListener('click', function () { closeM(); });
+})();
+</script>
+</body></html>

@@ -31,14 +31,16 @@
       <ol>
         <li><b>1</b> <b>顶栏</b>：‹ 回「全部书」（<span class="mono">all.html</span>）；标题「我的」。</li>
         <li><b>2</b> <b>书架</b>：只列「能看的」——免费书 + 已购书（<span class="mono">onShelf</span>）；新书预告不进书架。</li>
-        <li><b>3</b> <b>统一书卡</b>：书封 + 书名 + 主题标签 chip + 标签 / 节数 + <b>阅读进度</b>（已读完 N / 6 节 + 进度条）+ 按钮；所有书同一样式、都带进度。</li>
-        <li><b>4</b> <b>状态与操作</b>：工具书按钮随阅读四态（开始阅读 / 继续阅读 / 重新阅读）；免费 →「开始阅读」进 13 阅读器；已购 →「开始阅读」（正文筹备中，原型共用工具书正文）。</li>
+        <li><b>3</b> <b>统一书卡</b>：书封 + 书名 + 主题标签 chip + 共 N 节 + 副标题（后台填了才显）+ 简介（每本都有，2 行内，超出省略）+ <b>阅读进度</b>（已读完 N / 6 节 + 进度条）+ 按钮；所有书同一样式、都带进度。</li>
+        <li><b>4</b> <b>状态与操作</b>：工具书按钮随阅读进度变化（开始阅读 / 继续阅读 / 重新阅读）；免费 →「开始阅读」进 13 阅读器；已购 →「开始阅读」（正文筹备中，原型共用工具书正文）。</li>
         <li><b>5</b> <b>进度</b>：按节统计（<span class="mono">readList(书 id).length / sections.length</span>）；分桶存 <span class="mono">localStorage.xtt_ebook.bk[书 id]</span>。</li>
+        <li><b>6</b> <b>「继续阅读 / 重新阅读」规则（大白话）</b>：<br>· <b>继续阅读</b>：以前读过、还没读完全书时显示——点它回到上次停下的那一页接着读（按上次位置 <span class="mono">pos</span>）；要是只记了读过、没记停在哪页，就从第一个还没读的节开始。已经读完、又点了「重新阅读」开了一轮重读且这轮还没读满时，也还是「继续阅读」——接着这一轮上次停下的那一页继续读（按本轮位置 <span class="mono">rr.pos</span>）。<br>· <b>重新阅读</b>：全书读完后显示——点它从第 1 页重新开一轮读（<span class="mono">reread=1</span>）；这一轮 6 节都读满后，按钮又变回「重新阅读」。</li>
+        <li><b>7</b> <b>进度定位</b>（设计口径，App 原型未实现）：按「节号 + 本节第几个字（字符偏移）」存——App 翻页时算出本页首字偏移并上报服务器，打开时按本机分页换算成该偏移所在页。</li>
       </ol>
       <div class="block">
         <h3>数据与状态</h3>
         <div class="wtip">
-          数据：<span class="mono">ebook-data.js</span> 的 <span class="mono">books[]</span> 与 <span class="mono">tags[]</span>；已购存 <span class="mono">localStorage.xtt_ebook.bought</span>。<br>
+          数据：<span class="mono">ebook-data.js</span> 的 <span class="mono">books[]</span> 与 <span class="mono">tags[]</span>；书卡节数取 <span class="mono">sections.length</span>（4 本共用 6 节演示正文，均显「共 6 节」）；书卡简介取 <span class="mono">books[].desc</span>（每本都有，2 行内）；已购存 <span class="mono">localStorage.xtt_ebook.bought</span>。<br>
           状态按书分桶：<span class="mono">bk[书 id] = { read, plays, pos: { s, pi }, everDone, rr: { read, pos } | null }</span>；进度按 <span class="mono">read</span> 已读节数计。<br>
           跳转：顶栏 ‹ → <span class="mono">all.html</span>；「开始阅读 / 继续阅读」→ <span class="mono">reader.html?s=&amp;pi=</span>；「重新阅读」→ <span class="mono">reader.html?reread=1</span>。
         </div>

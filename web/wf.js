@@ -17,8 +17,10 @@
     '关系维修站': 'repair/dir.html',
     '方向配置': 'repair/dir.html',
     '话题配置': 'repair/topic.html',
-    '服务管理': 'ebook/book.html',
-    '关系解忧工具书配置': 'ebook/book.html',
+    '服务管理': 'clockin/audio.html',
+    '工具书管理': 'ebook/book.html',
+    '工具书配置': 'ebook/book.html',
+    '标签配置': 'ebook/tag.html',
     '返回索引': 'index.html'
   };
 

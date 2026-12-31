@@ -40,10 +40,13 @@
     for (var i = 0; i < TAGS.length; i++) { if (TAGS[i].id === id) { return TAGS[i].name; } }
     return '';
   }
-  /* 书卡信息区里的归属主题标签 chip（无 topic / 未命中则不显） */
+  /* 书卡信息区：归属主题标签 chip（无 topic / 未命中则不显）+ 共 N 节（按章节数自动算，不限书状态都显） */
   function topicHtml(b) {
     var n = topicName(b && b.topic);
-    return n ? '<div class="etopic">' + esc(n) + '</div>' : '';
+    return '<div class="erow">' +
+      (n ? '<span class="etopic">' + esc(n) + '</span>' : '') +
+      '<span class="esec">共 <b>' + SEC.length + '</b> 节</span>' +
+      '</div>';
   }
 
   function mountGlyphs() {
@@ -178,7 +181,6 @@
     /* 未购买的付费书在封面右下角挂锁；购买后锁消失 */
     var lock = isSold(b) && !isBought(b.id) ? '<span class="elock">' + ico('lock') + '</span>' : '';
     return '<div class="ecover ' + (b.cls || '') + '">' +
-      '<div class="ck">' + esc(b.tag || '') + '</div>' +
       '<div class="edeco">' + ico(deco) + '</div>' +
       '<div class="cn">' + esc(b.name) + '</div>' +
       '<div class="cs">' + esc(b.sub || '') + '</div>' + priceHtml(b) + lock +
@@ -281,8 +283,8 @@
         '<div class="ebrow-info">' +
           '<div class="nm">' + esc(b.name) + '</div>' +
           topicHtml(b) +
-          '<div class="meta">' + esc(b.tag || '') + ' · ' + esc(b.sub || '') + '</div>' +
-          (b.kind === 'main' ? '<div class="sub">6 个日常场景，把关系里的结慢慢解开。</div>' : '') +
+          (b.sub ? '<div class="meta">' + esc(b.sub) + '</div>' : '') +
+          (b.desc ? '<div class="sub">' + esc(b.desc) + '</div>' : '') +
           '<div class="act">' + actHtml(b) + '</div>' +
         '</div>' +
         '</div>';
@@ -374,7 +376,8 @@
         '<div class="ebrow-info">' +
           '<div class="nm">' + esc(b.name) + '</div>' +
           topicHtml(b) +
-          '<div class="meta">' + esc(b.tag || '') + ' · ' + esc(b.sub || '') + '</div>' +
+          (b.sub ? '<div class="meta">' + esc(b.sub) + '</div>' : '') +
+          (b.desc ? '<div class="sub">' + esc(b.desc) + '</div>' : '') +
           '<div class="eprog"><div class="t"><span>阅读进度</span><span>已读完 <b>' + pg.done + '</b> / ' + pg.total + ' 节</span></div>' +
             '<div class="bar"><i style="width:' + pg.pct + '%"></i></div></div>' +
           '<div class="act">' + actHtml(b) + '</div>' +
